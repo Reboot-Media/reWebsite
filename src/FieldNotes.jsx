@@ -387,7 +387,7 @@ export default function FieldNotes() {
                 <label htmlFor="fn-referral_code">Referral code</label>
                 <input id="fn-referral_code" name="referral_code" tabIndex={-1} autoComplete="off" value={fields.referral_code} onChange={(e) => update('referral_code', e.target.value)} />
               </div>
-              <p className="mt-5 text-center text-[14px] text-rp-muted">{isLast ? 'It opens right here. No spam.' : 'Free. Takes about 30 seconds.'}</p>
+              <p className="mt-5 text-center text-[14px] text-rp-muted">{isLast ? 'It opens right here. No spam.' : 'Takes about 30 seconds.'}</p>
             </form>
           )}
         </div>
