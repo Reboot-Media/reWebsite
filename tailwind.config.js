@@ -24,6 +24,20 @@ export default {
           border: '#E4D9FF',
           grid: '#DDD6F3',
         },
+        // Reboot Partners company brand (Field Notes link page): Apple-style
+        // light neutrals with the logo's purple as the only accent.
+        rp: {
+          ink: '#1D1D1F',
+          muted: '#6E6E73',
+          paper: '#F5F5F7',
+          card: '#FFFFFF',
+          stone: '#D2D2D7',
+          line: '#86868B',
+          purple: '#7B2CBF',
+          'purple-deep': '#5A189A',
+          'purple-tint': '#F4ECFB',
+          danger: '#B3261E',
+        },
         success: '#27A244',
         danger: '#C0392B',
         roof: {
