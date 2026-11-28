@@ -24,21 +24,18 @@ export default {
           border: '#E4D9FF',
           grid: '#DDD6F3',
         },
-        // Reboot Partners company brand (Field Notes link page, IG):
-        // violet-black ink + warm white, accent = the logo's purples.
+        // Reboot Partners company brand (Field Notes link page): Apple-style
+        // light neutrals with the logo's purple as the only accent.
         rp: {
-          ink: '#1A1626',
-          'ink-deep': '#120E22',
-          paper: '#F7F5F2',
-          card: '#FFFDFB',
-          stone: '#E6E2DC',
-          line: '#8E8899',
-          muted: '#625D70',
-          mist: '#B8B2C8',
+          ink: '#1D1D1F',
+          muted: '#6E6E73',
+          paper: '#F5F5F7',
+          card: '#FFFFFF',
+          stone: '#D2D2D7',
+          line: '#86868B',
           purple: '#7B2CBF',
           'purple-deep': '#5A189A',
-          'purple-darker': '#3C096C',
-          'purple-light': '#C77DFF',
+          'purple-tint': '#F4ECFB',
           danger: '#B3261E',
         },
         success: '#27A244',
