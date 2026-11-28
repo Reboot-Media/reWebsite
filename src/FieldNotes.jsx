@@ -4,7 +4,7 @@ import { formatPhone, isCity, isEmail, isFullName, isPhone } from './roofers/val
 import { captureAttribution, getAttribution, initAnalytics, newEventId, postLead, trackEvent } from './roofers/tracking.js';
 
 // Link-in-bio page for the Instagram "Field Notes" series. Reboot Partners
-// company brand (rp-* tokens: navy, warm white, stone, brass), NOT the Reboot
+// company brand (rp-* tokens: violet-black ink, warm white, logo purple), NOT the Reboot
 // Media site look. The top is the same title card as the reel cover so the tap
 // from Instagram lands on what they just saw. The form is short numbered
 // steps, one or two fields per screen, and the checklist opens right here. The request
@@ -102,14 +102,14 @@ function stepErrors(step, f) {
 
 const AUTO_ADVANCE_MS = 320;
 
-const focus = 'outline-none focus-visible:ring-2 focus-visible:ring-rp-brass focus-visible:ring-offset-2 focus-visible:ring-offset-rp-card';
+const focus = 'outline-none focus-visible:ring-2 focus-visible:ring-rp-purple focus-visible:ring-offset-2 focus-visible:ring-offset-rp-card';
 const pad2 = (n) => String(n).padStart(2, '0');
 
 function Field({ id, name, value, onChange, error }) {
   const m = FIELD_META[name];
   return (
     <div className="mb-5">
-      <label htmlFor={id} className="mb-2 block text-[15px] font-semibold text-rp-navy">{m.label}</label>
+      <label htmlFor={id} className="mb-2 block text-[15px] font-semibold text-rp-ink">{m.label}</label>
       <input
         id={id}
         name={name}
@@ -119,7 +119,7 @@ function Field({ id, name, value, onChange, error }) {
         autoComplete={m.autoComplete}
         aria-invalid={error ? 'true' : 'false'}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={`min-h-[52px] w-full rounded-[4px] border bg-white px-4 py-3 text-[17px] text-rp-navy ${focus} ${error ? 'border-rp-danger' : 'border-rp-line'}`}
+        className={`min-h-[52px] w-full rounded-[4px] border bg-white px-4 py-3 text-[17px] text-rp-ink ${focus} ${error ? 'border-rp-danger' : 'border-rp-line'}`}
       />
       {error && <p id={`${id}-error`} className="mt-2 text-sm text-rp-danger">{error}</p>}
     </div>
@@ -135,7 +135,7 @@ function Choice({ name, legend, options, value, onChange, onPick, error }) {
       onPointerDown={() => (pointer.current = true)}
       onKeyDown={() => (pointer.current = false)}
     >
-      <legend className="mb-5 block text-[22px] font-bold leading-[1.2] tracking-[-0.01em] text-rp-navy [text-wrap:balance]">{legend}</legend>
+      <legend className="mb-5 block text-[22px] font-bold leading-[1.2] tracking-[-0.01em] text-rp-ink [text-wrap:balance]">{legend}</legend>
       <div className="flex flex-col gap-2.5">
         {options.map((o) => {
           const on = value === o;
@@ -144,7 +144,7 @@ function Choice({ name, legend, options, value, onChange, onPick, error }) {
             <label
               key={o}
               htmlFor={id}
-              className={`flex min-h-[54px] cursor-pointer items-center gap-3 rounded-[4px] border px-4 py-3 text-[17px] transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-rp-brass has-[:focus-visible]:ring-offset-2 ${on ? 'border-rp-navy bg-rp-navy text-rp-paper' : 'border-rp-stone bg-white text-rp-navy hover:border-rp-line'}`}
+              className={`flex min-h-[54px] cursor-pointer items-center gap-3 rounded-[4px] border px-4 py-3 text-[17px] transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-rp-purple has-[:focus-visible]:ring-offset-2 ${on ? 'border-rp-purple-deep bg-rp-purple-deep text-white' : 'border-rp-stone bg-white text-rp-ink hover:border-rp-line'}`}
             >
               <input
                 type="radio"
@@ -157,8 +157,8 @@ function Choice({ name, legend, options, value, onChange, onPick, error }) {
                 className="sr-only"
               />
               {/* Visible dot so the choice never rests on color alone. */}
-              <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${on ? 'border-rp-brass-light' : 'border-rp-line'}`}>
-                {on && <span className="h-2.5 w-2.5 rounded-full bg-rp-brass-light" />}
+              <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${on ? 'border-white' : 'border-rp-line'}`}>
+                {on && <span className="h-2.5 w-2.5 rounded-full bg-white" />}
               </span>
               {o}
             </label>
@@ -175,14 +175,14 @@ function StepCount({ step, total }) {
   return (
     <div className="mb-7">
       <div className="mb-3 flex items-baseline justify-between">
-        <span className="text-[13px] font-semibold uppercase tracking-[0.18em] text-rp-brass-text tabular-nums">
+        <span className="text-[13px] font-semibold uppercase tracking-[0.18em] text-rp-purple-deep tabular-nums">
           Step {pad2(step)} <span className="text-rp-muted">/ {pad2(total)}</span>
         </span>
         <span className="text-[13px] text-rp-muted">About 30 seconds</span>
       </div>
       <div role="progressbar" aria-label="Form progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={step} className="flex gap-1.5">
         {Array.from({ length: total }, (_, i) => (
-          <span key={i} className={`h-[3px] flex-1 rounded-full transition-colors duration-300 ${i < step ? 'bg-rp-navy' : 'bg-rp-stone'}`} />
+          <span key={i} className={`h-[3px] flex-1 rounded-full transition-colors duration-300 ${i < step ? 'bg-rp-purple' : 'bg-rp-stone'}`} />
         ))}
       </div>
     </div>
@@ -191,8 +191,8 @@ function StepCount({ step, total }) {
 
 function Wordmark() {
   return (
-    <a href="/" className={`flex items-center gap-3 whitespace-nowrap text-rp-paper ${focus} focus-visible:ring-offset-rp-navy-deep`}>
-      <img src="/logo.png" alt="" className="h-6 w-6 brightness-0 invert" />
+    <a href="/" className={`flex items-center gap-3 whitespace-nowrap text-rp-paper ${focus} focus-visible:ring-offset-rp-ink-deep`}>
+      <img src="/logo.png" alt="" className="h-7 w-7" />
       <span className="text-[14px] font-bold uppercase tracking-[0.22em]">Reboot Partners</span>
     </a>
   );
@@ -200,12 +200,12 @@ function Wordmark() {
 
 // Top of the page = the reel cover, set in the website's editorial style
 // (Notion "Website Design": Palantir / Shore Capital / NewSpring refs):
-// midnight navy, hairline rules, big restrained type, no effects.
+// violet-black ink, hairline rules, big restrained type, no effects.
 const STATS = [['08', 'Checks'], ['03', 'Texts to copy'], ['30s', 'To get it']];
 
 function TitleCard({ compact = false }) {
   return (
-    <section className="bg-rp-navy-deep text-rp-paper print:bg-white print:text-black">
+    <section className="bg-rp-ink-deep text-rp-paper print:bg-white print:text-black">
       <div className="mx-auto max-w-[1120px] px-5 md:px-10">
         <div className="flex min-h-[64px] items-center justify-between border-b border-white/15 print:hidden">
           <Wordmark />
@@ -213,8 +213,8 @@ function TitleCard({ compact = false }) {
         </div>
         <div className={compact ? 'pb-12 pt-10 md:pb-16' : 'pb-20 pt-8 md:pb-40 md:pt-20'}>
           <div className="max-w-[540px]">
-            <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-rp-brass-light">
-              <span aria-hidden="true" className="h-px w-8 bg-rp-brass" />Field Notes 01
+            <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-rp-purple-light">
+              <span aria-hidden="true" className="h-px w-8 bg-rp-purple" />Field Notes 01
             </p>
             <h1 className={`mt-5 font-medium leading-[0.95] tracking-[-0.045em] ${compact ? 'text-[48px] md:text-[72px]' : 'text-[60px] md:text-[96px]'}`}>
               Dry land.
@@ -249,13 +249,13 @@ function Checklist() {
       <div className="space-y-8">
         {CHECKLIST.map((g, gi) => (
           <section key={g.group}>
-            <h2 className="mb-4 flex items-baseline gap-3 border-b border-rp-stone pb-3 text-[13px] font-bold uppercase tracking-[0.18em] text-rp-navy">
-              <span className="tabular-nums text-rp-brass-text">{pad2(gi + 1)}</span>{g.group}
+            <h2 className="mb-4 flex items-baseline gap-3 border-b border-rp-stone pb-3 text-[13px] font-bold uppercase tracking-[0.18em] text-rp-ink">
+              <span className="tabular-nums text-rp-purple-deep">{pad2(gi + 1)}</span>{g.group}
             </h2>
             <ul className="space-y-4">
               {g.items.map((t) => (
-                <li key={t} className="flex gap-3.5 text-[17px] leading-[1.55] text-rp-navy">
-                  <span aria-hidden="true" className="mt-[3px] h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-rp-brass" />
+                <li key={t} className="flex gap-3.5 text-[17px] leading-[1.55] text-rp-ink">
+                  <span aria-hidden="true" className="mt-[3px] h-[18px] w-[18px] shrink-0 rounded-[4px] border-2 border-rp-purple" />
                   {t}
                 </li>
               ))}
@@ -263,12 +263,12 @@ function Checklist() {
           </section>
         ))}
       </div>
-      <div className="mt-12 rounded-[6px] bg-rp-navy p-6 text-rp-paper md:p-8">
-        <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-rp-brass-light">Copy these today</p>
+      <div className="mt-12 rounded-[6px] bg-rp-ink-deep p-6 text-rp-paper md:p-8">
+        <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-rp-purple-light">Copy these today</p>
         <h2 className="mt-2 text-[22px] font-bold">3 texts that do the follow-up for you</h2>
         <dl className="mt-6 space-y-5">
           {TEXTS.map(([k, v]) => (
-            <div key={k} className="border-l-2 border-rp-brass pl-4">
+            <div key={k} className="border-l-2 border-rp-purple pl-4">
               <dt className="text-[13px] font-semibold uppercase tracking-[0.14em] text-rp-mist">{k}</dt>
               <dd className="mt-1.5 text-[17px] leading-[1.55]">{v}</dd>
             </div>
@@ -278,12 +278,12 @@ function Checklist() {
       <button
         type="button"
         onClick={() => window.print()}
-        className={`mt-8 h-12 rounded-[4px] border border-rp-navy px-5 text-[16px] font-semibold text-rp-navy transition-colors hover:bg-rp-navy hover:text-rp-paper print:hidden ${focus}`}
+        className={`mt-8 h-12 rounded-[4px] border border-rp-purple-deep px-5 text-[16px] font-semibold text-rp-purple-deep transition-colors hover:bg-rp-purple-deep hover:text-white print:hidden ${focus}`}
       >
         Print or save as PDF
       </button>
       <p className="mt-8 border-t border-rp-stone pt-6 text-[16px] leading-[1.6] text-rp-muted">
-        <span className="font-semibold text-rp-navy">You focus on roofing. We handle everything else.</span> Questions about any of this? DM us on Instagram and Kendall will answer personally.
+        <span className="font-semibold text-rp-ink">You focus on roofing. We handle everything else.</span> Questions about any of this? DM us on Instagram and Kendall will answer personally.
       </p>
     </div>
   );
@@ -374,11 +374,11 @@ export default function FieldNotes() {
 
   const isLast = step === total - 1;
   const enter = step === 0 && direction > 0 ? '' : direction > 0 ? 'animate-question-in' : 'animate-question-back';
-  const primaryBtn = `group inline-flex h-14 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[4px] bg-rp-navy px-5 text-[17px] font-semibold text-rp-paper transition-[background-color,transform] duration-150 hover:bg-rp-navy-soft active:scale-[0.97] motion-reduce:transition-none ${focus}`;
-  const backBtn = `h-14 shrink-0 rounded-[4px] border border-rp-line px-6 text-[17px] font-semibold text-rp-navy transition-[background-color,transform] duration-150 hover:bg-rp-paper active:scale-[0.97] motion-reduce:transition-none ${focus}`;
+  const primaryBtn = `group inline-flex h-14 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[4px] bg-rp-purple-deep px-5 text-[17px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-rp-purple-darker active:scale-[0.97] motion-reduce:transition-none ${focus}`;
+  const backBtn = `h-14 shrink-0 rounded-[4px] border border-rp-line px-6 text-[17px] font-semibold text-rp-ink transition-[background-color,transform] duration-150 hover:bg-rp-paper active:scale-[0.97] motion-reduce:transition-none ${focus}`;
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-rp-paper font-sans text-[17px] text-rp-navy antialiased">
+    <div className="min-h-screen overflow-x-hidden bg-rp-paper font-sans text-[17px] text-rp-ink antialiased">
       <TitleCard compact={sent} />
       <main className="mx-auto max-w-[1120px] px-5 pb-16 md:px-10">
         {sent ? (
@@ -431,7 +431,7 @@ export default function FieldNotes() {
       <footer className="border-t border-rp-stone print:hidden">
         <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-2 px-5 py-8 md:px-10 text-sm text-rp-muted md:px-8">
           <span>© {new Date().getFullYear()} Reboot Partners · <a href="/privacy.html" className={`underline underline-offset-4 ${focus}`}>Privacy</a></span>
-          <span className="font-medium text-rp-navy">You focus on roofing. We handle everything else.</span>
+          <span className="font-medium text-rp-ink">You focus on roofing. We handle everything else.</span>
         </div>
       </footer>
     </div>
