@@ -105,9 +105,6 @@ const AUTO_ADVANCE_MS = 320;
 const focus = 'outline-none focus-visible:ring-2 focus-visible:ring-rp-brass focus-visible:ring-offset-2 focus-visible:ring-offset-rp-card';
 const pad2 = (n) => String(n).padStart(2, '0');
 
-// Faint film grain so the navy reads like a still, not a flat web block.
-const GRAIN = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E\")";
-
 function Field({ id, name, value, onChange, error }) {
   const m = FIELD_META[name];
   return (
@@ -122,7 +119,7 @@ function Field({ id, name, value, onChange, error }) {
         autoComplete={m.autoComplete}
         aria-invalid={error ? 'true' : 'false'}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={`min-h-[52px] w-full rounded-[10px] border bg-white px-4 py-3 text-[17px] text-rp-navy ${focus} ${error ? 'border-rp-danger' : 'border-rp-line'}`}
+        className={`min-h-[52px] w-full rounded-[4px] border bg-white px-4 py-3 text-[17px] text-rp-navy ${focus} ${error ? 'border-rp-danger' : 'border-rp-line'}`}
       />
       {error && <p id={`${id}-error`} className="mt-2 text-sm text-rp-danger">{error}</p>}
     </div>
@@ -147,7 +144,7 @@ function Choice({ name, legend, options, value, onChange, onPick, error }) {
             <label
               key={o}
               htmlFor={id}
-              className={`flex min-h-[54px] cursor-pointer items-center gap-3 rounded-[10px] border px-4 py-3 text-[17px] transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-rp-brass has-[:focus-visible]:ring-offset-2 ${on ? 'border-rp-navy bg-rp-navy text-rp-paper' : 'border-rp-stone bg-white text-rp-navy hover:border-rp-line'}`}
+              className={`flex min-h-[54px] cursor-pointer items-center gap-3 rounded-[4px] border px-4 py-3 text-[17px] transition-colors duration-150 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-rp-brass has-[:focus-visible]:ring-offset-2 ${on ? 'border-rp-navy bg-rp-navy text-rp-paper' : 'border-rp-stone bg-white text-rp-navy hover:border-rp-line'}`}
             >
               <input
                 type="radio"
@@ -201,26 +198,45 @@ function Wordmark() {
   );
 }
 
-// The reel cover, as the top of the page.
+// Top of the page = the reel cover, set in the website's editorial style
+// (Notion "Website Design": Palantir / Shore Capital / NewSpring refs):
+// midnight navy, hairline rules, big restrained type, no effects.
+const STATS = [['08', 'Checks'], ['03', 'Texts to copy'], ['30s', 'To get it']];
+
 function TitleCard({ compact = false }) {
   return (
-    <section
-      className="relative overflow-hidden bg-rp-navy-deep text-rp-paper print:bg-white print:text-black"
-      style={{ backgroundImage: `radial-gradient(120% 80% at 80% 0%, rgba(176,141,87,0.10), transparent 60%), ${GRAIN}` }}
-    >
-      <div className={`mx-auto max-w-[1040px] px-4 md:px-8 ${compact ? 'pb-10 pt-8 md:pb-14' : 'pb-20 pt-6 md:pb-36 md:pt-14'}`}>
-        <div className="print:hidden"><Wordmark /></div>
-        <div className={`max-w-[480px] ${compact ? 'mt-10' : 'mt-8 md:mt-20'}`}>
-          <span aria-hidden="true" className="block h-px w-14 bg-rp-brass" />
-          <p className="mt-4 text-[13px] font-semibold uppercase tracking-[0.24em] text-rp-brass-light">Field Notes 01</p>
-          <h1 className={`mt-3 font-extrabold uppercase leading-[0.92] tracking-[-0.035em] ${compact ? 'text-[44px] md:text-[64px]' : 'text-[56px] md:text-[88px]'}`}>
-            Dry land
-          </h1>
-          <p className={`mt-5 max-w-[36ch] leading-[1.55] text-rp-mist ${compact ? 'text-[17px]' : 'text-[17px] md:text-[19px]'}`}>
-            {compact
-              ? 'The winter pipeline checklist. Go down the list. Anything you can\'t check off is the first thing to fix before January.'
-              : 'The winter pipeline checklist. 8 checks and 3 texts that keep a roofing company busy when the weather won\'t.'}
-          </p>
+    <section className="bg-rp-navy-deep text-rp-paper print:bg-white print:text-black">
+      <div className="mx-auto max-w-[1120px] px-5 md:px-10">
+        <div className="flex min-h-[64px] items-center justify-between border-b border-white/15 print:hidden">
+          <Wordmark />
+          <span className="hidden text-[12px] font-medium uppercase tracking-[0.2em] text-rp-mist sm:inline">Field Notes · No. 01</span>
+        </div>
+        <div className={compact ? 'pb-12 pt-10 md:pb-16' : 'pb-20 pt-8 md:pb-40 md:pt-20'}>
+          <div className="max-w-[540px]">
+            <p className="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.22em] text-rp-brass-light">
+              <span aria-hidden="true" className="h-px w-8 bg-rp-brass" />Field Notes 01
+            </p>
+            <h1 className={`mt-5 font-medium leading-[0.95] tracking-[-0.045em] ${compact ? 'text-[48px] md:text-[72px]' : 'text-[60px] md:text-[96px]'}`}>
+              Dry land.
+            </h1>
+            <p className="mt-6 text-[19px] font-medium leading-snug text-rp-paper md:text-[22px]">The winter pipeline checklist.</p>
+            <p className="mt-3 max-w-[40ch] text-[16px] leading-[1.6] text-rp-mist md:text-[17px]">
+              {compact
+                ? 'Go down the list. Anything you can\'t check off is the first thing to fix before January.'
+                : 'What we run so a roofing company stays busy when the weather won\'t.'}
+            </p>
+            {!compact && (
+              <dl className="mt-10 hidden max-w-[460px] md:grid grid-cols-3 border-t border-white/15">
+                {STATS.map(([n, l], i) => (
+                  <div key={l} className={`pt-4 ${i ? 'border-l border-white/15 pl-4' : 'pr-4'}`}>
+                    <dt className="sr-only">{l}</dt>
+                    <dd className="text-[28px] font-medium leading-none tracking-[-0.03em] tabular-nums md:text-[34px]">{n}</dd>
+                    <dd className="mt-2 text-[12px] uppercase tracking-[0.14em] text-rp-mist">{l}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
         </div>
       </div>
     </section>
@@ -247,7 +263,7 @@ function Checklist() {
           </section>
         ))}
       </div>
-      <div className="mt-12 rounded-[14px] bg-rp-navy p-6 text-rp-paper md:p-8">
+      <div className="mt-12 rounded-[6px] bg-rp-navy p-6 text-rp-paper md:p-8">
         <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-rp-brass-light">Copy these today</p>
         <h2 className="mt-2 text-[22px] font-bold">3 texts that do the follow-up for you</h2>
         <dl className="mt-6 space-y-5">
@@ -262,7 +278,7 @@ function Checklist() {
       <button
         type="button"
         onClick={() => window.print()}
-        className={`mt-8 h-12 rounded-[10px] border border-rp-navy px-5 text-[16px] font-semibold text-rp-navy transition-colors hover:bg-rp-navy hover:text-rp-paper print:hidden ${focus}`}
+        className={`mt-8 h-12 rounded-[4px] border border-rp-navy px-5 text-[16px] font-semibold text-rp-navy transition-colors hover:bg-rp-navy hover:text-rp-paper print:hidden ${focus}`}
       >
         Print or save as PDF
       </button>
@@ -358,22 +374,22 @@ export default function FieldNotes() {
 
   const isLast = step === total - 1;
   const enter = step === 0 && direction > 0 ? '' : direction > 0 ? 'animate-question-in' : 'animate-question-back';
-  const primaryBtn = `group inline-flex h-14 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] bg-rp-navy px-5 text-[17px] font-semibold text-rp-paper transition-[background-color,transform] duration-150 hover:bg-rp-navy-soft active:scale-[0.97] motion-reduce:transition-none ${focus}`;
-  const backBtn = `h-14 shrink-0 rounded-[10px] border border-rp-line px-6 text-[17px] font-semibold text-rp-navy transition-[background-color,transform] duration-150 hover:bg-rp-paper active:scale-[0.97] motion-reduce:transition-none ${focus}`;
+  const primaryBtn = `group inline-flex h-14 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-[4px] bg-rp-navy px-5 text-[17px] font-semibold text-rp-paper transition-[background-color,transform] duration-150 hover:bg-rp-navy-soft active:scale-[0.97] motion-reduce:transition-none ${focus}`;
+  const backBtn = `h-14 shrink-0 rounded-[4px] border border-rp-line px-6 text-[17px] font-semibold text-rp-navy transition-[background-color,transform] duration-150 hover:bg-rp-paper active:scale-[0.97] motion-reduce:transition-none ${focus}`;
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-rp-paper font-sans text-[17px] text-rp-navy antialiased">
       <TitleCard compact={sent} />
-      <main className="mx-auto max-w-[1040px] px-4 pb-16 md:px-8">
+      <main className="mx-auto max-w-[1120px] px-5 pb-16 md:px-10">
         {sent ? (
-          <div role="status" className="relative -mt-6 mx-auto max-w-[680px] rounded-[16px] border border-rp-stone bg-rp-card p-6 shadow-[0_30px_60px_-30px_rgba(14,24,48,0.35)] md:p-10">
+          <div role="status" className="relative -mt-6 mx-auto max-w-[680px] rounded-[6px] border border-rp-stone bg-rp-card p-6 shadow-[0_24px_48px_-32px_rgba(14,24,48,0.45)] md:p-10">
             <Checklist />
           </div>
         ) : (
           <form
             onSubmit={submit}
             noValidate
-            className="relative -mt-16 ml-auto max-w-[520px] rounded-[16px] border border-rp-stone bg-rp-card p-6 shadow-[0_30px_60px_-30px_rgba(14,24,48,0.45)] md:-mt-24 md:mr-0 md:p-9 lg:-mt-72"
+            className="relative -mt-14 ml-auto max-w-[500px] rounded-[6px] border border-rp-stone bg-rp-card p-6 shadow-[0_24px_48px_-32px_rgba(14,24,48,0.55)] md:-mt-24 md:mr-0 md:p-9 lg:-mt-[440px]"
           >
             <StepCount step={step + 1} total={total} />
             <div aria-live="polite" className="sr-only">{live}</div>
@@ -413,7 +429,7 @@ export default function FieldNotes() {
         )}
       </main>
       <footer className="border-t border-rp-stone print:hidden">
-        <div className="mx-auto flex max-w-[1040px] flex-wrap items-center justify-between gap-2 px-4 py-8 text-sm text-rp-muted md:px-8">
+        <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-2 px-5 py-8 md:px-10 text-sm text-rp-muted md:px-8">
           <span>© {new Date().getFullYear()} Reboot Partners · <a href="/privacy.html" className={`underline underline-offset-4 ${focus}`}>Privacy</a></span>
           <span className="font-medium text-rp-navy">You focus on roofing. We handle everything else.</span>
         </div>
