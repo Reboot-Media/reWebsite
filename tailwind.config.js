@@ -24,6 +24,22 @@ export default {
           border: '#E4D9FF',
           grid: '#DDD6F3',
         },
+        // Reboot Partners company brand (Field Notes link page, IG).
+        rp: {
+          navy: '#14213D',
+          'navy-deep': '#0E1830',
+          'navy-soft': '#24324F',
+          paper: '#F7F4EE',
+          card: '#FFFDF9',
+          stone: '#E7E1D6',
+          line: '#8F8676',
+          muted: '#6B655A',
+          brass: '#B08D57',
+          'brass-text': '#7A5F36',
+          'brass-light': '#C9A774',
+          mist: '#B7AE9C',
+          danger: '#B3261E',
+        },
         success: '#27A244',
         danger: '#C0392B',
         roof: {
