@@ -295,16 +295,22 @@ export default function FieldNotes() {
 
   const send = (f) => {
     const spam = f.referral_code.trim().length > 0;
+    const attribution = getAttribution();
+    // Which post sent them comes from the link (?utm_content=fn01), not the page.
+    const post = String(attribution.utm_content || '').replace(/[^a-z0-9]/gi, '').slice(0, 24);
+    const tags = ['FieldNotes'];
+    if (post) tags.push(`FieldNotes-${post.toUpperCase()}`);
+    if (spam) tags.push('SpamSuspect');
     postLead({
       ...f,
       event_id: newEventId(),
       event_name: 'Lead',
       stage: 'field_notes',
-      tags: spam ? ['FieldNotes', 'FieldNotes01', 'SpamSuspect'] : ['FieldNotes', 'FieldNotes01'],
+      tags,
       qualified: false,
       spam,
       page: 'field-notes',
-      attribution: getAttribution(),
+      attribution,
     });
     if (!spam) trackEvent('field_notes_submit');
     setSent(true);
