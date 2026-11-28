@@ -199,7 +199,7 @@ function Nav() {
 function Hero({ done = false }) {
   return (
     <section className="px-5 pb-8 pt-10 text-center md:pb-14 md:pt-24">
-      <p className="text-[17px] font-semibold text-rp-purple-deep md:text-[19px]">Field Notes 01</p>
+      <p className="text-[17px] font-semibold text-rp-purple-deep md:text-[19px]">Field Notes</p>
       <h1 className="mx-auto mt-2 text-[48px] font-semibold leading-[1.05] tracking-[-0.03em] text-rp-ink md:text-[80px]">
         {done ? 'Here’s your checklist.' : 'Dry land.'}
       </h1>
