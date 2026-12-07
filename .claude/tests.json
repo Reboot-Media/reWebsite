@@ -1,1 +1,6 @@
-{"unit": "node scripts/check-lead-attribution.mjs", "integration": "npm run build", "system": null}
+{
+  "unit": "npm run lint:complexity && node scripts/check-lead-attribution.mjs && node scripts/lead.property.check.mjs && node src/roofers/validate.check.mjs && node src/roofers/validate.property.check.mjs && node scripts/intakeRouter.check.mjs",
+  "integration": "npm run build",
+  "system": null,
+  "mutation": "npm run test:mutate:intake"
+}
