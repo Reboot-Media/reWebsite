@@ -1,5 +1,6 @@
 import { Component, useState, useRef, useEffect, lazy, Suspense } from 'react'
-import { formatPhone, isCity, isEmail, isFullName, isPhone } from './validate.js'
+import { formatPhone, isCity, isEmail, isFullName, isPhone, isZip } from './validate.js'
+import { evaluateHardGates, ROUTE_COPY } from './intakeRouter.js'
 import { newEventId, trackLead, trackStep, postLead, getAttribution } from './tracking'
 import { CALENDLY_URL } from './calendlyUrl.js'
 import { navigate } from '../navigate.js'
@@ -66,6 +67,7 @@ const initialFields = {
   phone: '',
   decisionMaker: '',
   city: '',
+  zipCode: '',
   annualRevenue: '',
   hasWebsite: '',
   websiteUrl: '',
@@ -304,14 +306,29 @@ function ProgressBar({ label, current, total, done }) {
 }
 
 function NurtureMessage() {
+  const copy = ROUTE_COPY.nurture
   return (
     <div role="status" className="rounded-2xl border border-roof-border-subtle bg-roof-surface p-8">
-      <p className="text-[17px] font-medium text-roof-ink">
-        Thanks — we'd want the decision-maker in the room for this one.
-      </p>
+      <p className="text-[17px] font-medium text-roof-ink">{copy.heading}</p>
       <ul className="mt-4 list-inside list-disc space-y-2 text-[17px] text-roof-ink">
-        <li>Loop in the owner, or whoever signs off on marketing spend.</li>
-        <li>Come back together and we'll walk you both through it.</li>
+        {copy.bullets.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function ArcStandaloneMessage() {
+  const copy = ROUTE_COPY.arc_standalone
+  return (
+    <div role="status" className="rounded-2xl border border-roof-border-subtle bg-roof-surface p-8">
+      <h3 className="text-xl font-semibold text-roof-ink">{copy.heading}</h3>
+      <p className="mt-3 text-[17px] text-roof-ink">{copy.summary}</p>
+      <ul className="mt-4 list-inside list-disc space-y-2 text-[17px] text-roof-ink">
+        {copy.bullets.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
       </ul>
     </div>
   )
@@ -377,9 +394,11 @@ export default function PreQualForm({ segment = null }) {
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
   const [qualified, setQualified] = useState(false)
+  const [route, setRoute] = useState('stage1_discovery')
   const [booked, setBooked] = useState(false)
   const [liveMessage, setLiveMessage] = useState('')
   const startedRef = useRef(false)
+  const mountedAtRef = useRef(Date.now())
   const fieldsRef = useRef(fields)
   fieldsRef.current = fields
   const advanceTimer = useRef(null)
@@ -437,6 +456,8 @@ export default function PreQualForm({ segment = null }) {
     else if (!isPhone(fields.phone)) e.phone = 'Enter a 10-digit US phone number, like (555) 234-5678.'
     if (!fields.city.trim()) e.city = 'Enter the city you operate in.'
     else if (!isCity(fields.city)) e.city = 'Enter a city name, letters only.'
+    if (!fields.zipCode.trim()) e.zipCode = 'Enter your main service area ZIP code.'
+    else if (!isZip(fields.zipCode)) e.zipCode = 'Enter a 5-digit US ZIP code.'
     return e
   }
 
@@ -501,15 +522,15 @@ export default function PreQualForm({ segment = null }) {
     // picks "Under $3K" still books a call; the LowBudget tag is what tells
     // sales what they're walking into. Only someone who can't say yes at all
     // gets routed to nurture.
-    const isQualified = fields.decisionMaker !== 'No'
-
-    // Honeypot tripped. This FLAGS the submit, it does not block it: the
-    // person proceeds as normal, the CRM row is tagged SpamSuspect, and the
-    // Meta conversion is withheld. See initialFields for the honeypot name.
     const trippedHoneypot = fields.referral_code.trim().length > 0
+    const submissionMs = Math.max(0, Date.now() - mountedAtRef.current)
+    const gates = evaluateHardGates({ ...fields, spam: trippedHoneypot, submission_ms: submissionMs })
+    const initialRoute = gates.deterministicRoute
+    const isQualified = initialRoute === 'stage1_discovery'
 
     let tags
-    if (!isQualified) tags = ['Nurture']
+    if (initialRoute === 'nurture') tags = ['Nurture']
+    else if (initialRoute === 'arc_standalone') tags = ['ArcStandalone']
     else if (fields.adSpend === quiz.tier2) tags = ['Qualified', 'Tier2']
     else if (fields.adSpend === quiz.lowBudget) tags = ['Qualified', 'LowBudget']
     else tags = ['Qualified']
@@ -535,18 +556,27 @@ export default function PreQualForm({ segment = null }) {
       tags,
       qualified: isQualified,
       spam: trippedHoneypot,
+      submission_ms: submissionMs,
       page: segment ? segment.slug : 'roofers',
       segment: segment ? segment.key : '',
       attribution: getAttribution(),
+    }).then((res) => {
+      if (res && typeof res.route === 'string') {
+        setRoute(res.route)
+        setQualified(res.route === 'stage1_discovery')
+      }
     })
 
     navigatedRef.current = true
+    setRoute(initialRoute)
     setQualified(isQualified)
     setSubmitted(true)
     setLiveMessage(
       isQualified
         ? "You're qualified — book your appointment."
-        : "We might not be the right fit yet — here's how to get ready."
+        : initialRoute === 'arc_standalone'
+          ? 'Your best fit right now: the Arc CRM & Estimate System.'
+          : "We might not be the right fit yet — here's how to get ready."
     )
   }
 
@@ -634,14 +664,24 @@ export default function PreQualForm({ segment = null }) {
                   autoComplete="tel"
                 />
               </div>
-              <TextField
-                id="pq-city"
-                label="What city do you operate in?"
-                value={fields.city}
-                onChange={(v) => update('city', v)}
-                error={errors.city}
-                autoComplete="address-level2"
-              />
+              <div className="grid gap-x-4 sm:grid-cols-2">
+                <TextField
+                  id="pq-city"
+                  label="What city do you operate in?"
+                  value={fields.city}
+                  onChange={(v) => update('city', v)}
+                  error={errors.city}
+                  autoComplete="address-level2"
+                />
+                <TextField
+                  id="pq-zipCode"
+                  label="Service area ZIP"
+                  value={fields.zipCode}
+                  onChange={(v) => update('zipCode', v)}
+                  error={errors.zipCode}
+                  autoComplete="postal-code"
+                />
+              </div>
               <TextAreaField
                 id="pq-drivingFactor"
                 label={quiz.drivingFactorLabel}
@@ -683,14 +723,17 @@ export default function PreQualForm({ segment = null }) {
 
       {submitted && (
         <div>
-          {qualified ? (
+          {route === 'stage1_discovery' ? (
             booked ? (
               <ConfirmationMessage />
             ) : (
               <div>
-                <h3 className="mb-4 text-[17px] font-semibold text-roof-ink">
-                  You're in — pick a time that works.
+                <h3 className="mb-2 text-[17px] font-semibold text-roof-ink">
+                  {ROUTE_COPY.stage1_discovery.heading}
                 </h3>
+                <p className="mb-4 text-sm text-roof-muted">
+                  {ROUTE_COPY.stage1_discovery.summary}
+                </p>
                 <SchedulerBoundary name={fields.fullName} email={fields.email}>
                 <Suspense fallback={<CalendlyFallback />}>
                   <CalendlyEmbed
@@ -709,6 +752,8 @@ export default function PreQualForm({ segment = null }) {
                 </SchedulerBoundary>
               </div>
             )
+          ) : route === 'arc_standalone' ? (
+            <ArcStandaloneMessage />
           ) : (
             <NurtureMessage />
           )}

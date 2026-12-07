@@ -28,6 +28,7 @@ export const isFullName = (v) => FULL_NAME_RE.test(String(v ?? '').trim())
 export const isEmail = (v) => EMAIL_RE.test(String(v ?? '').trim())
 export const isPhone = (v) => usDigits(v) !== ''
 export const isCity = (v) => CITY_RE.test(String(v ?? '').trim())
+export const isZip = (v) => /^\d{5}(-\d{4})?$/.test(String(v ?? '').trim())
 export const isWebsite = (v) => WEBSITE_RE.test(String(v ?? '').trim())
 
 const STATES = {

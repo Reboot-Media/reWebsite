@@ -29,6 +29,15 @@
 // commit them. The dataset ID default below ('943826127904095') is the
 // public Meta pixel ID, not a secret — Meta dataset IDs equal pixel IDs.
 
+import { callJevSystemOne } from '../_shared/jevClient.js'
+import {
+  buildIntakeJevQuestions,
+  buildIntakeJevState,
+  evaluateHardGates,
+  parseLockedZips,
+  resolveIntakeDecision,
+} from '../../src/roofers/intakeRouter.js'
+
 const DEFAULT_DATASET_ID = '943826127904095'
 const CAPI_VERSION = 'v21.0'
 
@@ -198,41 +207,95 @@ async function forwardToRebootCrm(payload, context) {
   }
 }
 
+export async function runIntakeRouting(payload, env = {}, fetchImpl) {
+  const lockedZips = parseLockedZips(env.LEGACY_HOLDCO_ZIPS || env.LOCKED_TERRITORY_ZIPS || '')
+  const gates = evaluateHardGates(payload, lockedZips)
+  const shadowEnabled = env.JEV_SHADOW_ENABLED !== 'false'
+  const jevResult =
+    shadowEnabled && env.TYPESAFE_API_KEY
+      ? await callJevSystemOne({
+          apiKey: env.TYPESAFE_API_KEY,
+          state: buildIntakeJevState(payload, gates),
+          questions: buildIntakeJevQuestions(),
+          fetchImpl,
+        })
+      : { ok: false, error: env.TYPESAFE_API_KEY ? 'shadow_disabled' : 'missing_api_key', latencyMs: 0 }
+
+  const decision = resolveIntakeDecision({
+    payload,
+    lockedZips,
+    jevResult,
+    mode: env.JEV_INTAKE_MODE === 'active' ? 'active' : 'shadow',
+  })
+
+  console.log(
+    '[lead:jev_shadow]',
+    JSON.stringify({
+      event_id: payload.event_id,
+      model: decision.model_version,
+      mode: decision.mode,
+      deterministic_route: decision.deterministic_route,
+      shadow_route: decision.shadow_route,
+      final_route: decision.final_route,
+      fallback_reasons: decision.fallback_reasons,
+      latency_ms: decision.latency_ms,
+      error: decision.error,
+    }),
+  )
+
+  return decision
+}
+
+function enrichLeadPayload(payload, decision) {
+  const routeTag = `Route:${decision.final_route}`
+  const existingTags = Array.isArray(payload.tags) ? payload.tags : []
+  const tags = existingTags.includes(routeTag) ? existingTags : [...existingTags, routeTag]
+  if (decision.gates.spam.isSpam && !tags.includes('SpamSuspect')) tags.push('SpamSuspect')
+  return {
+    ...payload,
+    tags,
+    qualified: decision.final_route === 'stage1_discovery',
+    spam: decision.gates.spam.isSpam,
+    intake_route: decision.final_route,
+    intake_routing: decision,
+  }
+}
+
+function jsonResponse(body, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  })
+}
+
+function shouldSendCapi(finalPayload, isSchedule) {
+  return isSchedule || (finalPayload.qualified === true && finalPayload.spam !== true)
+}
+
 export async function onRequestPost(context) {
   let payload
   try {
     payload = await context.request.json()
   } catch (err) {
-    return new Response(JSON.stringify({ ok: false, error: 'invalid JSON body' }), {
-      status: 400,
-      headers: { 'Content-Type': 'application/json' },
-    })
+    return jsonResponse({ ok: false, error: 'invalid JSON body' }, 400)
   }
 
   if (!payload || typeof payload.event_id !== 'string' || !payload.event_id) {
-    return new Response(JSON.stringify({ ok: false, error: 'event_id is required' }), {
-      status: 400,
-      headers: { 'Content-Type': 'application/json' },
-    })
+    return jsonResponse({ ok: false, error: 'event_id is required' }, 400)
   }
 
-  // `spam: true` means the client-side honeypot was tripped. Such a submit
-  // still reaches the CRM (tagged SpamSuspect, so a false positive is
-  // visible and recoverable rather than silently dropped) but must never
-  // fire a Meta conversion. Schedule is exempt: completing a real Calendly
-  // booking is human intent regardless of what the honeypot thought.
   const isSchedule = resolveEventName(payload) === 'Schedule'
-  const tasks = []
-  if ((payload.qualified === true && payload.spam !== true) || isSchedule) {
-    tasks.push(sendCapiEvent(payload, context))
+  const decision = isSchedule ? null : await runIntakeRouting(payload, context.env || {})
+  const finalPayload = decision ? enrichLeadPayload(payload, decision) : payload
+
+  const tasks = [forwardToCrm(finalPayload, context), forwardToRebootCrm(finalPayload, context)]
+  if (shouldSendCapi(finalPayload, isSchedule)) {
+    tasks.unshift(sendCapiEvent(finalPayload, context))
   }
-  tasks.push(forwardToCrm(payload, context))
-  tasks.push(forwardToRebootCrm(payload, context))
 
   context.waitUntil(Promise.allSettled(tasks))
 
-  return new Response(JSON.stringify({ ok: true }), {
-    status: 200,
-    headers: { 'Content-Type': 'application/json' },
-  })
+  return jsonResponse(
+    decision ? { ok: true, route: decision.final_route, mode: decision.mode } : { ok: true },
+  )
 }

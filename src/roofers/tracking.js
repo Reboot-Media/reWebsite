@@ -182,17 +182,21 @@ function savedAttribution() {
  */
 function postToLeadEndpoint(payload, label) {
   try {
-    fetch('/api/lead', {
+    return fetch('/api/lead', {
       method: 'POST',
       keepalive: true,
       headers: { 'Content-Type': 'application/json' },
       // Form fields win on a key clash so the snippet can't overwrite tags.
       body: JSON.stringify({ ...savedAttribution(), ...payload }),
-    }).catch((err) => {
-      console.error(`[tracking] ${label} network error`, err)
     })
+      .then((res) => (res && res.ok && typeof res.json === 'function' ? res.json().catch(() => null) : null))
+      .catch((err) => {
+        console.error(`[tracking] ${label} network error`, err)
+        return null
+      })
   } catch (err) {
     console.error(`[tracking] ${label} failed`, err)
+    return Promise.resolve(null)
   }
 }
 
@@ -201,7 +205,7 @@ function postToLeadEndpoint(payload, label) {
  * postToLeadEndpoint() for the shared fire-and-forget semantics.
  */
 export function postLead(payload) {
-  postToLeadEndpoint(payload, 'postLead')
+  return postToLeadEndpoint(payload, 'postLead')
 }
 
 /**
