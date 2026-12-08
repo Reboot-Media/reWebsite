@@ -45,3 +45,12 @@
 .animate-kenburns {
   animation: kenburns 24s ease-in-out infinite alternate;
 }
+
+@keyframes reboot-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-reboot-marquee {
+  animation: reboot-marquee 32s linear infinite;
+}

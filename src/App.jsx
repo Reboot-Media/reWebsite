@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { SITE_CONFIG } from './config/site'
-import { ALL_IN_ONE_FEATURES, BID_VS_COST_LEDGER, HOMEPAGE_FAQS, PLATFORM_CAPABILITIES } from './data/rebootContent'
+import { ALL_IN_ONE_FEATURES, BID_VS_COST_LEDGER, HOMEPAGE_FAQS } from './data/rebootContent'
 import { navigate } from './navigate'
 import { captureAttribution } from './roofers/tracking'
 import HeroSection from './components/home/HeroSection'
@@ -21,26 +21,6 @@ export default function App() {
       <SiteHeader floating />
       <main>
         <HeroSection />
-
-        {/* Full-Bleed Capability Strip */}
-        <div className="border-b border-hairline bg-white py-7">
-          <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-4 px-5 md:px-10">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
-              All In One
-            </span>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] font-medium text-ink">
-              {PLATFORM_CAPABILITIES.map((cap, idx) => (
-                <React.Fragment key={cap}>
-                  <span>{cap}</span>
-                  {idx < PLATFORM_CAPABILITIES.length - 1 && (
-                    <span className="text-ink-subtle" aria-hidden="true">·</span>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-            <span className="text-[13px] text-ink-muted">Run with you.</span>
-          </div>
-        </div>
 
         {/* 021-Style 40/60 Split Photo + Bid-vs-Cost Ruled Ledger */}
         <Section id="ledger" surface="white">
