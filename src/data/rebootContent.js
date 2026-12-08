@@ -1,9 +1,10 @@
-export const REPLACES_TOOLS = [
-  'AccuLynx',
-  'JobNimbus',
-  'CompanyCam',
-  'Roofr',
-  'Spreadsheets',
+export const PLATFORM_CAPABILITIES = [
+  'Homeowner Leads',
+  'Instant Follow-Up',
+  'Job Pipeline',
+  'Field Photos',
+  'Fast Estimates',
+  'Job Costing',
 ]
 
 export const BID_VS_COST_LEDGER = {
@@ -20,7 +21,7 @@ export const BID_VS_COST_LEDGER = {
 export const ALL_IN_ONE_FEATURES = [
   {
     title: 'Leads & Instant Follow-Up',
-    replaces: 'Captures & books homeowners',
+    subtitle: 'Captures & books homeowners',
     bullets: [
       'Local homeowner search capture',
       'Instant text back & calendar booking',
@@ -28,7 +29,7 @@ export const ALL_IN_ONE_FEATURES = [
   },
   {
     title: 'Roofing CRM & Pipeline',
-    replaces: 'Replaces AccuLynx & JobNimbus',
+    subtitle: 'Every job tracked start to finish',
     bullets: [
       'Every lead, quote & job in one board',
       'Automatic estimate follow-ups',
@@ -36,7 +37,7 @@ export const ALL_IN_ONE_FEATURES = [
   },
   {
     title: 'Jobsite Photos & Records',
-    replaces: 'Replaces CompanyCam',
+    subtitle: 'Field documentation by address',
     bullets: [
       'Photos organized by property address',
       'Inspection & crew checklists',
@@ -44,7 +45,7 @@ export const ALL_IN_ONE_FEATURES = [
   },
   {
     title: 'Fast Quotes & Proposals',
-    replaces: 'Replaces Roofr quoting',
+    subtitle: 'Clear homeowner estimates',
     bullets: [
       'Clean roof estimates & digital sign-off',
       'Open-quote follow-up reminders',
@@ -52,7 +53,7 @@ export const ALL_IN_ONE_FEATURES = [
   },
   {
     title: 'Job Costing & Margin %',
-    replaces: 'Replaces messy spreadsheets',
+    subtitle: 'Bid vs. actual job profit',
     bullets: [
       'Bid vs. actual material & crew costs',
       'Bookkeeping sync (as validated)',
@@ -60,7 +61,7 @@ export const ALL_IN_ONE_FEATURES = [
   },
   {
     title: 'Territory & Storm Readiness',
-    replaces: 'Built for local market coverage',
+    subtitle: 'Built for local market coverage',
     bullets: [
       'Service-area ZIP routing & local search',
       'Storm prospecting (as validated)',
@@ -134,7 +135,7 @@ export const HOMEPAGE_FAQS = [
     a: 'You handle everything physical on the roof: inspections, closing homeowners, crews, materials, answering your phone, and running your team.',
   },
   {
-    q: 'How is this different from AccuLynx, JobNimbus, or a marketing agency?',
+    q: 'How is this different from roofing software or a marketing agency?',
     a: 'Software tools give you a blank dashboard to manage yourself, and agencies just send raw leads. Reboot pairs the all-in-one roofing system with a real team running the office side for you.',
   },
 ]

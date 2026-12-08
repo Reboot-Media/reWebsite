@@ -25,7 +25,7 @@ export default function PlatformPage() {
             {ALL_IN_ONE_FEATURES.map((feat) => (
               <div key={feat.title} className="border-b border-hairline py-8 md:pr-8">
                 <h2 className="font-serif text-2xl font-normal text-ink">{feat.title}</h2>
-                <div className="mt-1 font-mono text-[11px] text-ink-subtle">{feat.replaces}</div>
+                <div className="mt-1 font-mono text-[11px] text-ink-subtle">{feat.subtitle}</div>
                 <ul className="mt-4 space-y-2 text-sm text-ink-muted">
                   {feat.bullets.map((b) => (
                     <li key={b} className="flex gap-2">

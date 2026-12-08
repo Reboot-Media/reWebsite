@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { SITE_CONFIG } from './config/site'
-import { ALL_IN_ONE_FEATURES, BID_VS_COST_LEDGER, HOMEPAGE_FAQS, REPLACES_TOOLS } from './data/rebootContent'
+import { ALL_IN_ONE_FEATURES, BID_VS_COST_LEDGER, HOMEPAGE_FAQS, PLATFORM_CAPABILITIES } from './data/rebootContent'
 import { navigate } from './navigate'
 import { captureAttribution } from './roofers/tracking'
 import HeroSection from './components/home/HeroSection'
@@ -22,23 +22,23 @@ export default function App() {
       <main>
         <HeroSection />
 
-        {/* Full-Bleed "Replaces" Strip */}
+        {/* Full-Bleed Capability Strip */}
         <div className="border-b border-hairline bg-white py-7">
           <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-4 px-5 md:px-10">
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
-              Replaces
+              All In One
             </span>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] font-medium text-ink">
-              {REPLACES_TOOLS.map((tool, idx) => (
-                <React.Fragment key={tool}>
-                  <span>{tool}</span>
-                  {idx < REPLACES_TOOLS.length - 1 && (
+              {PLATFORM_CAPABILITIES.map((cap, idx) => (
+                <React.Fragment key={cap}>
+                  <span>{cap}</span>
+                  {idx < PLATFORM_CAPABILITIES.length - 1 && (
                     <span className="text-ink-subtle" aria-hidden="true">·</span>
                   )}
                 </React.Fragment>
               ))}
             </div>
-            <span className="text-[13px] text-ink-muted">One system, run with you.</span>
+            <span className="text-[13px] text-ink-muted">Run with you.</span>
           </div>
         </div>
 
@@ -89,7 +89,7 @@ export default function App() {
             <div>
               <Eyebrow tone="dark">All-In-One Roofing Platform</Eyebrow>
               <h2 className="mt-3.5 max-w-[680px] font-serif text-[clamp(1.85rem,3vw,2.75rem)] font-normal leading-[1.12] tracking-[-0.02em] text-white [text-wrap:balance]">
-                Everything you pay five tools for. In one system.
+                Every piece of the roofing back office. In one system.
               </h2>
             </div>
             <a
@@ -108,7 +108,7 @@ export default function App() {
             {ALL_IN_ONE_FEATURES.map((feat) => (
               <div key={feat.title} className="border-b border-white/15 py-8 md:pr-8">
                 <h3 className="font-serif text-xl font-normal text-white">{feat.title}</h3>
-                <div className="mt-1 font-mono text-[11px] text-gray-400">{feat.replaces}</div>
+                <div className="mt-1 font-mono text-[11px] text-gray-400">{feat.subtitle}</div>
                 <ul className="mt-4 space-y-1.5 text-[13.5px] text-gray-300">
                   {feat.bullets.map((b) => (
                     <li key={b} className="flex gap-2">
