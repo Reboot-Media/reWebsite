@@ -89,7 +89,7 @@ export const ROUTES = {
     POSTS.map((p) => [`/blog/${p.slug}`, { title: `${p.title} | Reboot Media`, description: p.description, index: true }]),
   ),
   // Post-booking page and cold email pages: not for search.
-  '/before-your-call': { title: 'Before your call | Reboot Media', description: DEFAULT_DESCRIPTION, index: false },
+  '/before-your-call': { title: 'Before Your Call | Reboot Partners', description: DEFAULT_DESCRIPTION, index: false },
   '/grow': { title: 'Reboot Media | More signed jobs for roofing companies', description: DEFAULT_DESCRIPTION, index: false },
   '/scale': { title: 'Reboot Media | Signed jobs in every market you grow into', description: DEFAULT_DESCRIPTION, index: false },
   // Instagram link-in-bio page for the Field Notes series.

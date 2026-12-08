@@ -51,7 +51,7 @@ export default function CalendlyEmbed({ name, email, phone, company, onScheduled
   const utm = buildCalendlyUtm(getAttribution())
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-roof-border-subtle bg-roof-surface shadow-sm">
+    <div className="overflow-hidden rounded-none border border-hairline bg-white">
       <InlineWidget
         url={CALENDLY_URL}
         styles={{ height: '700px', minWidth: '280px' }}
