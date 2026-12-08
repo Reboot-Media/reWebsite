@@ -8,6 +8,23 @@ export default {
   theme: {
     extend: {
       colors: {
+        navy: {
+          950: '#090E1A',
+          900: '#101827',
+          850: '#152033',
+          800: '#1E293B',
+        },
+        alabaster: '#F8F8F7',
+        hairline: '#E5E7EB',
+        ink: {
+          DEFAULT: '#111827',
+          muted: '#4B5563',
+          subtle: '#6B7280',
+        },
+        brass: {
+          DEFAULT: '#A68952',
+          light: '#C2A673',
+        },
         brand: {
           950: '#0C0414',
           900: '#130A24',
@@ -70,6 +87,8 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['Newsreader', 'Georgia', 'serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },
