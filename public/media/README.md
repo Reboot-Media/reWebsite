@@ -15,3 +15,21 @@ Drop your B-roll video and real Arc / Rotato / Portal screenshots into `public/m
   2. `public/media/arc-sms.webp` — Instant text-back thread + booking link confirmation.
   3. `public/media/arc-calendar.webp` — Inspection booked on estimator calendar with reminders.
   4. `public/media/arc-margin.webp` — Completed job Bid vs. Actual Cost (`$18,400` bid / `$11,220` cost / `39%` margin).
+
+---
+
+## 3. Higgsfield How-To (Hero B-Roll Video)
+- **Shot List (3–4 clips, 4–5s each):**
+  1. Drone slow push-in over a clean Texas residential roof at golden hour / dusk.
+  2. Crew installing architectural shingles / metal standing-seam panels (steady wide shot).
+  3. Estimator walking a roof ridge / inspecting flashing.
+- **Settings:** `16:9` (`1920x1080`), `24fps` or `30fps`, slow cinematic camera movement (avoid fast whip-pans behind text), **muted / no audio**.
+- **Web Compression (`< 8 MB`):**
+  ```bash
+  ffmpeg -i raw-broll.mp4 -an -c:v libx264 -crf 24 -preset slow -vf "scale=1920:-2" -movflags +faststart public/media/hero-broll.mp4
+  ```
+
+## 4. Rotato How-To (Arc & Portal Mockups)
+- **Canvas:** `16:10` (`1440x900`), dark charcoal background (`#141413`) to match the `ArcShowcase` frame.
+- **Device / Frame:** Use a flat or subtle `5–10°` angled MacBook/browser frame (no neon reflections or loud gradients).
+- **Export:** Still `.webp` (or `.png` converted to `.webp`) for `arc-lead.webp`, `arc-sms.webp`, `arc-calendar.webp`, `arc-margin.webp`.
