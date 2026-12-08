@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import React, { Suspense, lazy, useState } from 'react'
 import { navigate } from '../../navigate'
 import { getAttribution } from '../../roofers/tracking'
 import { Button, Eyebrow } from '../ui/Primitives'
@@ -23,164 +23,41 @@ const READINESS_OPTIONS = [
 const INITIAL_FORM = {
   name: '',
   company: '',
-  annualRevenue: REVENUE_OPTIONS[2],
-  readiness: READINESS_OPTIONS[0],
+  annualRevenue: '',
+  readiness: '',
   email: '',
   phone: '',
 }
 
-function CustomSelect({ id, options, value, onChange }) {
-  const [open, setOpen] = useState(false)
-  const containerRef = useRef(null)
-
-  useEffect(() => {
-    if (!open || typeof document === 'undefined') return undefined
-    const handleOutside = (e) => {
-      if (containerRef.current && !containerRef.current.contains(e.target)) {
-        setOpen(false)
-      }
-    }
-    const handleEsc = (e) => {
-      if (e.key === 'Escape') setOpen(false)
-    }
-    document.addEventListener('mousedown', handleOutside)
-    document.addEventListener('keydown', handleEsc)
-    return () => {
-      document.removeEventListener('mousedown', handleOutside)
-      document.removeEventListener('keydown', handleEsc)
-    }
-  }, [open])
-
+function OptionList({ options, selected, onSelect }) {
   return (
-    <div ref={containerRef} className="relative">
-      <button
-        id={id}
-        type="button"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between rounded-[6px] border border-hairline bg-white px-3.5 py-3 text-left text-base text-ink transition-colors hover:border-plum"
-      >
-        <span>{value}</span>
-        <span className="font-mono text-xs text-ink-subtle" aria-hidden="true">
-          {open ? '▲' : '▼'}
-        </span>
-      </button>
-
-      {open && (
-        <ul
-          role="listbox"
-          aria-labelledby={id}
-          className="absolute left-0 right-0 top-full z-30 mt-1 overflow-hidden rounded-[6px] border border-plum/40 bg-white shadow-card"
-        >
-          {options.map((opt) => {
-            const selected = opt === value
-            return (
-              <li key={opt} role="option" aria-selected={selected}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onChange(opt)
-                    setOpen(false)
-                  }}
-                  className={`block w-full px-3.5 py-2.5 text-left text-sm transition-colors ${
-                    selected
-                      ? 'bg-plum font-medium text-white'
-                      : 'text-ink hover:bg-plum-tint'
-                  }`}
-                >
-                  {opt}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      )}
+    <div className="mt-5 space-y-2.5">
+      {options.map((opt) => {
+        const active = selected === opt
+        return (
+          <button
+            key={opt}
+            type="button"
+            onClick={() => onSelect(opt)}
+            className={`flex w-full items-center justify-between rounded-[6px] border px-4 py-3.5 text-left text-[15px] font-medium transition-colors ${
+              active
+                ? 'border-plum bg-plum-tint text-ink'
+                : 'border-hairline bg-white text-ink hover:border-plum hover:bg-plum-tint/50'
+            }`}
+          >
+            <span>{opt}</span>
+            <span className="font-mono text-xs text-plum" aria-hidden="true">›</span>
+          </button>
+        )
+      })}
     </div>
   )
 }
 
-/**
- * Inline & modal pre-qualification form wired to POST /api/lead -> Calendly -> /before-your-call.
- */
-export default function PartnerFitForm({ onSuccess }) {
-  const [fields, setFields] = useState(INITIAL_FORM)
-  const [error, setError] = useState(null)
-  const [submitting, setSubmitting] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
-
-  const update = (key) => (e) => {
-    setFields((prev) => ({ ...prev, [key]: e.target.value }))
-    if (error) setError(null)
-  }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    const validationError = validatePartnerFit(fields)
-    if (validationError) {
-      setError(validationError)
-      return
-    }
-
-    setSubmitting(true)
-    try {
-      const payload = buildPartnerFitPayload(fields, getAttribution())
-      await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-      setSubmitted(true)
-    } catch {
-      setError('Unable to send right now. Please email hello@rebootmedia.us.')
-    } finally {
-      setSubmitting(false)
-    }
-  }
-
-  if (submitted) {
-    const handleScheduled = () => {
-      if (onSuccess) onSuccess()
-      navigate('/before-your-call')
-    }
-    return (
-      <div className="rounded-[10px] border border-hairline bg-white p-6 md:p-8">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-4">
-          <div>
-            <Eyebrow tone="light">Step 2 · Pick a Time</Eyebrow>
-            <h3 className="mt-2 font-serif text-2xl text-ink">
-              Book your consultation, {fields.name}.
-            </h3>
-          </div>
-          <a
-            href="/before-your-call"
-            onClick={(e) => {
-              e.preventDefault()
-              handleScheduled()
-            }}
-            className="text-xs font-medium text-ink-muted underline hover:text-plum"
-          >
-            Skip to pre-call walkthrough ›
-          </a>
-        </div>
-        {typeof window !== 'undefined' && (
-          <Suspense fallback={<div className="py-12 text-center text-sm text-ink-muted">Loading calendar...</div>}>
-            <CalendlyEmbed
-              name={fields.name}
-              email={fields.email}
-              phone={fields.phone}
-              company={fields.company}
-              onScheduled={handleScheduled}
-            />
-          </Suspense>
-        )}
-      </div>
-    )
-  }
-
+function ContactFields({ fields, update, error, submitting, onBack }) {
   return (
-    <form onSubmit={handleSubmit} className="rounded-[10px] border border-hairline bg-white p-7 md:p-9" noValidate>
-      <div className="grid gap-5 sm:grid-cols-2">
+    <div>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="pf-name" className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
             Your Name
@@ -194,7 +71,6 @@ export default function PartnerFitForm({ onSuccess }) {
             className="w-full rounded-[6px] border border-hairline bg-white px-3.5 py-3 text-base text-ink"
           />
         </div>
-
         <div>
           <label htmlFor="pf-company" className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
             Roofing Company
@@ -208,31 +84,6 @@ export default function PartnerFitForm({ onSuccess }) {
             className="w-full rounded-[6px] border border-hairline bg-white px-3.5 py-3 text-base text-ink"
           />
         </div>
-
-        <div>
-          <label htmlFor="pf-revenue" className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
-            Annual Revenue
-          </label>
-          <CustomSelect
-            id="pf-revenue"
-            options={REVENUE_OPTIONS}
-            value={fields.annualRevenue}
-            onChange={(val) => setFields((prev) => ({ ...prev, annualRevenue: val }))}
-          />
-        </div>
-
-        <div>
-          <label htmlFor="pf-readiness" className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
-            When Are You Looking to Start?
-          </label>
-          <CustomSelect
-            id="pf-readiness"
-            options={READINESS_OPTIONS}
-            value={fields.readiness}
-            onChange={(val) => setFields((prev) => ({ ...prev, readiness: val }))}
-          />
-        </div>
-
         <div>
           <label htmlFor="pf-email" className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
             Email
@@ -246,7 +97,6 @@ export default function PartnerFitForm({ onSuccess }) {
             className="w-full rounded-[6px] border border-hairline bg-white px-3.5 py-3 text-base text-ink"
           />
         </div>
-
         <div>
           <label htmlFor="pf-phone" className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
             Phone
@@ -268,10 +118,165 @@ export default function PartnerFitForm({ onSuccess }) {
         </p>
       )}
 
-      <div className="mt-7">
+      <div className="mt-6 flex items-center justify-between gap-4">
+        <button type="button" onClick={onBack} className="text-xs font-medium text-ink-muted hover:text-ink">
+          ← Back
+        </button>
         <Button type="submit" variant="plum" disabled={submitting}>
           {submitting ? 'Sending...' : 'Book a Consultation'}
         </Button>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Screen-by-screen 4-step hairline progression pre-qualification flow:
+ * 1) Annual Revenue -> 2) Readiness -> 3) Contact Details -> 4) Calendly -> /before-your-call.
+ */
+export default function PartnerFitForm({ onSuccess }) {
+  const [step, setStep] = useState(0)
+  const [fields, setFields] = useState(INITIAL_FORM)
+  const [error, setError] = useState(null)
+  const [submitting, setSubmitting] = useState(false)
+
+  const progressPct = ((step + 1) / 4) * 100
+
+  const update = (key) => (e) => {
+    setFields((prev) => ({ ...prev, [key]: e.target.value }))
+    if (error) setError(null)
+  }
+
+  const pickRevenue = (val) => {
+    setFields((prev) => ({ ...prev, annualRevenue: val }))
+    setStep(1)
+  }
+
+  const pickReadiness = (val) => {
+    setFields((prev) => ({ ...prev, readiness: val }))
+    setStep(2)
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    const validationError = validatePartnerFit(fields)
+    if (validationError) {
+      setError(validationError)
+      return
+    }
+
+    setSubmitting(true)
+    try {
+      const payload = buildPartnerFitPayload(fields, getAttribution())
+      await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      setStep(3)
+    } catch {
+      setError('Unable to send right now. Please email hello@rebootmedia.us.')
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  const handleScheduled = () => {
+    if (onSuccess) onSuccess()
+    navigate('/before-your-call')
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="overflow-hidden rounded-[10px] border border-hairline bg-white"
+      noValidate
+    >
+      {/* Thin 2px plum hairline progress bar */}
+      <div className="h-[2px] w-full bg-hairline">
+        <div
+          className="h-full bg-plum transition-all duration-300 ease-out"
+          style={{ width: `${progressPct}%` }}
+        />
+      </div>
+
+      <div className="p-7 md:p-9">
+        {step === 0 && (
+          <div>
+            <Eyebrow tone="light">Revenue</Eyebrow>
+            <h3 className="mt-2.5 font-serif text-2xl font-normal text-ink">
+              What is your company&apos;s annual revenue?
+            </h3>
+            <OptionList options={REVENUE_OPTIONS} selected={fields.annualRevenue} onSelect={pickRevenue} />
+          </div>
+        )}
+
+        {step === 1 && (
+          <div>
+            <Eyebrow tone="light">Timeline</Eyebrow>
+            <h3 className="mt-2.5 font-serif text-2xl font-normal text-ink">
+              When are you looking to get started?
+            </h3>
+            <OptionList options={READINESS_OPTIONS} selected={fields.readiness} onSelect={pickReadiness} />
+            <button
+              type="button"
+              onClick={() => setStep(0)}
+              className="mt-5 text-xs font-medium text-ink-muted hover:text-ink"
+            >
+              ← Back
+            </button>
+          </div>
+        )}
+
+        {step === 2 && (
+          <div>
+            <Eyebrow tone="light">Details</Eyebrow>
+            <h3 className="mt-2.5 font-serif text-2xl font-normal text-ink">
+              Where should we send your consultation details?
+            </h3>
+            <ContactFields
+              fields={fields}
+              update={update}
+              error={error}
+              submitting={submitting}
+              onBack={() => setStep(1)}
+            />
+          </div>
+        )}
+
+        {step === 3 && (
+          <div>
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-4">
+              <div>
+                <Eyebrow tone="light">Calendar</Eyebrow>
+                <h3 className="mt-2 font-serif text-2xl text-ink">
+                  Book your consultation, {fields.name}.
+                </h3>
+              </div>
+              <a
+                href="/before-your-call"
+                onClick={(e) => {
+                  e.preventDefault()
+                  handleScheduled()
+                }}
+                className="text-xs font-medium text-ink-muted underline hover:text-plum"
+              >
+                Skip to pre-call walkthrough ›
+              </a>
+            </div>
+            {typeof window !== 'undefined' && (
+              <Suspense fallback={<div className="py-12 text-center text-sm text-ink-muted">Loading calendar...</div>}>
+                <CalendlyEmbed
+                  name={fields.name}
+                  email={fields.email}
+                  phone={fields.phone}
+                  company={fields.company}
+                  onScheduled={handleScheduled}
+                />
+              </Suspense>
+            )}
+          </div>
+        )}
       </div>
     </form>
   )
