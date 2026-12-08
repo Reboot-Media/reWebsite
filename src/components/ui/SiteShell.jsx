@@ -85,6 +85,19 @@ export function SiteHeader({ floating = false }) {
     setModalOpen(true)
   }
 
+  const goToVsl = (e) => {
+    e.preventDefault()
+    setMenuOpen(false)
+    if (typeof window !== 'undefined' && window.location.pathname === '/') {
+      const el = document.getElementById('vsl')
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' })
+        return
+      }
+    }
+    navigate('/#vsl')
+  }
+
   const isLight = floating && scrolled
   const wrapperClass = floating
     ? `fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
@@ -101,6 +114,16 @@ export function SiteHeader({ floating = false }) {
   return (
     <>
       <header className={wrapperClass}>
+        <div className="border-b border-white/10 bg-charcoal-950 px-5 py-2 text-center text-xs text-gray-300 md:px-10">
+          <span>Read CEO Kendall Reid&apos;s </span>
+          <a
+            href="/#vsl"
+            onClick={goToVsl}
+            className="font-medium text-white underline decoration-plum-light underline-offset-4 transition-colors hover:text-plum-light"
+          >
+            Letter to Shareholders
+          </a>
+        </div>
         <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 md:px-10">
           <a href="/" onClick={(e) => handleNav(e, '/')} className="inline-flex items-center gap-3 text-left">
             <img

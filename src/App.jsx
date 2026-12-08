@@ -5,6 +5,7 @@ import { navigate } from './navigate'
 import { captureAttribution } from './roofers/tracking'
 import HeroSection from './components/home/HeroSection'
 import PartnerFitForm from './components/home/PartnerFitForm'
+import VslSection from './components/home/VslSection'
 import { Eyebrow, Section } from './components/ui/Primitives'
 import { SiteFooter, SiteHeader } from './components/ui/SiteShell'
 
@@ -21,6 +22,7 @@ export default function App() {
       <SiteHeader floating />
       <main>
         <HeroSection />
+        <VslSection />
 
         {/* 021-Style 40/60 Split Photo + Bid-vs-Cost Ruled Ledger */}
         <Section id="ledger" surface="white">
