@@ -19,15 +19,18 @@ export function validatePartnerFit(fields) {
  * Build the POST /api/lead payload from PartnerFitForm state.
  */
 export function buildPartnerFitPayload(fields, attribution = {}) {
+  const eventId = `pf_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
   return {
+    event_id: eventId,
     event_name: 'Lead',
-    source: 'homepage_partner_fit',
+    qualified: true,
+    source: 'partner_fit_form',
     name: String(fields.name ?? '').trim(),
     company: String(fields.company ?? '').trim(),
     crew_size: String(fields.crewSize ?? '').trim(),
     zip: String(fields.zip ?? '').trim(),
     email: String(fields.email ?? '').trim(),
     phone: String(fields.phone ?? '').trim(),
-    ...attribution,
+    attribution,
   }
 }

@@ -21,15 +21,29 @@ export default function PlatformPage() {
     <div className="min-h-screen bg-white font-sans text-ink antialiased">
       <SiteHeader />
       <main>
-        <Section surface="charcoal" className="py-16 md:py-24">
-          <Eyebrow tone="dark">The Platform</Eyebrow>
-          <h1 className="mt-4 max-w-[780px] font-serif text-[clamp(2.25rem,4vw,3.6rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white [text-wrap:balance]">
-            See how the system runs from first call to finished roof.
-          </h1>
-          <p className="mt-4 max-w-[56ch] text-[17px] leading-relaxed text-gray-300">
-            One connected workflow for leads, follow-up, job records, and real job-level profit—built for residential roofing teams.
-          </p>
-        </Section>
+        <section className="relative overflow-hidden border-b border-white/10 bg-charcoal-950 py-20 text-gray-50 md:py-28">
+          <img
+            src="/media/hero-platform.jpg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45"
+          />
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background: 'linear-gradient(180deg, rgba(20,20,19,0.55) 0%, rgba(20,20,19,0.88) 100%)',
+            }}
+          />
+          <div className="relative z-10 mx-auto max-w-[1240px] px-5 md:px-10">
+            <Eyebrow tone="dark">The Platform</Eyebrow>
+            <h1 className="mt-4 max-w-[780px] font-serif text-[clamp(2.25rem,4vw,3.6rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white [text-wrap:balance]">
+              See how the system runs from first call to finished roof.
+            </h1>
+            <p className="mt-4 max-w-[56ch] text-[17px] leading-relaxed text-gray-300">
+              One connected workflow for leads, follow-up, job records, and real job-level profit—built for residential roofing teams.
+            </p>
+          </div>
+        </section>
 
         {/* Crisp white tonal snap into single-row 4-tab ArcShowcase */}
         <Section id="see-it-live" surface="white">

@@ -50,14 +50,14 @@ export default function HeroSection() {
           }}
         />
 
-        {/* Subtle architectural dot-matrix + geometric roof-pitch hairlines (zero text clutter) */}
+        {/* Apparent architectural dot-matrix + animated roof-pitch blueprint lines */}
         <div
           className="pointer-events-none absolute inset-0 z-[2]"
           style={{
-            backgroundImage: 'radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px)',
-            backgroundSize: '24px 24px',
-            maskImage: 'linear-gradient(135deg, transparent 20%, rgba(0,0,0,0.85) 80%)',
-            WebkitMaskImage: 'linear-gradient(135deg, transparent 20%, rgba(0,0,0,0.85) 80%)',
+            backgroundImage: 'radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)',
+            backgroundSize: '22px 22px',
+            maskImage: 'linear-gradient(125deg, transparent 18%, rgba(0,0,0,0.92) 72%)',
+            WebkitMaskImage: 'linear-gradient(125deg, transparent 18%, rgba(0,0,0,0.92) 72%)',
           }}
           aria-hidden="true"
         />
@@ -68,9 +68,15 @@ export default function HeroSection() {
           fill="none"
           aria-hidden="true"
         >
-          <path d="M760 440 L1020 190 L1320 440" stroke="rgba(255,255,255,0.10)" strokeWidth="1" />
-          <path d="M900 305 L1020 190 L1150 305" stroke="rgba(166,137,82,0.22)" strokeWidth="1" />
-          <line x1="1020" y1="190" x2="1020" y2="90" stroke="rgba(255,255,255,0.08)" strokeWidth="1" strokeDasharray="4 6" />
+          <path d="M740 460 L1020 185 L1340 460" stroke="rgba(255,255,255,0.22)" strokeWidth="1.25" />
+          <path d="M880 322 L1020 185 L1170 322" stroke="rgba(166,137,82,0.45)" strokeWidth="1.25" />
+          <path
+            d="M740 460 L1020 185 L1340 460"
+            stroke="rgba(166,137,82,0.85)"
+            strokeWidth="1.5"
+            className="animate-roof-trace"
+          />
+          <line x1="1020" y1="185" x2="1020" y2="75" stroke="rgba(255,255,255,0.16)" strokeWidth="1" strokeDasharray="4 6" />
         </svg>
 
         <div className="relative z-10 mx-auto w-full max-w-[1240px] px-5 pb-14 pt-32 md:px-10 md:pb-16">

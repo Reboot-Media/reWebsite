@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { SITE_CONFIG } from '../../config/site'
 import { navigate } from '../../navigate'
+import PartnerFitForm from '../home/PartnerFitForm'
 
 const NAV_ITEMS = [
   { label: 'Platform', href: '/platform' },
@@ -8,13 +9,62 @@ const NAV_ITEMS = [
   { label: 'About', href: '/about' },
 ]
 
+function ConversationModal({ open, onClose }) {
+  useEffect(() => {
+    if (!open || typeof document === 'undefined') return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+
+  if (!open) return null
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-charcoal-950/80 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-conversation-title"
+      onClick={onClose}
+    >
+      <div
+        className="relative max-h-[92vh] w-full max-w-[680px] overflow-y-auto border border-hairline bg-white p-6 md:p-10"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="mb-6 flex items-start justify-between gap-4 border-b border-hairline pb-4">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
+              Start a Conversation
+            </div>
+            <h2 id="modal-conversation-title" className="mt-1.5 font-serif text-2xl font-normal text-ink md:text-3xl">
+              Let&apos;s talk roofing.
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close conversation modal"
+            className="flex h-9 w-9 items-center justify-center border border-hairline font-mono text-sm text-ink hover:border-ink"
+          >
+            ✕
+          </button>
+        </div>
+        <PartnerFitForm />
+      </div>
+    </div>
+  )
+}
+
 /**
  * Single-row transparent-to-solid header (Sidekick / NewSpring / Stellar pattern).
- * Transparent over dark hero at y=0, solid white with 1px hairline on scroll.
+ * Top-bar "Start a Conversation" opens a popup modal on every page.
  */
 export function SiteHeader({ floating = false }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [modalOpen, setModalOpen] = useState(false)
 
   useEffect(() => {
     if (!floating || typeof window === 'undefined') return undefined
@@ -28,6 +78,11 @@ export function SiteHeader({ floating = false }) {
     e.preventDefault()
     setMenuOpen(false)
     navigate(href)
+  }
+
+  const openModal = () => {
+    setMenuOpen(false)
+    setModalOpen(true)
   }
 
   const isLight = floating && scrolled
@@ -44,83 +99,86 @@ export function SiteHeader({ floating = false }) {
     : 'bg-white text-charcoal-950 hover:bg-gray-200'
 
   return (
-    <header className={wrapperClass}>
-      <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 md:px-10">
-        <a href="/" onClick={(e) => handleNav(e, '/')} className="inline-flex items-center gap-3 text-left">
-          <img
-            src={logoSrc}
-            alt={SITE_CONFIG.brandName}
-            width={26}
-            height={26}
-            className="h-[26px] w-[26px] object-contain"
-          />
-          <span className="font-sans text-[13px] font-semibold uppercase tracking-[0.1em]">
-            {SITE_CONFIG.brandName}
-          </span>
-        </a>
-
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={(e) => handleNav(e, item.href)}
-              className={`text-[13px] transition-colors duration-150 ${linkColor}`}
-            >
-              {item.label}
-            </a>
-          ))}
-          <a
-            href="/#inquiry"
-            onClick={(e) => handleNav(e, '/#inquiry')}
-            className={`rounded-none px-4 py-2 text-[13px] font-medium transition-colors duration-150 ${ctaClass}`}
-          >
-            Start a Conversation
+    <>
+      <header className={wrapperClass}>
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 md:px-10">
+          <a href="/" onClick={(e) => handleNav(e, '/')} className="inline-flex items-center gap-3 text-left">
+            <img
+              src={logoSrc}
+              alt={SITE_CONFIG.brandName}
+              width={26}
+              height={26}
+              className="h-[26px] w-[26px] object-contain"
+            />
+            <span className="font-sans text-[13px] font-semibold uppercase tracking-[0.1em]">
+              {SITE_CONFIG.brandName}
+            </span>
           </a>
-        </nav>
 
-        <button
-          type="button"
-          onClick={() => setMenuOpen((prev) => !prev)}
-          className={`inline-flex h-9 w-9 items-center justify-center rounded-none border md:hidden ${
-            isLight ? 'border-hairline text-ink' : 'border-white/25 text-white'
-          }`}
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={menuOpen}
-        >
-          <span className="font-mono text-xs">{menuOpen ? '✕' : '≡'}</span>
-        </button>
-      </div>
-
-      {menuOpen && (
-        <div className="border-t border-white/10 bg-charcoal-950 px-5 py-4 text-white md:hidden">
-          <div className="flex flex-col gap-3">
+          <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleNav(e, item.href)}
-                className="py-1 text-sm text-gray-200"
+                className={`text-[13px] transition-colors duration-150 ${linkColor}`}
               >
                 {item.label}
               </a>
             ))}
-            <a
-              href="/#inquiry"
-              onClick={(e) => handleNav(e, '/#inquiry')}
-              className="mt-2 inline-block rounded-none bg-white px-4 py-2.5 text-center text-sm font-medium text-charcoal-950"
+            <button
+              type="button"
+              onClick={openModal}
+              className={`rounded-none px-4 py-2 text-[13px] font-medium transition-colors duration-150 ${ctaClass}`}
             >
               Start a Conversation
-            </a>
-          </div>
+            </button>
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-none border md:hidden ${
+              isLight ? 'border-hairline text-ink' : 'border-white/25 text-white'
+            }`}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+          >
+            <span className="font-mono text-xs">{menuOpen ? '✕' : '≡'}</span>
+          </button>
         </div>
-      )}
-    </header>
+
+        {menuOpen && (
+          <div className="border-t border-white/10 bg-charcoal-950 px-5 py-4 text-white md:hidden">
+            <div className="flex flex-col gap-3">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => handleNav(e, item.href)}
+                  className="py-1 text-sm text-gray-200"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <button
+                type="button"
+                onClick={openModal}
+                className="mt-2 inline-block rounded-none bg-white px-4 py-2.5 text-center text-sm font-medium text-charcoal-950"
+              >
+                Start a Conversation
+              </button>
+            </div>
+          </div>
+        )}
+      </header>
+      <ConversationModal open={modalOpen} onClose={() => setModalOpen(false)} />
+    </>
   )
 }
 
 /**
- * Quiet single-column charcoal footer (Sidekick Partners restraint).
+ * Quiet single-column charcoal footer with coordinated Privacy & Terms links.
  */
 export function SiteFooter() {
   return (
@@ -151,7 +209,8 @@ export function SiteFooter() {
             <li><a href="/about" onClick={(e) => { e.preventDefault(); navigate('/about') }} className="hover:text-white">About</a></li>
             <li><a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-white">{SITE_CONFIG.email}</a></li>
             <li><a href={SITE_CONFIG.linkedinUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn</a></li>
-            <li><a href="/privacy.html" className="hover:text-white">Privacy &amp; Terms</a></li>
+            <li><a href="/privacy.html" className="hover:text-white">Privacy Policy</a></li>
+            <li><a href="/terms.html" className="hover:text-white">Terms of Use</a></li>
           </ul>
         </div>
 
