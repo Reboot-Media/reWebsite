@@ -19,38 +19,56 @@ export default function AboutPage() {
           </p>
         </Section>
 
+        {/* 021-style 40/60 photo + editorial operator story */}
         <Section surface="white">
-          <div className="grid gap-8 md:grid-cols-3">
-            <div className="border-t border-ink pt-5">
-              <Eyebrow tone="light">Speed</Eyebrow>
-              <h2 className="mt-2 font-serif text-2xl font-normal text-ink">Fast Follow-Up</h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                Every homeowner hears back right away so good leads don&apos;t go cold or call your competitor.
-              </p>
+          <div className="grid items-stretch gap-12 lg:grid-cols-12">
+            <div className="relative min-h-[340px] overflow-hidden bg-charcoal-950 lg:col-span-5">
+              <img
+                src={SITE_CONFIG.heroPoster}
+                alt="Residential roofing project in Texas"
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute bottom-6 left-6 border border-white/60 bg-charcoal-950/75 px-5 py-3 text-white">
+                <div className="font-mono text-[11px] uppercase tracking-[0.16em]">
+                  Austin, Texas
+                </div>
+              </div>
             </div>
-            <div className="border-t border-ink pt-5">
-              <Eyebrow tone="light">Honesty</Eyebrow>
-              <h2 className="mt-2 font-serif text-2xl font-normal text-ink">No Empty Promises</h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                We only put live, working tools in front of you—never hype, buzzwords, or guesswork.
-              </p>
-            </div>
-            <div className="border-t border-ink pt-5">
-              <Eyebrow tone="light">One Team</Eyebrow>
-              <h2 className="mt-2 font-serif text-2xl font-normal text-ink">Not Five Vendors</h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                One partner handling your leads, follow-up, and office systems together under one roof.
+
+            <div className="flex flex-col justify-center space-y-6 lg:col-span-7">
+              <div className="border-b border-brass pb-3 font-serif text-2xl text-ink">
+                One team running the office side with you—not another software login to babysit.
+              </div>
+              <p className="text-[15.5px] leading-relaxed text-ink-muted">
+                From {SITE_CONFIG.city}, {SITE_CONFIG.brandName} (DBA of {SITE_CONFIG.legalEntity}) handles homeowner acquisition, instant follow-up, Arc job organization, and job-level numbers so roofing owners can focus on their crews and customers.
               </p>
             </div>
           </div>
         </Section>
 
         <Section surface="charcoal">
-          <div className="max-w-[68ch]">
-            <Eyebrow tone="dark">Austin, Texas</Eyebrow>
-            <p className="mt-4 text-base leading-relaxed text-gray-300">
-              From Austin, Texas, {SITE_CONFIG.brandName} (DBA of {SITE_CONFIG.legalEntity}) runs the behind-the-scenes work so roofing owners can focus on their crews, their customers, and building a company that lasts.
-            </p>
+          <div className="grid gap-8 md:grid-cols-3">
+            <div className="border-t border-white/20 pt-5">
+              <Eyebrow tone="dark">Speed</Eyebrow>
+              <h2 className="mt-2 font-serif text-2xl font-normal text-white">Fast Follow-Up</h2>
+              <p className="mt-2 text-sm leading-relaxed text-gray-300">
+                Every homeowner hears back right away so good leads don&apos;t go cold or call your competitor.
+              </p>
+            </div>
+            <div className="border-t border-white/20 pt-5">
+              <Eyebrow tone="dark">Honesty</Eyebrow>
+              <h2 className="mt-2 font-serif text-2xl font-normal text-white">No Empty Promises</h2>
+              <p className="mt-2 text-sm leading-relaxed text-gray-300">
+                We only put live, working tools in front of you—never hype, buzzwords, or guesswork.
+              </p>
+            </div>
+            <div className="border-t border-white/20 pt-5">
+              <Eyebrow tone="dark">One Team</Eyebrow>
+              <h2 className="mt-2 font-serif text-2xl font-normal text-white">Not Five Vendors</h2>
+              <p className="mt-2 text-sm leading-relaxed text-gray-300">
+                One partner handling your leads, follow-up, and office systems together under one roof.
+              </p>
+            </div>
           </div>
         </Section>
 

@@ -73,6 +73,7 @@ export const ARC_WORKFLOW_STEPS = [
   {
     label: 'New Homeowner Reaches Out',
     eyebrow: 'New Lead',
+    image: '/media/arc-lead.webp',
     title: 'Homeowner Asks for a Roof Quote',
     desc: 'A homeowner searches for a roofer in your area. Their details land straight in Arc with their address and service area—no manual typing.',
     type: 'table',
@@ -82,6 +83,7 @@ export const ARC_WORKFLOW_STEPS = [
   {
     label: 'Instant Text Back',
     eyebrow: 'Instant Text Back',
+    image: '/media/arc-sms.webp',
     title: 'Homeowner Gets Texted Back Right Away',
     desc: 'Arc texts and emails the homeowner immediately with a link to pick an inspection time—before they call another roofer.',
     type: 'sms',
@@ -91,6 +93,7 @@ export const ARC_WORKFLOW_STEPS = [
   {
     label: 'Inspection on Your Calendar',
     eyebrow: 'On Your Calendar',
+    image: '/media/arc-calendar.webp',
     title: 'Inspection Booked on Estimator Calendar',
     desc: 'The appointment is locked in with roof details and automatic reminders so your estimator just shows up.',
     type: 'table',
@@ -100,6 +103,7 @@ export const ARC_WORKFLOW_STEPS = [
   {
     label: 'See What the Job Made',
     eyebrow: 'Example Job Numbers',
+    image: '/media/arc-margin.webp',
     title: 'See What the Job Actually Made',
     desc: 'Compare your bid against real material and crew costs in one simple view (bookkeeping connected once ready).',
     type: 'margin',

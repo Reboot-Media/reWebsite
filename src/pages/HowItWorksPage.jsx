@@ -4,6 +4,21 @@ import PartnerFitForm from '../components/home/PartnerFitForm'
 import { Eyebrow, Section } from '../components/ui/Primitives'
 import { SiteFooter, SiteHeader } from '../components/ui/SiteShell'
 
+const ONBOARDING_PHASES = [
+  {
+    title: 'Getting Set Up',
+    detail: 'We connect your service areas, estimator calendar, and job pipeline in Arc.',
+  },
+  {
+    title: 'Going Live',
+    detail: 'Homeowner inquiries start flowing in with instant text-back and inspection booking.',
+  },
+  {
+    title: 'Ongoing Partner Support',
+    detail: 'We keep follow-ups, photo records, and job-cost numbers clean while your crews build.',
+  },
+]
+
 export default function HowItWorksPage() {
   const [mode, setMode] = useState('with')
   const cards = ROOFER_DAY_DATA[mode]
@@ -64,7 +79,7 @@ export default function HowItWorksPage() {
         </Section>
 
         <Section surface="charcoal">
-          <div className="grid gap-10 md:grid-cols-2">
+          <div className="grid gap-10 border-b border-white/15 pb-12 md:grid-cols-2">
             <div className="border-t border-white/15 pt-6">
               <h3 className="font-serif text-2xl font-normal text-white">You Handle the Roofs</h3>
               <ul className="mt-4 space-y-3 border-t border-white/10 pt-4 text-sm text-gray-300">
@@ -81,6 +96,15 @@ export default function HowItWorksPage() {
                 <li>Keeping Arc organized and tracking job numbers</li>
               </ul>
             </div>
+          </div>
+
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
+            {ONBOARDING_PHASES.map((phase) => (
+              <div key={phase.title} className="border-t border-brass/50 pt-5">
+                <h4 className="font-serif text-xl font-normal text-white">{phase.title}</h4>
+                <p className="mt-2 text-sm leading-relaxed text-gray-300">{phase.detail}</p>
+              </div>
+            ))}
           </div>
         </Section>
 

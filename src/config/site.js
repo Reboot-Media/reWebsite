@@ -10,4 +10,10 @@ export const SITE_CONFIG = {
   logoLight: '/media/logo-on-light.png',
   heroPoster: '/media/hero-roof.jpg',
   heroVideo: '/media/hero-broll.mp4',
+  arcMedia: {
+    lead: '/media/arc-lead.webp',
+    sms: '/media/arc-sms.webp',
+    calendar: '/media/arc-calendar.webp',
+    margin: '/media/arc-margin.webp',
+  },
 }
