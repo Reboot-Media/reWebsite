@@ -9,8 +9,8 @@ export default function AboutPage() {
     <div className="min-h-screen bg-white font-sans text-ink antialiased">
       <SiteHeader />
       <main>
-        <Section surface="navy" className="py-16 md:py-24">
-          <Eyebrow tone="dark">01 / About Reboot Partners</Eyebrow>
+        <Section surface="charcoal" className="py-16 md:py-24">
+          <Eyebrow tone="dark">About Reboot Partners</Eyebrow>
           <h1 className="mt-4 max-w-[780px] font-serif text-[clamp(2.25rem,4vw,3.6rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white [text-wrap:balance]">
             Built by people who know both systems and roofing.
           </h1>
@@ -45,10 +45,10 @@ export default function AboutPage() {
           </div>
         </Section>
 
-        <Section surface="alabaster">
+        <Section surface="charcoal">
           <div className="max-w-[68ch]">
-            <Eyebrow tone="light">Austin, Texas</Eyebrow>
-            <p className="mt-4 text-base leading-relaxed text-ink-muted">
+            <Eyebrow tone="dark">Austin, Texas</Eyebrow>
+            <p className="mt-4 text-base leading-relaxed text-gray-300">
               From Austin, Texas, {SITE_CONFIG.brandName} (DBA of {SITE_CONFIG.legalEntity}) runs the behind-the-scenes work so roofing owners can focus on their crews, their customers, and building a company that lasts.
             </p>
           </div>

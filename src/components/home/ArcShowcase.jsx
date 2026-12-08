@@ -6,10 +6,10 @@ function StepPreviewBody({ item }) {
   if (item.type === 'sms') {
     return (
       <div className="mt-5 flex flex-col gap-3">
-        <div className="max-w-[85%] rounded-md border border-white/15 bg-navy-850 px-4 py-3 text-sm text-gray-100">
+        <div className="max-w-[85%] border border-white/15 bg-charcoal-850 px-4 py-3 text-sm text-gray-100">
           <strong className="text-brass-light">Arc:</strong> {item.outgoing}
         </div>
-        <div className="max-w-[85%] self-end rounded-md border border-brass/40 bg-brass/10 px-4 py-3 text-sm text-gray-100">
+        <div className="max-w-[85%] self-end border border-brass/40 bg-brass/10 px-4 py-3 text-sm text-gray-100">
           <strong className="text-brass-light">Homeowner:</strong> {item.incoming}
         </div>
       </div>
@@ -26,7 +26,7 @@ function StepPreviewBody({ item }) {
             Profit: {item.profit} ({item.marginPct}% Margin)
           </span>
         </div>
-        <div className="mt-2.5 h-2.5 overflow-hidden rounded bg-navy-950">
+        <div className="mt-2.5 h-2.5 overflow-hidden bg-charcoal-950">
           <div className="h-full bg-brass" style={{ width: `${item.marginPct}%` }} />
         </div>
       </div>
@@ -77,30 +77,24 @@ export default function ArcShowcase() {
           const isActive = idx === activeIdx
           return (
             <button
-              key={item.step}
+              key={item.label}
               type="button"
               onClick={() => setActiveIdx(idx)}
               className={`border-b border-l-2 border-white/15 px-4 py-4 text-left transition-colors duration-150 ${
                 isActive
-                  ? 'border-l-brass bg-navy-900 text-white'
+                  ? 'border-l-brass bg-charcoal-900 text-white'
                   : 'border-l-transparent text-gray-400 hover:text-gray-200'
               }`}
             >
-              <span className="block font-mono text-[11px] text-gray-400">{item.step}</span>
-              <span className="mt-1 block text-[15px] font-medium">{item.label}</span>
+              <span className="block text-[15px] font-medium">{item.label}</span>
             </button>
           )
         })}
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-white/15 bg-navy-900 shadow-2xl lg:col-span-8">
-        <div className="flex items-center justify-between border-b border-white/15 bg-[#0D1424] px-5 py-3">
-          <div className="flex gap-1.5" aria-hidden="true">
-            <span className="h-2 w-2 rounded-full bg-white/20" />
-            <span className="h-2 w-2 rounded-full bg-white/20" />
-            <span className="h-2 w-2 rounded-full bg-white/20" />
-          </div>
-          <span className="font-mono text-[11px] text-gray-400">ARC · LIVE WORKFLOW</span>
+      <div className="overflow-hidden border border-white/15 bg-charcoal-900 lg:col-span-8">
+        <div className="flex items-center justify-between border-b border-white/15 bg-charcoal-950 px-5 py-3">
+          <span className="font-mono text-[11px] text-gray-400">ARC · WORKFLOW</span>
         </div>
 
         <div className="flex min-h-[320px] flex-col justify-between p-6 md:p-8">

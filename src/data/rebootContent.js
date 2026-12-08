@@ -1,68 +1,68 @@
-export const HERO_OUTCOMES = [
-  { title: 'More Inspections', sub: 'Booked straight onto your calendar' },
-  { title: 'Less Office Chaos', sub: 'We handle the day-to-day follow-up' },
-  { title: 'Clearer Profits', sub: 'Know which jobs actually make money' },
-  { title: 'Built for Roofers', sub: 'Made for residential roofing teams' },
+export const REPLACES_TOOLS = [
+  'AccuLynx',
+  'JobNimbus',
+  'CompanyCam',
+  'Roofr',
+  'Spreadsheets',
 ]
+
+export const BID_VS_COST_LEDGER = {
+  statCallout: '39%',
+  statLabel: 'EXAMPLE JOB MARGIN',
+  rows: [
+    { value: '$18,400', label: 'HOMEOWNER BID' },
+    { value: '$11,220', label: 'MATERIALS & CREW COST' },
+    { value: '$7,180 · 39% Margin', label: 'NET JOB PROFIT (BOOKKEEPING SYNC AS VALIDATED)' },
+    { value: 'Booked straight onto your estimator calendar', label: 'WHAT CHANGES ON DAY ONE' },
+  ],
+}
 
 export const ALL_IN_ONE_FEATURES = [
   {
-    num: '01 / ACQUISITION',
     title: 'Leads & Instant Follow-Up',
     replaces: 'Captures & books homeowners',
     bullets: [
       'Local homeowner search capture',
-      'Instant text & email back',
-      'Inspections booked on your calendar',
+      'Instant text back & calendar booking',
     ],
   },
   {
-    num: '02 / CRM & PIPELINE',
     title: 'Roofing CRM & Pipeline',
     replaces: 'Replaces AccuLynx & JobNimbus',
     bullets: [
       'Every lead, quote & job in one board',
       'Automatic estimate follow-ups',
-      'Estimator & crew scheduling',
     ],
   },
   {
-    num: '03 / FIELD RECORDS',
     title: 'Jobsite Photos & Records',
     replaces: 'Replaces CompanyCam',
     bullets: [
       'Photos organized by property address',
       'Inspection & crew checklists',
-      'Project & warranty documents',
     ],
   },
   {
-    num: '04 / PROPOSALS',
     title: 'Fast Quotes & Proposals',
     replaces: 'Replaces Roofr quoting',
     bullets: [
-      'Clean roof estimates & proposals',
-      'Digital homeowner sign-off',
+      'Clean roof estimates & digital sign-off',
       'Open-quote follow-up reminders',
     ],
   },
   {
-    num: '05 / PROFITABILITY',
     title: 'Job Costing & Margin %',
     replaces: 'Replaces messy spreadsheets',
     bullets: [
       'Bid vs. actual material & crew costs',
-      'Per-job profit & margin %',
       'Bookkeeping sync (as validated)',
     ],
   },
   {
-    num: '06 / TERRITORY',
     title: 'Territory & Storm Readiness',
     replaces: 'Built for local market coverage',
     bullets: [
-      'Service-area ZIP routing',
-      'Local search & map visibility',
+      'Service-area ZIP routing & local search',
       'Storm prospecting (as validated)',
     ],
   },
@@ -70,9 +70,8 @@ export const ALL_IN_ONE_FEATURES = [
 
 export const ARC_WORKFLOW_STEPS = [
   {
-    step: 'STEP 01',
     label: 'New Homeowner Reaches Out',
-    eyebrow: '01 / New Lead',
+    eyebrow: 'New Lead',
     title: 'Homeowner Asks for a Roof Quote',
     desc: 'A homeowner searches for a roofer in your area. Their details land straight in Arc with their address and service area—no manual typing.',
     type: 'table',
@@ -80,9 +79,8 @@ export const ARC_WORKFLOW_STEPS = [
     row: ['412 Oak Ridge Dr · Tyler, TX', 'Full Roof Replacement', 'East Texas', 'New Lead'],
   },
   {
-    step: 'STEP 02',
     label: 'Instant Text Back',
-    eyebrow: '02 / Instant Text Back',
+    eyebrow: 'Instant Text Back',
     title: 'Homeowner Gets Texted Back Right Away',
     desc: 'Arc texts and emails the homeowner immediately with a link to pick an inspection time—before they call another roofer.',
     type: 'sms',
@@ -90,9 +88,8 @@ export const ARC_WORKFLOW_STEPS = [
     incoming: 'Booked Thursday at 10:00 AM. Thank you!',
   },
   {
-    step: 'STEP 03',
     label: 'Inspection on Your Calendar',
-    eyebrow: '03 / On Your Calendar',
+    eyebrow: 'On Your Calendar',
     title: 'Inspection Booked on Estimator Calendar',
     desc: 'The appointment is locked in with roof details and automatic reminders so your estimator just shows up.',
     type: 'table',
@@ -100,9 +97,8 @@ export const ARC_WORKFLOW_STEPS = [
     row: ['Thu · 10:00 AM CT', '412 Oak Ridge Dr', 'Architectural Shingle', 'Armed'],
   },
   {
-    step: 'STEP 04',
     label: 'See What the Job Made',
-    eyebrow: '04 / Job Numbers · Example Job',
+    eyebrow: 'Example Job Numbers',
     title: 'See What the Job Actually Made',
     desc: 'Compare your bid against real material and crew costs in one simple view (bookkeeping connected once ready).',
     type: 'margin',

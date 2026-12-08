@@ -10,8 +10,8 @@ export default function PlatformPage() {
     <div className="min-h-screen bg-white font-sans text-ink antialiased">
       <SiteHeader />
       <main>
-        <Section surface="navy" className="py-16 md:py-24">
-          <Eyebrow tone="dark">01 / All-In-One Roofing Platform</Eyebrow>
+        <Section surface="charcoal" className="py-16 md:py-24">
+          <Eyebrow tone="dark">All-In-One Roofing Platform</Eyebrow>
           <h1 className="mt-4 max-w-[780px] font-serif text-[clamp(2.25rem,4vw,3.6rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white [text-wrap:balance]">
             Win more jobs. Cut the office chaos. Keep more of every roof.
           </h1>
@@ -21,11 +21,10 @@ export default function PlatformPage() {
         </Section>
 
         <Section surface="white">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3">
             {ALL_IN_ONE_FEATURES.map((feat) => (
-              <div key={feat.num} className="rounded-md border border-hairline bg-alabaster p-7">
-                <div className="font-mono text-[11px] tracking-[0.12em] text-brass">{feat.num}</div>
-                <h2 className="mt-2 font-serif text-2xl font-normal text-ink">{feat.title}</h2>
+              <div key={feat.title} className="border-b border-hairline py-8 md:pr-8">
+                <h2 className="font-serif text-2xl font-normal text-ink">{feat.title}</h2>
                 <div className="mt-1 font-mono text-[11px] text-ink-subtle">{feat.replaces}</div>
                 <ul className="mt-4 space-y-2 text-sm text-ink-muted">
                   {feat.bullets.map((b) => (
@@ -40,8 +39,8 @@ export default function PlatformPage() {
           </div>
         </Section>
 
-        <Section id="see-it-live" surface="navy">
-          <Eyebrow tone="dark">02 / See It Live</Eyebrow>
+        <Section id="see-it-live" surface="charcoal">
+          <Eyebrow tone="dark">See It Live</Eyebrow>
           <h2 className="mt-3.5 font-serif text-[clamp(1.85rem,3vw,2.75rem)] font-normal text-white">
             From first homeowner call to finished job margin.
           </h2>

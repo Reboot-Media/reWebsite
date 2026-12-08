@@ -8,6 +8,12 @@ export default {
   theme: {
     extend: {
       colors: {
+        charcoal: {
+          950: '#141413',
+          900: '#1A1918',
+          850: '#242321',
+          800: '#2E2D2A',
+        },
         navy: {
           950: '#090E1A',
           900: '#101827',

@@ -52,7 +52,7 @@ export default function PartnerFitForm() {
 
   if (submitted) {
     return (
-      <div className="rounded border border-hairline bg-alabaster p-8">
+      <div className="rounded-none border border-hairline bg-white p-8">
         <Eyebrow tone="light">Received</Eyebrow>
         <h3 className="mt-3 font-serif text-2xl text-ink">We&apos;ll be in touch shortly.</h3>
         <p className="mt-2 text-sm text-ink-muted">
@@ -63,7 +63,7 @@ export default function PartnerFitForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded border border-hairline bg-alabaster p-7 md:p-9" noValidate>
+    <form onSubmit={handleSubmit} className="rounded-none border border-hairline bg-white p-7 md:p-9" noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="pf-name" className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
@@ -75,7 +75,7 @@ export default function PartnerFitForm() {
             value={fields.name}
             onChange={update('name')}
             placeholder="Seth Miller"
-            className="w-full rounded border border-hairline bg-white px-3 py-2.5 text-base text-ink"
+            className="w-full rounded-none border border-hairline bg-white px-3 py-2.5 text-base text-ink"
           />
         </div>
 
@@ -89,7 +89,7 @@ export default function PartnerFitForm() {
             value={fields.company}
             onChange={update('company')}
             placeholder="Lone Star Roofing"
-            className="w-full rounded border border-hairline bg-white px-3 py-2.5 text-base text-ink"
+            className="w-full rounded-none border border-hairline bg-white px-3 py-2.5 text-base text-ink"
           />
         </div>
 
@@ -101,7 +101,7 @@ export default function PartnerFitForm() {
             id="pf-size"
             value={fields.crewSize}
             onChange={update('crewSize')}
-            className="w-full rounded border border-hairline bg-white px-3 py-2.5 text-base text-ink"
+            className="w-full rounded-none border border-hairline bg-white px-3 py-2.5 text-base text-ink"
           >
             <option>Growing Crew (2–5)</option>
             <option>Established Shop (5–15)</option>
@@ -119,7 +119,7 @@ export default function PartnerFitForm() {
             value={fields.zip}
             onChange={update('zip')}
             placeholder="75701"
-            className="w-full rounded border border-hairline bg-white px-3 py-2.5 text-base text-ink"
+            className="w-full rounded-none border border-hairline bg-white px-3 py-2.5 text-base text-ink"
           />
         </div>
 
@@ -133,7 +133,7 @@ export default function PartnerFitForm() {
             value={fields.email}
             onChange={update('email')}
             placeholder="owner@company.com"
-            className="w-full rounded border border-hairline bg-white px-3 py-2.5 text-base text-ink"
+            className="w-full rounded-none border border-hairline bg-white px-3 py-2.5 text-base text-ink"
           />
         </div>
 
@@ -147,7 +147,7 @@ export default function PartnerFitForm() {
             value={fields.phone}
             onChange={update('phone')}
             placeholder="(903) 555-0142"
-            className="w-full rounded border border-hairline bg-white px-3 py-2.5 text-base text-ink"
+            className="w-full rounded-none border border-hairline bg-white px-3 py-2.5 text-base text-ink"
           />
         </div>
       </div>

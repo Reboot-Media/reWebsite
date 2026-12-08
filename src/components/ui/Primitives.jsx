@@ -14,16 +14,17 @@ export function Eyebrow({ children, tone = 'light', className = '' }) {
 }
 
 /**
- * Monochrome-first institutional button or link.
+ * Dead-sharp 0px institutional button or borderless text-chevron link.
  */
 export function Button({ as = 'button', variant = 'white', className = '', children, ...props }) {
   const Tag = as
   const base =
-    'inline-flex items-center justify-center gap-2 rounded font-sans text-sm font-medium transition-colors duration-150 active:scale-[0.96] disabled:opacity-50'
+    'inline-flex items-center justify-center gap-2 rounded-none font-sans text-sm font-medium transition-colors duration-150 disabled:opacity-50'
   const variants = {
-    white: 'bg-white text-navy-950 hover:bg-gray-200 px-5 py-3',
-    dark: 'bg-navy-950 text-white hover:bg-navy-800 px-5 py-3',
-    'quiet-dark': 'text-gray-100 border-b border-white/20 pb-0.5 hover:border-white rounded-none px-0 py-0',
+    white: 'bg-white text-charcoal-950 hover:bg-gray-200 px-5 py-3',
+    dark: 'bg-charcoal-950 text-white hover:bg-charcoal-850 px-5 py-3',
+    'quiet-dark': 'text-gray-100 border-b border-white/25 pb-0.5 hover:border-white px-0 py-0',
+    'quiet-light': 'text-ink border-b border-ink/30 pb-0.5 hover:border-ink px-0 py-0',
   }
   return (
     <Tag className={`${base} ${variants[variant] || variants.white} ${className}`} {...props}>
@@ -33,13 +34,14 @@ export function Button({ as = 'button', variant = 'white', className = '', child
 }
 
 /**
- * Page section wrapper enforcing consistent surface polarity and spacing.
+ * Page section wrapper enforcing industrial high-contrast white/charcoal polarity.
  */
 export function Section({ id, surface = 'white', className = '', children }) {
   const surfaces = {
     white: 'bg-white text-ink border-b border-hairline',
     alabaster: 'bg-alabaster text-ink border-b border-hairline',
-    navy: 'bg-navy-950 text-gray-50',
+    charcoal: 'bg-charcoal-950 text-gray-50 border-b border-white/10',
+    navy: 'bg-charcoal-950 text-gray-50 border-b border-white/10',
   }
   return (
     <section id={id} className={`py-20 md:py-24 ${surfaces[surface] || surfaces.white} ${className}`}>

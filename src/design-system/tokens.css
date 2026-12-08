@@ -1,13 +1,19 @@
 :root {
-  /* Monochrome-first + Midnight Navy Anchor + Whisper Brass (<2%) */
-  --navy-950: #090E1A;
-  --navy-900: #101827;
-  --navy-850: #152033;
-  --navy-border: rgba(255, 255, 255, 0.12);
+  /* Industrial High-Contrast: Crisp White + Deep Charcoal + Whisper Brass (<2%) */
+  --charcoal-950: #141413;
+  --charcoal-900: #1A1918;
+  --charcoal-850: #242321;
+  --charcoal-border: rgba(255, 255, 255, 0.14);
+
+  --navy-950: #141413;
+  --navy-900: #1A1918;
+  --navy-850: #242321;
+  --navy-border: rgba(255, 255, 255, 0.14);
 
   --white: #FFFFFF;
   --alabaster: #F8F8F7;
-  --hairline: #E5E7EB;
+  --hairline: #E2E2DF;
+  --hairline-dark: rgba(255, 255, 255, 0.14);
   --ink: #111827;
   --ink-muted: #4B5563;
   --ink-subtle: #6B7280;
