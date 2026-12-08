@@ -9,8 +9,10 @@ import LocationPage, { METRO_PATHS, NATIONWIDE_PATH, TEXAS_PATH } from './Locati
 import Questions, { QUESTIONS_PATH } from './Questions.jsx'
 import VisibilityCheck from './VisibilityCheck.jsx'
 import FieldNotes, { FIELD_NOTES_PATH } from './FieldNotes.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
 
 const PAGES = {
+  '/': App,
   '/platform': PlatformPage,
   '/how-it-works': HowItWorksPage,
   '/about': AboutPage,
@@ -29,4 +31,4 @@ const PAGES = {
 export const normalizePath = (path) => path.replace(/\/+$/, '') || '/'
 
 // Shared by the browser router and the build-time prerender.
-export const pageFor = (path) => PAGES[normalizePath(path)] || App
+export const pageFor = (path) => PAGES[normalizePath(path)] || NotFoundPage

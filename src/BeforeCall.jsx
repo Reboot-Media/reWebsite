@@ -66,56 +66,66 @@ export default function BeforeCall() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-white font-sans text-ink antialiased">
+    <div className="min-h-screen bg-[#F4F4F2] font-sans text-ink antialiased">
       <SiteHeader />
       <main>
-        <Section surface="charcoal" className="py-16 md:py-24">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+        {/* Lively Light-First Hero with Framed Video Card */}
+        <section className="border-b border-hairline bg-[#F4F4F2] py-14 md:py-20">
+          <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 md:px-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <Eyebrow tone="dark">You&apos;re Booked</Eyebrow>
-              <h1 className="mt-4 font-serif text-[clamp(2.25rem,4vw,3.4rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white [text-wrap:balance]">
+              <Eyebrow tone="light">You&apos;re Booked</Eyebrow>
+              <h1 className="mt-4 font-serif text-[clamp(2.25rem,4vw,3.4rem)] font-normal leading-[1.08] tracking-[-0.02em] text-ink [text-wrap:balance]">
                 Watch this before your call.
               </h1>
-              <p className="mt-4 text-[17px] leading-relaxed text-gray-300">
+              <p className="mt-4 text-[17px] leading-relaxed text-ink-muted">
                 A short walkthrough of how we work, so we can spend the call on your company instead of explaining ours.
               </p>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="aspect-video overflow-hidden border border-white/20 bg-charcoal-900">
-                {PRECALL_LOOM_URL ? (
-                  <iframe
-                    src={loomEmbed(PRECALL_LOOM_URL)}
-                    title="Before your call"
-                    allow="autoplay; fullscreen; picture-in-picture"
-                    allowFullScreen
-                    className="h-full w-full border-0"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center p-6 text-center text-base text-gray-300">
-                    Your walkthrough video is on its way.
-                  </div>
-                )}
+              <div className="border border-hairline bg-white p-2 shadow-card">
+                <div className="aspect-video overflow-hidden bg-charcoal-950">
+                  {PRECALL_LOOM_URL ? (
+                    <iframe
+                      src={loomEmbed(PRECALL_LOOM_URL)}
+                      title="Before your call"
+                      allow="autoplay; fullscreen; picture-in-picture"
+                      allowFullScreen
+                      className="h-full w-full border-0"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center p-6 text-center text-base text-gray-300">
+                      Your walkthrough video is on its way.
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>
-        </Section>
+        </section>
 
+        {/* Two Action Cards Stack */}
         <Section surface="white">
           <Eyebrow tone="light">Two Quick Things</Eyebrow>
-          <div className="mt-6 grid gap-8 border-b border-hairline pb-14 md:grid-cols-2">
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
             {STEPS.map((s) => (
-              <div key={s.title} className="border-t border-brass pt-5">
+              <div key={s.title} className="border border-hairline border-t-2 border-t-brass bg-[#F8F8F7] p-7">
                 <h2 className="font-serif text-2xl font-normal text-ink">{s.title}</h2>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{s.text}</p>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-ink-muted">{s.text}</p>
               </div>
             ))}
           </div>
+        </Section>
 
-          <div className="mt-14 grid gap-12 md:grid-cols-2">
-            <div>
-              <h2 className="font-serif text-2xl font-normal text-ink">What we&apos;ll cover</h2>
-              <ul className="mt-5 space-y-3.5 text-[15px] leading-relaxed text-ink-muted">
+        {/* High-Contrast Split Cards: White vs. Charcoal */}
+        <section className="border-b border-hairline bg-[#F4F4F2] py-16 md:py-20">
+          <div className="mx-auto grid max-w-[1240px] gap-8 px-5 md:grid-cols-2 md:px-10">
+            <div className="border border-hairline bg-white p-8 md:p-10">
+              <Eyebrow tone="light">Agenda</Eyebrow>
+              <h2 className="mt-3 font-serif text-2xl font-normal text-ink md:text-3xl">
+                What we&apos;ll cover
+              </h2>
+              <ul className="mt-6 space-y-3.5 text-[15px] leading-relaxed text-ink-muted">
                 {ON_THE_CALL.map((item) => (
                   <li key={item} className="flex gap-3">
                     <span className="text-brass" aria-hidden="true">—</span>
@@ -125,31 +135,35 @@ export default function BeforeCall() {
               </ul>
             </div>
 
-            <div>
-              <h2 className="font-serif text-2xl font-normal text-ink">Have these handy</h2>
-              <ul className="mt-5 space-y-3.5 text-[15px] leading-relaxed text-ink-muted">
+            <div className="border border-charcoal-950 bg-charcoal-950 p-8 text-gray-100 md:p-10">
+              <Eyebrow tone="dark">Prep Checklist</Eyebrow>
+              <h2 className="mt-3 font-serif text-2xl font-normal text-white md:text-3xl">
+                Have these handy
+              </h2>
+              <ul className="mt-6 space-y-3.5 text-[15px] leading-relaxed text-gray-300">
                 {BRING.map((item) => (
                   <li key={item} className="flex gap-3">
-                    <span className="text-brass" aria-hidden="true">—</span>
+                    <span className="text-brass-light" aria-hidden="true">—</span>
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-        </Section>
+        </section>
 
-        <Section surface="charcoal" className="border-b-0">
-          <Eyebrow tone="dark">How We Work</Eyebrow>
-          <div className="mt-8 grid gap-10 md:grid-cols-3">
+        {/* 3-Card Horizontal Stack */}
+        <Section surface="white" className="border-b-0">
+          <Eyebrow tone="light">How We Work</Eyebrow>
+          <div className="mt-6 grid gap-6 md:grid-cols-3">
             {PHASES.map((p) => (
-              <div key={p.name} className="border-t border-white/20 pt-5">
-                <h3 className="font-serif text-xl font-normal text-white">{p.name}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-gray-300">{p.text}</p>
+              <div key={p.name} className="border border-hairline bg-[#F8F8F7] p-7">
+                <h3 className="font-serif text-xl font-normal text-ink">{p.name}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">{p.text}</p>
               </div>
             ))}
           </div>
-          <p className="mt-12 border-t border-white/10 pt-6 text-sm text-gray-400">
+          <p className="mt-10 border-t border-hairline pt-6 text-sm text-ink-subtle">
             Need to reschedule? Use the link in your calendar invite.
           </p>
         </Section>
