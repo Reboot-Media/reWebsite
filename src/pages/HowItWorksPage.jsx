@@ -64,11 +64,11 @@ export default function HowItWorksPage() {
                 See how your day changes.
               </h2>
             </div>
-            <div className="inline-flex border border-hairline bg-white">
+            <div className="inline-flex overflow-hidden rounded-[6px] border border-hairline bg-white">
               <button
                 type="button"
                 onClick={() => setMode('with')}
-                className={`rounded-none px-4 py-2 text-xs font-medium transition-colors ${
+                className={`px-4 py-2 text-xs font-medium transition-colors ${
                   mode === 'with' ? 'bg-charcoal-950 text-white' : 'text-ink-muted hover:text-ink'
                 }`}
               >
@@ -77,7 +77,7 @@ export default function HowItWorksPage() {
               <button
                 type="button"
                 onClick={() => setMode('alone')}
-                className={`rounded-none px-4 py-2 text-xs font-medium transition-colors ${
+                className={`px-4 py-2 text-xs font-medium transition-colors ${
                   mode === 'alone' ? 'bg-charcoal-950 text-white' : 'text-ink-muted hover:text-ink'
                 }`}
               >
@@ -120,7 +120,7 @@ export default function HowItWorksPage() {
           {/* Interactive 3-step onboarding selector */}
           <div className="mt-12">
             <Eyebrow tone="dark">How We Roll Out Together</Eyebrow>
-            <div className="mt-5 flex flex-wrap border border-white/15">
+            <div className="mt-5 flex flex-wrap overflow-hidden rounded-t-[8px] border border-white/15">
               {ONBOARDING_PHASES.map((phase, idx) => {
                 const active = idx === phaseIdx
                 return (
@@ -137,7 +137,7 @@ export default function HowItWorksPage() {
                 )
               })}
             </div>
-            <div className="border border-t-0 border-white/15 bg-charcoal-900 p-6 md:p-8">
+            <div className="rounded-b-[8px] border border-t-0 border-white/15 bg-charcoal-900 p-6 md:p-8">
               <p className="max-w-[60ch] text-base leading-relaxed text-gray-200">{activePhase.detail}</p>
               <ul className="mt-5 grid gap-3 border-t border-white/10 pt-5 text-sm text-gray-300 sm:grid-cols-3">
                 {activePhase.deliverables.map((d) => (
@@ -154,7 +154,7 @@ export default function HowItWorksPage() {
         <Section surface="white" className="border-b-0">
           <div className="grid items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <Eyebrow tone="light">Start a Conversation</Eyebrow>
+              <Eyebrow tone="light">Book a Consultation</Eyebrow>
               <h2 className="mt-3.5 font-serif text-3xl font-normal text-ink">
                 Ready to get out of the office?
               </h2>

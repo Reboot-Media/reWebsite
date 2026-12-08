@@ -6,7 +6,7 @@ function CalendarPreview() {
   const days = ['WED', 'THU', 'FRI']
   const slots = ['9:00 AM', '10:00 AM', '12:00 PM']
   return (
-    <div className="mt-6 border border-white/15 bg-charcoal-900 p-4">
+    <div className="mt-6 rounded-[8px] border border-white/15 bg-charcoal-900 p-4">
       <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2 font-mono text-[10.5px] text-gray-400">
         <span>ESTIMATOR CALENDAR · EAST TEXAS</span>
         <span className="text-brass-light">CONFIRMED</span>
@@ -20,7 +20,7 @@ function CalendarPreview() {
               return (
                 <div
                   key={`${day}-${slot}`}
-                  className={`border px-2.5 py-2 text-[11px] ${
+                  className={`rounded-[6px] border px-2.5 py-2 text-[11px] ${
                     booked
                       ? 'border-brass bg-brass/15 text-white'
                       : 'border-white/10 bg-charcoal-950/60 text-gray-500'
@@ -64,7 +64,7 @@ function StepPreviewBody({ item }) {
             <span className="text-gray-300">Homeowner Bid</span>
             <span className="text-white">{item.bid}</span>
           </div>
-          <div className="h-2.5 w-full bg-charcoal-800">
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-charcoal-800">
             <div className="h-full w-full bg-white/80" />
           </div>
         </div>
@@ -73,17 +73,17 @@ function StepPreviewBody({ item }) {
             <span className="text-gray-300">Materials &amp; Crew Cost (61%)</span>
             <span className="text-gray-300">{item.costs}</span>
           </div>
-          <div className="h-2.5 w-full bg-charcoal-800">
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-charcoal-800">
             <div className="h-full bg-gray-400 transition-all duration-500" style={{ width: '61%' }} />
           </div>
         </div>
         <div>
           <div className="mb-1 flex justify-between font-mono text-xs">
-            <span className="text-brass-light">Net Job Profit ({item.marginPct}% Margin)</span>
-            <span className="font-semibold text-brass-light">{item.profit}</span>
+            <span className="text-plum-light">Net Job Profit ({item.marginPct}% Margin)</span>
+            <span className="font-semibold text-plum-light">{item.profit}</span>
           </div>
-          <div className="h-2.5 w-full bg-charcoal-800">
-            <div className="h-full bg-brass transition-all duration-500" style={{ width: `${item.marginPct}%` }} />
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-charcoal-800">
+            <div className="h-full bg-plum-light transition-all duration-500" style={{ width: `${item.marginPct}%` }} />
           </div>
         </div>
       </div>
@@ -157,7 +157,7 @@ export default function ArcShowcase() {
   return (
     <div className="mt-10">
       {/* Single-row 4-tab strip + animated snake progress line */}
-      <div className="border border-hairline bg-white">
+      <div className="overflow-hidden rounded-[8px] border border-hairline bg-white">
         <div className="flex flex-wrap" role="tablist" aria-label="Workflow steps">
           {ARC_WORKFLOW_STEPS.map((item, idx) => {
             const isActive = idx === activeIdx
@@ -188,7 +188,7 @@ export default function ArcShowcase() {
       </div>
 
       {/* Single-focus monumental frame */}
-      <div className="mt-6 border border-hairline bg-charcoal-950 text-gray-50">
+      <div className="mt-6 overflow-hidden rounded-[10px] border border-hairline bg-charcoal-950 text-gray-50">
         {showScreenshot ? (
           <div className="relative">
             <img

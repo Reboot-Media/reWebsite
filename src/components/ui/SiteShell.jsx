@@ -30,23 +30,23 @@ function ConversationModal({ open, onClose }) {
       onClick={onClose}
     >
       <div
-        className="relative max-h-[92vh] w-full max-w-[680px] overflow-y-auto border border-hairline bg-white p-6 md:p-10"
+        className="relative max-h-[92vh] w-full max-w-[680px] overflow-y-auto rounded-[10px] border border-hairline bg-white p-6 md:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-6 flex items-start justify-between gap-4 border-b border-hairline pb-4">
           <div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-subtle">
-              Start a Conversation
+            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-plum">
+              Book a Consultation
             </div>
             <h2 id="modal-conversation-title" className="mt-1.5 font-serif text-2xl font-normal text-ink md:text-3xl">
-              Let&apos;s talk roofing.
+              Let&apos;s see if we&apos;re a fit.
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close conversation modal"
-            className="flex h-9 w-9 items-center justify-center border border-hairline font-mono text-sm text-ink hover:border-ink"
+            aria-label="Close consultation modal"
+            className="flex h-9 w-9 items-center justify-center rounded-[6px] border border-hairline font-mono text-sm text-ink hover:border-ink"
           >
             ✕
           </button>
@@ -129,16 +129,16 @@ export function SiteHeader({ floating = false }) {
             <button
               type="button"
               onClick={openModal}
-              className={`rounded-none px-4 py-2 text-[13px] font-medium transition-colors duration-150 ${ctaClass}`}
+              className={`rounded-[6px] px-4 py-2 text-[13px] font-medium transition-colors duration-150 ${ctaClass}`}
             >
-              Start a Conversation
+              Book a Consultation
             </button>
           </nav>
 
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-none border md:hidden ${
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-[6px] border md:hidden ${
               isLight ? 'border-hairline text-ink' : 'border-white/25 text-white'
             }`}
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -164,9 +164,9 @@ export function SiteHeader({ floating = false }) {
               <button
                 type="button"
                 onClick={openModal}
-                className="mt-2 inline-block rounded-none bg-white px-4 py-2.5 text-center text-sm font-medium text-charcoal-950"
+                className="mt-2 inline-block rounded-[6px] bg-white px-4 py-2.5 text-center text-sm font-medium text-charcoal-950"
               >
-                Start a Conversation
+                Book a Consultation
               </button>
             </div>
           </div>

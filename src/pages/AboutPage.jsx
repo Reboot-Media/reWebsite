@@ -36,13 +36,13 @@ export default function AboutPage() {
         {/* 021-style 40/60 photo + editorial operator story */}
         <Section surface="white">
           <div className="grid items-stretch gap-12 lg:grid-cols-12">
-            <div className="relative min-h-[340px] overflow-hidden bg-charcoal-950 lg:col-span-5">
+            <div className="relative min-h-[340px] overflow-hidden rounded-[10px] bg-charcoal-950 lg:col-span-5">
               <img
                 src={SITE_CONFIG.heroPoster}
                 alt="Residential roofing project in Texas"
                 className="h-full w-full object-cover"
               />
-              <div className="absolute bottom-6 left-6 border border-white/60 bg-charcoal-950/75 px-5 py-3 text-white">
+              <div className="absolute bottom-6 left-6 rounded-[6px] border border-white/50 bg-charcoal-950/75 px-5 py-3 text-white">
                 <div className="font-mono text-[11px] uppercase tracking-[0.16em]">
                   Austin, Texas
                 </div>
@@ -89,7 +89,7 @@ export default function AboutPage() {
         <Section surface="white" className="border-b-0">
           <div className="grid items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <Eyebrow tone="light">Start a Conversation</Eyebrow>
+              <Eyebrow tone="light">Book a Consultation</Eyebrow>
               <h2 className="mt-3.5 font-serif text-3xl font-normal text-ink">
                 Let&apos;s talk about your roofing business.
               </h2>

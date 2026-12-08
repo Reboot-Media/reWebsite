@@ -94,7 +94,7 @@ export default function PlatformPage() {
         <Section id="margin" surface="white" className="border-b-0">
           <div className="grid items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <Eyebrow tone="light">Start a Conversation</Eyebrow>
+              <Eyebrow tone="light">Book a Consultation</Eyebrow>
               <h2 className="mt-3.5 font-serif text-3xl font-normal text-ink">
                 See how Arc fits your shop.
               </h2>

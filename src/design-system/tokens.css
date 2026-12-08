@@ -21,7 +21,11 @@
   --ink-dark: #F9FAFB;
   --ink-dark-muted: #9CA3AF;
 
-  --brass: #A68952;
+  --brass: #5B3A70;
+  --plum: #5B3A70;
+  --plum-deep: #462B59;
+  --plum-light: #B89CCF;
+  --plum-tint: #F5F2F8;
 }
 
 @media (prefers-reduced-motion: reduce) {

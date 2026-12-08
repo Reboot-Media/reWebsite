@@ -6,22 +6,30 @@ import { buildPartnerFitPayload, validatePartnerFit } from './partnerFitValidate
 
 const CalendlyEmbed = lazy(() => import('../../roofers/CalendlyEmbed'))
 
-const CREW_SIZE_OPTIONS = [
-  'Growing Crew (2–5)',
-  'Established Shop (5–15)',
-  'Multi-Crew Operation (15+)',
+const REVENUE_OPTIONS = [
+  'Under $500k',
+  '$500k – $1M',
+  '$1M – $3M',
+  '$3M – $5M',
+  '$5M+',
+]
+
+const READINESS_OPTIONS = [
+  'Ready now (this month)',
+  'Within 30–60 days',
+  'Just exploring',
 ]
 
 const INITIAL_FORM = {
   name: '',
   company: '',
-  crewSize: CREW_SIZE_OPTIONS[1],
-  zip: '',
+  annualRevenue: REVENUE_OPTIONS[2],
+  readiness: READINESS_OPTIONS[0],
   email: '',
   phone: '',
 }
 
-function CompanySizeSelect({ value, onChange }) {
+function CustomSelect({ id, options, value, onChange }) {
   const [open, setOpen] = useState(false)
   const containerRef = useRef(null)
 
@@ -46,12 +54,12 @@ function CompanySizeSelect({ value, onChange }) {
   return (
     <div ref={containerRef} className="relative">
       <button
-        id="pf-size"
+        id={id}
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full items-center justify-between rounded-none border border-hairline bg-white px-3.5 py-3 text-left text-base text-ink transition-colors hover:border-ink"
+        className="flex w-full items-center justify-between rounded-[6px] border border-hairline bg-white px-3.5 py-3 text-left text-base text-ink transition-colors hover:border-plum"
       >
         <span>{value}</span>
         <span className="font-mono text-xs text-ink-subtle" aria-hidden="true">
@@ -62,10 +70,10 @@ function CompanySizeSelect({ value, onChange }) {
       {open && (
         <ul
           role="listbox"
-          aria-labelledby="pf-size"
-          className="absolute left-0 right-0 top-full z-30 mt-px border border-ink bg-white"
+          aria-labelledby={id}
+          className="absolute left-0 right-0 top-full z-30 mt-1 overflow-hidden rounded-[6px] border border-plum/40 bg-white shadow-card"
         >
-          {CREW_SIZE_OPTIONS.map((opt) => {
+          {options.map((opt) => {
             const selected = opt === value
             return (
               <li key={opt} role="option" aria-selected={selected}>
@@ -77,8 +85,8 @@ function CompanySizeSelect({ value, onChange }) {
                   }}
                   className={`block w-full px-3.5 py-2.5 text-left text-sm transition-colors ${
                     selected
-                      ? 'bg-charcoal-950 font-medium text-white'
-                      : 'text-ink hover:bg-alabaster'
+                      ? 'bg-plum font-medium text-white'
+                      : 'text-ink hover:bg-plum-tint'
                   }`}
                 >
                   {opt}
@@ -93,7 +101,7 @@ function CompanySizeSelect({ value, onChange }) {
 }
 
 /**
- * Inline & modal institutional conversation form wired to POST /api/lead -> Reboot CRM.
+ * Inline & modal pre-qualification form wired to POST /api/lead -> Calendly -> /before-your-call.
  */
 export default function PartnerFitForm({ onSuccess }) {
   const [fields, setFields] = useState(INITIAL_FORM)
@@ -136,12 +144,12 @@ export default function PartnerFitForm({ onSuccess }) {
       navigate('/before-your-call')
     }
     return (
-      <div className="rounded-none border border-hairline bg-white p-6 md:p-8">
+      <div className="rounded-[10px] border border-hairline bg-white p-6 md:p-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-4">
           <div>
             <Eyebrow tone="light">Step 2 · Pick a Time</Eyebrow>
             <h3 className="mt-2 font-serif text-2xl text-ink">
-              Book your call, {fields.name}.
+              Book your consultation, {fields.name}.
             </h3>
           </div>
           <a
@@ -150,7 +158,7 @@ export default function PartnerFitForm({ onSuccess }) {
               e.preventDefault()
               handleScheduled()
             }}
-            className="text-xs font-medium text-ink-muted underline hover:text-ink"
+            className="text-xs font-medium text-ink-muted underline hover:text-plum"
           >
             Skip to pre-call walkthrough ›
           </a>
@@ -171,7 +179,7 @@ export default function PartnerFitForm({ onSuccess }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-none border border-hairline bg-white p-7 md:p-9" noValidate>
+    <form onSubmit={handleSubmit} className="rounded-[10px] border border-hairline bg-white p-7 md:p-9" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="pf-name" className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
@@ -183,7 +191,7 @@ export default function PartnerFitForm({ onSuccess }) {
             value={fields.name}
             onChange={update('name')}
             placeholder="Seth Miller"
-            className="w-full rounded-none border border-hairline bg-white px-3.5 py-3 text-base text-ink"
+            className="w-full rounded-[6px] border border-hairline bg-white px-3.5 py-3 text-base text-ink"
           />
         </div>
 
@@ -197,31 +205,31 @@ export default function PartnerFitForm({ onSuccess }) {
             value={fields.company}
             onChange={update('company')}
             placeholder="Lone Star Roofing"
-            className="w-full rounded-none border border-hairline bg-white px-3.5 py-3 text-base text-ink"
+            className="w-full rounded-[6px] border border-hairline bg-white px-3.5 py-3 text-base text-ink"
           />
         </div>
 
         <div>
-          <label htmlFor="pf-size" className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
-            Company Size
+          <label htmlFor="pf-revenue" className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
+            Annual Revenue
           </label>
-          <CompanySizeSelect
-            value={fields.crewSize}
-            onChange={(val) => setFields((prev) => ({ ...prev, crewSize: val }))}
+          <CustomSelect
+            id="pf-revenue"
+            options={REVENUE_OPTIONS}
+            value={fields.annualRevenue}
+            onChange={(val) => setFields((prev) => ({ ...prev, annualRevenue: val }))}
           />
         </div>
 
         <div>
-          <label htmlFor="pf-zip" className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
-            City or ZIP Code
+          <label htmlFor="pf-readiness" className="mb-1.5 block font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
+            When Are You Looking to Start?
           </label>
-          <input
-            id="pf-zip"
-            type="text"
-            value={fields.zip}
-            onChange={update('zip')}
-            placeholder="75701"
-            className="w-full rounded-none border border-hairline bg-white px-3.5 py-3 text-base text-ink"
+          <CustomSelect
+            id="pf-readiness"
+            options={READINESS_OPTIONS}
+            value={fields.readiness}
+            onChange={(val) => setFields((prev) => ({ ...prev, readiness: val }))}
           />
         </div>
 
@@ -235,7 +243,7 @@ export default function PartnerFitForm({ onSuccess }) {
             value={fields.email}
             onChange={update('email')}
             placeholder="owner@company.com"
-            className="w-full rounded-none border border-hairline bg-white px-3.5 py-3 text-base text-ink"
+            className="w-full rounded-[6px] border border-hairline bg-white px-3.5 py-3 text-base text-ink"
           />
         </div>
 
@@ -249,7 +257,7 @@ export default function PartnerFitForm({ onSuccess }) {
             value={fields.phone}
             onChange={update('phone')}
             placeholder="(903) 555-0142"
-            className="w-full rounded-none border border-hairline bg-white px-3.5 py-3 text-base text-ink"
+            className="w-full rounded-[6px] border border-hairline bg-white px-3.5 py-3 text-base text-ink"
           />
         </div>
       </div>
@@ -261,8 +269,8 @@ export default function PartnerFitForm({ onSuccess }) {
       )}
 
       <div className="mt-7">
-        <Button type="submit" variant="dark" disabled={submitting}>
-          {submitting ? 'Sending...' : 'Start a Conversation'}
+        <Button type="submit" variant="plum" disabled={submitting}>
+          {submitting ? 'Sending...' : 'Book a Consultation'}
         </Button>
       </div>
     </form>

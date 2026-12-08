@@ -14,7 +14,7 @@ export default function NotFoundPage() {
       <SiteHeader />
       <main className="flex flex-1 items-center py-20">
         <div className="mx-auto w-full max-w-[760px] px-5 md:px-10">
-          <div className="border border-hairline bg-white p-8 md:p-12">
+          <div className="rounded-[10px] border border-hairline bg-white p-8 md:p-12">
             <Eyebrow tone="light">Page Not Found</Eyebrow>
             <h1 className="mt-4 font-serif text-3xl font-normal text-ink md:text-4xl">
               That page isn&apos;t here.

@@ -25,13 +25,13 @@ export default function App() {
         {/* 021-Style 40/60 Split Photo + Bid-vs-Cost Ruled Ledger */}
         <Section id="ledger" surface="white">
           <div className="grid items-stretch gap-12 lg:grid-cols-12">
-            <div className="relative min-h-[360px] overflow-hidden bg-charcoal-950 lg:col-span-5">
+            <div className="relative min-h-[360px] overflow-hidden rounded-[10px] bg-charcoal-950 lg:col-span-5">
               <img
                 src={SITE_CONFIG.heroPoster}
                 alt="Residential roofing crew at dusk"
                 className="h-full w-full object-cover"
               />
-              <div className="absolute bottom-6 left-6 border border-white/60 bg-charcoal-950/75 px-5 py-4 text-white">
+              <div className="absolute bottom-6 left-6 rounded-[6px] border border-white/50 bg-charcoal-950/80 px-5 py-4 text-white">
                 <div className="font-serif text-4xl font-normal leading-none">
                   {BID_VS_COST_LEDGER.statCallout}
                 </div>
@@ -106,9 +106,9 @@ export default function App() {
         <Section id="inquiry" surface="white" className="border-b-0">
           <div className="grid items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <Eyebrow tone="light">Start a Conversation</Eyebrow>
+              <Eyebrow tone="light">Book a Consultation</Eyebrow>
               <h2 className="mt-3.5 font-serif text-[clamp(1.85rem,3vw,2.6rem)] font-normal leading-[1.12] tracking-[-0.02em] text-ink">
-                Let&apos;s talk roofing.
+                Let&apos;s see if we&apos;re a fit.
               </h2>
               <p className="mt-4 text-[15px] leading-relaxed text-ink-muted">
                 Tell us a little about your company and where you work. We&apos;ll reach out to set up a quick, no-pressure call.

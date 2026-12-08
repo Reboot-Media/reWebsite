@@ -69,10 +69,10 @@ export default function HeroSection() {
           aria-hidden="true"
         >
           <path d="M740 460 L1020 185 L1340 460" stroke="rgba(255,255,255,0.22)" strokeWidth="1.25" />
-          <path d="M880 322 L1020 185 L1170 322" stroke="rgba(166,137,82,0.45)" strokeWidth="1.25" />
+          <path d="M880 322 L1020 185 L1170 322" stroke="rgba(184,156,207,0.42)" strokeWidth="1.25" />
           <path
             d="M740 460 L1020 185 L1340 460"
-            stroke="rgba(166,137,82,0.85)"
+            stroke="rgba(184,156,207,0.78)"
             strokeWidth="1.5"
             className="animate-roof-trace"
           />
@@ -85,13 +85,13 @@ export default function HeroSection() {
             <br />
             We run the office.
           </h1>
-          <p className="mt-5 max-w-[48ch] text-[17px] leading-relaxed text-gray-200 [text-wrap:pretty]">
-            More homeowner inspections, instant follow-up, and clear job-by-job numbers for residential roofing companies.
+          <p className="mt-4 max-w-[44ch] text-[16.5px] leading-relaxed text-gray-200 [text-wrap:pretty]">
+            Growth and back-office partner for residential roofing companies.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-7">
             <Button as="a" href="#inquiry" variant="white">
-              Start a Conversation
+              Book a Consultation
             </Button>
             <Button
               as="a"
@@ -106,12 +106,12 @@ export default function HeroSection() {
             </Button>
           </div>
 
-          {/* 24x24 dead-sharp Pause/Play control */}
+          {/* 32x32 soft Pause/Play control */}
           <button
             type="button"
             onClick={toggleVideo}
             aria-label={paused ? 'Play background video' : 'Pause background video'}
-            className="absolute bottom-6 right-5 flex h-6 w-6 items-center justify-center rounded-none border border-white/30 bg-charcoal-950/60 font-mono text-[10px] text-white transition-colors hover:border-white md:right-10"
+            className="absolute bottom-6 right-5 flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-charcoal-950/60 font-mono text-[10px] text-white transition-colors hover:border-white md:right-10"
           >
             {paused ? '▶' : '||'}
           </button>
