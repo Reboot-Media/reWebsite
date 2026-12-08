@@ -1,9 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { navigate } from '../../navigate'
 import { getAttribution } from '../../roofers/tracking'
 import { Button, Eyebrow } from '../ui/Primitives'
-import SlotBookingPicker from './SlotBookingPicker'
 import { buildPartnerFitPayload, validatePartnerFit } from './partnerFitValidate'
+
+const CalendlyEmbed = lazy(() => import('../../roofers/CalendlyEmbed'))
 
 const CREW_SIZE_OPTIONS = [
   'Growing Crew (2–5)',
@@ -154,13 +155,17 @@ export default function PartnerFitForm({ onSuccess }) {
             Skip to pre-call walkthrough ›
           </a>
         </div>
-        <SlotBookingPicker
-          name={fields.name}
-          email={fields.email}
-          phone={fields.phone}
-          company={fields.company}
-          onScheduled={handleScheduled}
-        />
+        {typeof window !== 'undefined' && (
+          <Suspense fallback={<div className="py-12 text-center text-sm text-ink-muted">Loading calendar...</div>}>
+            <CalendlyEmbed
+              name={fields.name}
+              email={fields.email}
+              phone={fields.phone}
+              company={fields.company}
+              onScheduled={handleScheduled}
+            />
+          </Suspense>
+        )}
       </div>
     )
   }
