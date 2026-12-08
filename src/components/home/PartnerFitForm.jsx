@@ -1,7 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react'
+import { navigate } from '../../navigate'
 import { getAttribution } from '../../roofers/tracking'
 import { Button, Eyebrow } from '../ui/Primitives'
 import { buildPartnerFitPayload, validatePartnerFit } from './partnerFitValidate'
+
+const CalendlyEmbed = lazy(() => import('../../roofers/CalendlyEmbed'))
 
 const CREW_SIZE_OPTIONS = [
   'Growing Crew (2–5)',
@@ -120,7 +123,6 @@ export default function PartnerFitForm({ onSuccess }) {
         body: JSON.stringify(payload),
       })
       setSubmitted(true)
-      if (onSuccess) onSuccess()
     } catch {
       setError('Unable to send right now. Please email hello@rebootmedia.us.')
     } finally {
@@ -129,13 +131,41 @@ export default function PartnerFitForm({ onSuccess }) {
   }
 
   if (submitted) {
+    const handleScheduled = () => {
+      if (onSuccess) onSuccess()
+      navigate('/before-your-call')
+    }
     return (
-      <div className="rounded-none border border-hairline bg-white p-8">
-        <Eyebrow tone="light">Received</Eyebrow>
-        <h3 className="mt-3 font-serif text-2xl text-ink">We&apos;ll be in touch shortly.</h3>
-        <p className="mt-2 text-sm text-ink-muted">
-          Thanks, {fields.name}. We&apos;ll review {fields.company} and reach out to set up a quick call.
-        </p>
+      <div className="rounded-none border border-hairline bg-white p-6 md:p-8">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-4">
+          <div>
+            <Eyebrow tone="light">Step 2 · Pick a Time</Eyebrow>
+            <h3 className="mt-2 font-serif text-2xl text-ink">
+              Book your call, {fields.name}.
+            </h3>
+          </div>
+          <a
+            href="/before-your-call"
+            onClick={(e) => {
+              e.preventDefault()
+              handleScheduled()
+            }}
+            className="text-xs font-medium text-ink-muted underline hover:text-ink"
+          >
+            Skip to pre-call walkthrough ›
+          </a>
+        </div>
+        {typeof window !== 'undefined' && (
+          <Suspense fallback={<div className="py-12 text-center text-sm text-ink-muted">Loading calendar...</div>}>
+            <CalendlyEmbed
+              name={fields.name}
+              email={fields.email}
+              phone={fields.phone}
+              company={fields.company}
+              onScheduled={handleScheduled}
+            />
+          </Suspense>
+        )}
       </div>
     )
   }

@@ -51,7 +51,7 @@ function ConversationModal({ open, onClose }) {
             ✕
           </button>
         </div>
-        <PartnerFitForm />
+        <PartnerFitForm onSuccess={onClose} />
       </div>
     </div>
   )
