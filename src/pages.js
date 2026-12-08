@@ -1,4 +1,7 @@
 import App from './App.jsx'
+import PlatformPage from './pages/PlatformPage.jsx'
+import HowItWorksPage from './pages/HowItWorksPage.jsx'
+import AboutPage from './pages/AboutPage.jsx'
 import BeforeCall from './BeforeCall.jsx'
 import Compare, { COMPARE_PATH } from './Compare.jsx'
 import Blog, { BLOG_PATH, POST_PATHS } from './Blog.jsx'
@@ -8,6 +11,9 @@ import VisibilityCheck from './VisibilityCheck.jsx'
 import FieldNotes, { FIELD_NOTES_PATH } from './FieldNotes.jsx'
 
 const PAGES = {
+  '/platform': PlatformPage,
+  '/how-it-works': HowItWorksPage,
+  '/about': AboutPage,
   '/before-your-call': BeforeCall,
   '/visibility-check': VisibilityCheck,
   [FIELD_NOTES_PATH]: FieldNotes,

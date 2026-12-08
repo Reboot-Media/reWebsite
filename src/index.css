@@ -1,3 +1,5 @@
+@import './design-system/tokens.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -13,6 +15,6 @@ body {
 
 @layer base {
   ::selection {
-    @apply bg-accent-muted/40;
+    background-color: rgba(166, 137, 82, 0.25);
   }
 }

@@ -6,12 +6,30 @@ import { POSTS } from './posts.js';
 export const SITE_URL = 'https://rebootmedia.us';
 
 const DEFAULT_DESCRIPTION =
-  'We build and run your ads so homeowners who need a roofer book onto your calendar. You show up and sign the job.';
+  'We help roofing companies bring in more homeowners, keep every job organized, and see what every roof actually makes—without hiring more office staff.';
 
 export const ROUTES = {
   '/': {
-    title: 'Reboot Media | More signed jobs for roofing companies',
+    title: 'Reboot Partners | Back Office & Growth Partner for Roofing Companies',
     description: DEFAULT_DESCRIPTION,
+    index: true,
+  },
+  '/platform': {
+    title: 'All-In-One Roofing Platform & Arc | Reboot Partners',
+    description:
+      'Leads, instant follow-up, roofing CRM, jobsite photos, fast quotes, and job costing in one system.',
+    index: true,
+  },
+  '/how-it-works': {
+    title: 'How It Works | A Roofer’s Real Day | Reboot Partners',
+    description:
+      'You handle the roofs, crews, and closing. Reboot handles the office side behind the scenes.',
+    index: true,
+  },
+  '/about': {
+    title: 'About Reboot Partners | Austin, Texas',
+    description:
+      'Built by people who know both systems and roofing. Back office and growth partner for residential roofing companies.',
     index: true,
   },
   '/visibility-check': {
