@@ -41,12 +41,12 @@ export default function HeroSection() {
           </video>
         </div>
 
-        {/* Subtle bottom-up scrim so footage breathes */}
+        {/* Deeper luxury dark scrim so footage & roof wireframe pop cleanly */}
         <div
           className="pointer-events-none absolute inset-0 z-[1]"
           style={{
             background:
-              'linear-gradient(180deg, rgba(20,20,19,0.32) 0%, rgba(20,20,19,0.22) 45%, rgba(20,20,19,0.82) 100%)',
+              'linear-gradient(180deg, rgba(14,14,13,0.48) 0%, rgba(14,14,13,0.38) 45%, rgba(14,14,13,0.90) 100%)',
           }}
         />
 
@@ -104,7 +104,7 @@ export default function HeroSection() {
           </g>
         </svg>
 
-        <div className="relative z-10 mx-auto w-full max-w-[1240px] px-5 pb-14 pt-32 md:px-10 md:pb-16">
+        <div className="relative z-10 mx-auto w-full max-w-[1240px] px-5 pb-14 pt-40 md:px-10 md:pb-16 md:pt-32">
           <h1 className="max-w-[760px] font-serif text-[clamp(2.5rem,4.8vw,4.35rem)] font-normal leading-[1.06] tracking-[-0.02em] text-white [text-wrap:balance]">
             You run the roofs.
             <br />

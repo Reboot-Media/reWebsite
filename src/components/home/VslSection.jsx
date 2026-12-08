@@ -76,8 +76,8 @@ export default function VslSection({ src = VSL_SRC, poster = VSL_POSTER }) {
               aria-label="Play CEO Kendall Reid video with sound"
               className="group absolute inset-0 flex items-center justify-center bg-charcoal-950/35 text-left transition-colors hover:bg-charcoal-950/25"
             >
-              {/* Palantir-style top-left dark slate badge */}
-              <div className="absolute left-5 top-5 max-w-[540px] rounded-[6px] border border-white/15 bg-charcoal-950/85 px-5 py-4 text-white md:left-8 md:top-8">
+              {/* Palantir-style top-left dark slate badge (hidden on compact mobile so play button stays clear) */}
+              <div className="absolute left-5 top-5 hidden max-w-[540px] rounded-[6px] border border-white/15 bg-charcoal-950/85 px-5 py-4 text-white sm:block md:left-8 md:top-8">
                 <div className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-plum-light">
                   CEO Letter · Video Briefing
                 </div>
