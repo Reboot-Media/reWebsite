@@ -50,17 +50,7 @@ export default function HeroSection() {
           }}
         />
 
-        {/* Apparent architectural dot-matrix + animated roof-pitch blueprint lines */}
-        <div
-          className="pointer-events-none absolute inset-0 z-[2]"
-          style={{
-            backgroundImage: 'radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)',
-            backgroundSize: '22px 22px',
-            maskImage: 'linear-gradient(125deg, transparent 18%, rgba(0,0,0,0.92) 72%)',
-            WebkitMaskImage: 'linear-gradient(125deg, transparent 18%, rgba(0,0,0,0.92) 72%)',
-          }}
-          aria-hidden="true"
-        />
+        {/* Full architectural residential roof dot-matrix + wireframe overlay */}
         <svg
           className="pointer-events-none absolute inset-0 z-[2] h-full w-full"
           viewBox="0 0 1440 820"
@@ -68,15 +58,50 @@ export default function HeroSection() {
           fill="none"
           aria-hidden="true"
         >
-          <path d="M740 460 L1020 185 L1340 460" stroke="rgba(255,255,255,0.22)" strokeWidth="1.25" />
-          <path d="M880 322 L1020 185 L1170 322" stroke="rgba(184,156,207,0.42)" strokeWidth="1.25" />
-          <path
-            d="M740 460 L1020 185 L1340 460"
-            stroke="rgba(184,156,207,0.78)"
-            strokeWidth="1.5"
-            className="animate-roof-trace"
-          />
-          <line x1="1020" y1="185" x2="1020" y2="75" stroke="rgba(255,255,255,0.16)" strokeWidth="1" strokeDasharray="4 6" />
+          <defs>
+            <pattern id="roof-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.15" fill="rgba(255,255,255,0.26)" />
+            </pattern>
+            <linearGradient id="roof-fade" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="white" stopOpacity="0.18" />
+              <stop offset="45%" stopColor="white" stopOpacity="0.65" />
+              <stop offset="100%" stopColor="white" stopOpacity="1" />
+            </linearGradient>
+            <mask id="roof-mask">
+              <rect width="1440" height="820" fill="url(#roof-fade)" />
+            </mask>
+          </defs>
+
+          <g mask="url(#roof-mask)">
+            {/* Full roof plane silhouette filled with dot-matrix */}
+            <polygon
+              points="180,520 420,310 610,310 730,220 1120,220 1340,420 1240,420 1240,520 880,520 790,450 640,450 560,520"
+              fill="url(#roof-dots)"
+            />
+
+            {/* Main upper ridge & hip/gable planes */}
+            <path d="M420 310 L730 220 L1120 220 L1340 420" stroke="rgba(255,255,255,0.26)" strokeWidth="1.25" />
+            <line x1="730" y1="220" x2="730" y2="450" stroke="rgba(255,255,255,0.16)" strokeWidth="1" strokeDasharray="4 6" />
+            <line x1="1120" y1="220" x2="1240" y2="420" stroke="rgba(255,255,255,0.22)" strokeWidth="1.25" />
+
+            {/* Front cross-gable + twin valleys + porch slope */}
+            <path d="M560 520 L740 330 L920 520" stroke="rgba(255,255,255,0.28)" strokeWidth="1.25" />
+            <path d="M610 310 L740 450 L880 310" stroke="rgba(184,156,207,0.45)" strokeWidth="1.25" />
+            <path d="M180 520 L420 310 L610 310" stroke="rgba(255,255,255,0.22)" strokeWidth="1.25" />
+            <path d="M180 520 L560 520 M880 520 L1240 520 L1240 420 L1340 420" stroke="rgba(255,255,255,0.22)" strokeWidth="1.25" />
+
+            {/* Lower porch fascia & rafter pitch lines */}
+            <line x1="360" y1="450" x2="1240" y2="450" stroke="rgba(255,255,255,0.14)" strokeWidth="1" strokeDasharray="6 6" />
+            <line x1="920" y1="220" x2="920" y2="450" stroke="rgba(255,255,255,0.12)" strokeWidth="1" strokeDasharray="4 6" />
+
+            {/* Animated plum trace gliding across the full roofline */}
+            <path
+              d="M180 520 L420 310 L730 220 L1120 220 L1340 420 M560 520 L740 330 L920 520"
+              stroke="rgba(184,156,207,0.82)"
+              strokeWidth="1.5"
+              className="animate-roof-trace"
+            />
+          </g>
         </svg>
 
         <div className="relative z-10 mx-auto w-full max-w-[1240px] px-5 pb-14 pt-32 md:px-10 md:pb-16">
