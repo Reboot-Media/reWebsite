@@ -101,6 +101,13 @@ export default function HeroSection() {
         >
           Consistent retail and insurance jobs, full back-office operations, and the entire vendor stack—under one partner.
         </p>
+        <a
+          href="#inquiry"
+          className="animate-cinema-reveal mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-plum-light transition-colors hover:text-white"
+          style={{ animationDelay: '580ms' }}
+        >
+          One roofer per service area · Check if your area is open →
+        </a>
       </div>
 
       {/* Centered scroll-down cue + bottom-right Pause/Play */}

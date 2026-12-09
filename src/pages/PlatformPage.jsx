@@ -9,27 +9,27 @@ const WORKFLOW_CHAIN = [
   {
     step: '01 · Leads',
     title: 'Consistent Jobs',
-    desc: 'Paid ads and local search book exclusive homeowner inspections straight onto your calendar.',
+    desc: 'Marketing and local search book exclusive homeowner inspections straight onto your calendar.',
   },
   {
-    step: '02 · Inbox',
-    title: 'Instant Follow-Up',
-    desc: 'Every call and form inquiry gets texted back immediately with a live booking link.',
+    step: '02 · Quotes',
+    title: 'Satellite & Reports',
+    desc: 'Instant satellite estimates and accurate facet/pitch roof reports ready before you climb.',
   },
   {
     step: '03 · Scope',
-    title: 'Inspections & Xactimate',
-    desc: 'You inspect the roof and close; we prepare clean Xactimate scopes and carrier submittals.',
+    title: 'Proposals & Xactimate',
+    desc: 'Branded Good/Better/Best proposals, financing, and clean Xactimate carrier submittals.',
   },
   {
     step: '04 · Dispatch',
-    title: 'Materials & Rain-Guard',
-    desc: 'Supplier POs, permits, roll-offs, and weather-guarded crew scheduling stay synced in Arc.',
+    title: 'Materials & Paxton AI',
+    desc: 'Supplier POs, permits, roll-offs, and Paxton Rain-Guard crew scheduling synced in Arc.',
   },
   {
     step: '05 · Margin',
     title: 'Paid & Accounted',
-    desc: 'Payments, consumer financing, bookkeeping, and bid-vs-actual profit closed out per roof.',
+    desc: 'Card/ACH payments, bookkeeping, and bid-vs-actual profit closed out per roof.',
   },
 ]
 
@@ -62,51 +62,98 @@ export default function PlatformPage() {
           </div>
         </section>
 
-        {/* Roofr-style tabbed floating product tour */}
-        <Section id="see-it-live" surface="white">
+        {/* Condensed single-viewport Roofr-style tabbed product tour */}
+        <Section id="see-it-live" surface="white" className="py-10 md:py-14">
           <div className="text-center">
             <Eyebrow tone="light">Inside Arc</Eyebrow>
-            <h2 className="mt-3 font-serif text-[clamp(1.85rem,3vw,2.75rem)] font-normal text-ink">
+            <h2 className="mt-2 font-serif text-[clamp(1.75rem,2.6vw,2.35rem)] font-normal text-ink">
               Tools built to win, run, and protect every roof.
             </h2>
           </div>
           <ArcShowcase />
         </Section>
 
-        {/* Dark "Arc on Mobile — Coming Soon" band inspired by Roofr's "Make your truck the office" */}
+        {/* Dark "Arc on Mobile — Coming Soon" with true full-proportion iPhone 16 Pro Titanium mockup */}
         <Section id="mobile" surface="charcoal">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="flex justify-center lg:col-span-5">
-              <div className="w-full max-w-[300px] overflow-hidden rounded-[34px] border-[6px] border-charcoal-800 bg-white p-4 text-ink shadow-[0_30px_80px_rgba(0,0,0,0.65)]">
-                <div className="mx-auto mb-3 h-4 w-20 rounded-full bg-charcoal-950" aria-hidden="true" />
-                <div className="flex items-center justify-between border-b border-hairline pb-2.5">
-                  <span className="font-sans text-sm font-semibold text-ink">Arc Mobile</span>
-                  <span className="rounded-full bg-plum-tint px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-plum">
-                    Coming Soon
-                  </span>
-                </div>
-                <div className="mt-3 space-y-2.5">
-                  <div className="rounded-[10px] border border-hairline bg-[#F8F8F7] p-3">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-ink-subtle">
-                      <span>ARC-101 · HAIL</span>
-                      <span className="text-emerald-700">35.0% margin</span>
+              <div className="relative flex h-[552px] w-[270px] flex-col rounded-[46px] border-[3px] border-[#3E3D3B] bg-[#0B0B0D] p-[11px] shadow-[0_36px_90px_rgba(0,0,0,0.75)]">
+                {/* Hardware side buttons */}
+                <span className="absolute -left-[5px] top-[108px] h-8 w-[3px] rounded-l bg-[#4A4946]" aria-hidden="true" />
+                <span className="absolute -left-[5px] top-[152px] h-11 w-[3px] rounded-l bg-[#4A4946]" aria-hidden="true" />
+                <span className="absolute -left-[5px] top-[204px] h-11 w-[3px] rounded-l bg-[#4A4946]" aria-hidden="true" />
+                <span className="absolute -right-[5px] top-[168px] h-16 w-[3px] rounded-r bg-[#4A4946]" aria-hidden="true" />
+
+                {/* Full-height iOS screen */}
+                <div className="flex h-full w-full flex-col justify-between overflow-hidden rounded-[36px] bg-white text-ink">
+                  {/* iOS Status Bar + Dynamic Island */}
+                  <div>
+                    <div className="flex items-center justify-between px-5 pt-3 pb-2">
+                      <span className="font-sans text-[11px] font-semibold text-ink">9:41</span>
+                      <div className="h-[18px] w-[78px] rounded-full bg-[#0B0B0D]" aria-hidden="true" />
+                      <div className="flex items-center gap-1 font-mono text-[9px] font-semibold text-ink">
+                        <span>5G</span>
+                        <span className="inline-block h-2.5 w-4 rounded-[2px] border border-ink p-[1px]">
+                          <span className="block h-full w-full bg-ink" />
+                        </span>
+                      </div>
                     </div>
-                    <div className="mt-1 text-sm font-semibold text-ink">Rachel Alvarez</div>
-                    <div className="text-xs text-ink-muted">1409 Post Rd · 32.0 sq · 7/12</div>
+
+                    {/* App Header */}
+                    <div className="flex items-center justify-between border-b border-hairline px-4 py-2.5">
+                      <span className="font-sans text-sm font-semibold text-ink">Arc Mobile</span>
+                      <span className="rounded-full bg-plum-tint px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.08em] text-plum">
+                        Coming Soon
+                      </span>
+                    </div>
+
+                    {/* Active Field Cards */}
+                    <div className="space-y-2.5 p-3.5">
+                      <div className="rounded-[10px] border border-hairline bg-[#F8F8F7] p-3">
+                        <div className="flex items-center justify-between font-mono text-[10px] text-ink-subtle">
+                          <span>ARC-101 · HAIL</span>
+                          <span className="font-semibold text-emerald-700">35.0% margin</span>
+                        </div>
+                        <div className="mt-1 text-[13px] font-semibold text-ink">Rachel Alvarez</div>
+                        <div className="text-[11px] text-ink-muted">1409 Post Rd · 32.0 sq · 7/12</div>
+                      </div>
+
+                      <div className="rounded-[10px] border border-hairline bg-[#F8F8F7] p-3">
+                        <div className="flex items-center justify-between font-mono text-[10px] text-ink-subtle">
+                          <span>PAXTON RAIN-GUARD</span>
+                          <span className="font-semibold text-amber-700">70% Rain</span>
+                        </div>
+                        <div className="mt-1 text-[13px] font-semibold text-ink">Brooks Residence</div>
+                        <div className="text-[11px] text-ink-muted">Reyes Crew · Shift to Thu 7:00 AM</div>
+                      </div>
+
+                      <div className="rounded-[10px] border border-plum/35 bg-plum-tint p-3">
+                        <div className="text-[11.5px] font-semibold text-ink">Instant Homeowner SMS</div>
+                        <div className="mt-0.5 text-[11px] leading-snug text-ink-muted">
+                          Confirmed Thu 10:00 AM inspection on your estimator calendar.
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 pt-0.5">
+                        <div className="rounded-[8px] border border-hairline bg-white py-2 text-center font-mono text-[10px] font-medium text-ink">
+                          + Photo Note
+                        </div>
+                        <div className="rounded-[8px] bg-charcoal-950 py-2 text-center font-mono text-[10px] font-medium text-white">
+                          Send Proposal
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <div className="rounded-[10px] border border-hairline bg-[#F8F8F7] p-3">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-ink-subtle">
-                      <span>PAXTON ALERT</span>
-                      <span className="text-amber-700">70% Rain Risk</span>
+
+                  {/* Bottom Tab Bar + iOS Home Indicator */}
+                  <div className="border-t border-hairline bg-[#F8F8F7] px-3 pt-2 pb-2">
+                    <div className="grid grid-cols-4 text-center font-mono text-[9.5px] text-ink-subtle">
+                      <span className="font-semibold text-plum">Pipeline</span>
+                      <span>Inbox</span>
+                      <span>Calendar</span>
+                      <span>Money</span>
                     </div>
-                    <div className="mt-1 text-sm font-semibold text-ink">Brooks Residence</div>
-                    <div className="text-xs text-ink-muted">Reyes Crew · Shift to Thu 7:00 AM</div>
-                  </div>
-                  <div className="rounded-[10px] border border-plum/30 bg-plum-tint p-3">
-                    <div className="text-xs font-semibold text-ink">Instant Homeowner SMS</div>
-                    <div className="mt-0.5 text-[11.5px] text-ink-muted">
-                      Confirmed Thursday 10:00 AM inspection on your estimator calendar.
-                    </div>
+                    <div className="mx-auto mt-2.5 h-1 w-24 rounded-full bg-charcoal-950/25" aria-hidden="true" />
                   </div>
                 </div>
               </div>

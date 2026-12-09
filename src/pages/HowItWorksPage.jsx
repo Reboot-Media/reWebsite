@@ -8,16 +8,16 @@ import { SiteFooter, SiteHeader } from '../components/ui/SiteShell'
 const ONBOARDING_PHASES = [
   {
     title: 'Getting Set Up',
-    detail: 'We connect your service areas, vendor accounts, bookkeeping, insurance, and estimator calendar into Arc.',
-    deliverables: ['Service-area ZIP & ad routing', 'Arc + Paxton AI configured', 'Supplier, permits & COI stack linked'],
+    detail: 'We connect your service areas, supplier accounts, bookkeeping, insurance, and estimator calendar inside Arc.',
+    deliverables: ['Service-area ZIP & marketing routing', 'Arc CRM & calendar sync', 'Supplier, permits & COI stack linked'],
   },
   {
-    title: 'Going Live',
-    detail: 'Consistent retail and insurance homeowner inquiries start flowing in with instant text-back and inspection booking.',
-    deliverables: ['Ads & local search live', 'Instant SMS & email follow-up', 'Booked inspections on calendar'],
+    title: 'Going Live (2 Business Days)',
+    detail: 'We get you live inside Arc within 2 business days—your marketing, instant text-back, and inspection booking start running right away.',
+    deliverables: ['Live inside Arc in 2 business days', 'Instant SMS & email follow-up', 'Exclusive inspections on calendar'],
   },
   {
-    title: 'Ongoing MSO Operations',
+    title: 'Ongoing Operations',
     detail: 'We run your Xactimate submittals, materials procurement, roll-offs, permitting, financing, and bookkeeping while you run roofs.',
     deliverables: ['Xactimate & carrier submittals', 'Materials, permits & roll-offs', 'Monthly job-level P&L & compliance'],
   },
@@ -47,12 +47,12 @@ export default function HowItWorksPage() {
             }}
           />
           <div className="relative z-10 mx-auto max-w-[1240px] px-5 md:px-10">
-            <Eyebrow tone="dark">What We Do · Roofer MSO</Eyebrow>
+            <Eyebrow tone="dark">What We Do</Eyebrow>
             <h1 className="mt-4 max-w-[820px] font-serif text-[clamp(2.25rem,4vw,3.6rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white [text-wrap:balance]">
               We bring the jobs and run the entire vendor stack.
             </h1>
             <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-gray-300">
-              Not another SaaS login to babysit. You climb roofs, inspect damage, close homeowners, and manage crews—Reboot runs your ads, Arc CRM, Xactimate, bookkeeping, materials, permits, roll-offs, and compliance.
+              Not another software login to babysit. Reboot runs your marketing, Arc CRM, Xactimate, bookkeeping, materials, permits, roll-offs, and compliance—all under one roof.
             </p>
           </div>
         </section>
@@ -150,10 +150,10 @@ export default function HowItWorksPage() {
           </div>
 
           {/* Complete 9-module MSO Vendor Stack Grid */}
-          <div className="mt-12 border-b border-white/15 pb-12">
+          <div className="mt-12">
             <Eyebrow tone="dark">The Entire Vendor Stack</Eyebrow>
             <h2 className="mt-3 font-serif text-[clamp(1.85rem,3vw,2.5rem)] font-normal text-white">
-              Nine operational pillars. Zero vendor juggling.
+              Peace of mind. Zero vendor juggling.
             </h2>
             <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {VENDOR_STACK_MODULES.map((mod) => (
@@ -163,42 +163,55 @@ export default function HowItWorksPage() {
                   </div>
                   <h3 className="mt-2 font-serif text-xl font-normal text-white">{mod.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-gray-300">{mod.desc}</p>
+                  {mod.bullets && (
+                    <ul className="mt-4 space-y-1.5 border-t border-white/10 pt-3.5 text-[13px] text-gray-300">
+                      {mod.bullets.map((b) => (
+                        <li key={b} className="flex gap-2">
+                          <span className="text-plum-light" aria-hidden="true">—</span>
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               ))}
             </div>
           </div>
+        </Section>
 
-          {/* Interactive 3-step onboarding selector */}
-          <div className="mt-12">
-            <Eyebrow tone="dark">How We Roll Out Together</Eyebrow>
-            <div className="mt-5 flex flex-wrap overflow-hidden rounded-t-[8px] border border-white/15">
-              {ONBOARDING_PHASES.map((phase, idx) => {
-                const active = idx === phaseIdx
-                return (
-                  <button
-                    key={phase.title}
-                    type="button"
-                    onClick={() => setPhaseIdx(idx)}
-                    className={`flex-1 basis-[200px] border-r border-white/15 px-5 py-3.5 text-left text-sm font-medium transition-colors last:border-r-0 ${
-                      active ? 'bg-white text-charcoal-950' : 'bg-charcoal-950 text-gray-300 hover:text-white'
-                    }`}
-                  >
-                    {phase.title}
-                  </button>
-                )
-              })}
-            </div>
-            <div className="rounded-b-[8px] border border-t-0 border-white/15 bg-charcoal-900 p-6 md:p-8">
-              <p className="max-w-[60ch] text-base leading-relaxed text-gray-200">{activePhase.detail}</p>
-              <ul className="mt-5 grid gap-3 border-t border-white/10 pt-5 text-sm text-gray-300 sm:grid-cols-3">
-                {activePhase.deliverables.map((d) => (
-                  <li key={d} className="flex gap-2">
-                    <span className="text-brass" aria-hidden="true">—</span>
-                    <span>{d}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        {/* Bright White Onboarding Section */}
+        <Section id="onboarding" surface="white">
+          <Eyebrow tone="light">Onboarding</Eyebrow>
+          <h2 className="mt-3 font-serif text-[clamp(1.85rem,3vw,2.6rem)] font-normal text-ink">
+            Go live inside Arc within 2 business days.
+          </h2>
+          <div className="mt-6 flex flex-wrap overflow-hidden rounded-t-[8px] border border-hairline">
+            {ONBOARDING_PHASES.map((phase, idx) => {
+              const active = idx === phaseIdx
+              return (
+                <button
+                  key={phase.title}
+                  type="button"
+                  onClick={() => setPhaseIdx(idx)}
+                  className={`flex-1 basis-[200px] border-r border-hairline px-5 py-3.5 text-left text-sm font-medium transition-colors last:border-r-0 ${
+                    active ? 'bg-charcoal-950 text-white' : 'bg-[#F8F8F7] text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {phase.title}
+                </button>
+              )
+            })}
+          </div>
+          <div className="rounded-b-[8px] border border-t-0 border-hairline bg-[#F8F8F7] p-6 md:p-8">
+            <p className="max-w-[64ch] text-base leading-relaxed text-ink">{activePhase.detail}</p>
+            <ul className="mt-5 grid gap-3 border-t border-hairline pt-5 text-sm text-ink-muted sm:grid-cols-3">
+              {activePhase.deliverables.map((d) => (
+                <li key={d} className="flex gap-2">
+                  <span className="text-plum" aria-hidden="true">—</span>
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </Section>
 

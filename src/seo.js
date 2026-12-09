@@ -41,7 +41,7 @@ export const ROUTES = {
   '/about': {
     title: 'About Reboot Partners | Roofer MSO · Austin, Texas',
     description:
-      'A full-service Roofer MSO built in Austin, TX—combining consistent job acquisition, Arc operations software, and the entire roofing vendor stack.',
+      'A full-service Roofer MSO built in Austin, TX—combining full marketing, Arc operations software, and the entire roofing vendor stack.',
     index: true,
   },
   '/visibility-check': {

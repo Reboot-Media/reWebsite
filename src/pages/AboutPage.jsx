@@ -4,27 +4,22 @@ import PartnerFitForm from '../components/home/PartnerFitForm'
 import { Eyebrow, Section } from '../components/ui/Primitives'
 import { SiteFooter, SiteHeader } from '../components/ui/SiteShell'
 
+const FIRM_FACTS = [
+  { label: 'HEADQUARTERS', value: 'Austin, Texas' },
+  { label: 'TERRITORY MODEL', value: 'One Roofer Per Service Area' },
+  { label: 'ARC ONBOARDING', value: 'Live Within 2 Business Days' },
+  { label: 'OPERATING SCOPE', value: 'Full Marketing + Back-Office Vendor Stack' },
+]
+
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-white font-sans text-ink antialiased">
       <SiteHeader />
       <main>
-        <section className="relative overflow-hidden border-b border-white/10 bg-charcoal-950 py-20 text-gray-50 md:py-28">
-          <img
-            src="/media/hero-about.jpg"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45"
-          />
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background: 'linear-gradient(180deg, rgba(20,20,19,0.55) 0%, rgba(20,20,19,0.88) 100%)',
-            }}
-          />
-          <div className="relative z-10 mx-auto max-w-[1240px] px-5 md:px-10">
+        <section className="border-b border-white/10 bg-charcoal-950 py-20 text-gray-50 md:py-28">
+          <div className="mx-auto max-w-[1240px] px-5 md:px-10">
             <Eyebrow tone="dark">About Reboot Partners</Eyebrow>
-            <h1 className="mt-4 max-w-[780px] font-serif text-[clamp(2.25rem,4vw,3.6rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white [text-wrap:balance]">
+            <h1 className="mt-4 max-w-[820px] font-serif text-[clamp(2.25rem,4vw,3.6rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white [text-wrap:balance]">
               A full-service Roofer MSO—not another software login.
             </h1>
             <p className="mt-4 max-w-[58ch] text-[17px] leading-relaxed text-gray-300">
@@ -33,19 +28,20 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* 021-style 40/60 photo + editorial operator story */}
+        {/* Clean PE/VC ruled-line firm overview + Austin operator note */}
         <Section surface="white">
-          <div className="grid items-stretch gap-12 lg:grid-cols-12">
-            <div className="relative min-h-[340px] overflow-hidden rounded-[10px] bg-charcoal-950 lg:col-span-5">
-              <img
-                src={SITE_CONFIG.heroPoster}
-                alt="Residential roofing project in Texas"
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute bottom-6 left-6 rounded-[6px] border border-white/50 bg-charcoal-950/75 px-5 py-3 text-white">
-                <div className="font-mono text-[11px] uppercase tracking-[0.16em]">
-                  Austin, Texas
-                </div>
+          <div className="grid items-start gap-12 lg:grid-cols-12">
+            <div className="rounded-[10px] border border-hairline bg-[#F8F8F7] p-7 lg:col-span-5">
+              <Eyebrow tone="light">Firm Overview</Eyebrow>
+              <div className="mt-5 divide-y divide-hairline">
+                {FIRM_FACTS.map((fact) => (
+                  <div key={fact.label} className="py-4 first:pt-0 last:pb-0">
+                    <div className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-subtle">
+                      {fact.label}
+                    </div>
+                    <div className="mt-1 font-serif text-xl text-ink">{fact.value}</div>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -54,8 +50,16 @@ export default function AboutPage() {
                 We bring consistent jobs and run your entire vendor stack—so you only run the roofs.
               </div>
               <p className="text-[15.5px] leading-relaxed text-ink-muted">
-                From {SITE_CONFIG.city}, {SITE_CONFIG.brandName} (DBA of {SITE_CONFIG.legalEntity}) operates as your Managed Services Organization (MSO): paid ads and local job acquisition, Arc CRM and Paxton AI, Xactimate submittals, bookkeeping, materials procurement, permitting, roll-offs, and compliance—all under one roof.
+                From {SITE_CONFIG.city}, {SITE_CONFIG.brandName} (DBA of {SITE_CONFIG.legalEntity}) operates as your Managed Services Organization (MSO): full marketing and local visibility, Arc CRM, Xactimate submittals, bookkeeping, materials procurement, permitting, roll-offs, and compliance—all under one roof.
               </p>
+              <div className="border-l-2 border-plum pl-4">
+                <p className="text-sm italic leading-relaxed text-ink">
+                  &ldquo;Roofers shouldn&apos;t spend nights chasing spreadsheets, permits, or five disconnected vendors. You inspect roofs, close homeowners, and supervise crews—we run the rest.&rdquo;
+                </p>
+                <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
+                  Kendall Reid · Founder &amp; CEO
+                </div>
+              </div>
             </div>
           </div>
         </Section>

@@ -3,125 +3,8 @@ import { ARC_WORKFLOW_STEPS } from '../../data/rebootContent'
 import { navigate } from '../../navigate'
 import { Button, Eyebrow } from '../ui/Primitives'
 
-function CalendarPreview() {
-  const days = ['WED', 'THU', 'FRI']
-  const slots = ['9:00 AM', '10:00 AM', '12:00 PM']
-  return (
-    <div className="mt-6 rounded-[8px] border border-white/15 bg-charcoal-900 p-4">
-      <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2 font-mono text-[10.5px] text-gray-400">
-        <span>ESTIMATOR CALENDAR · EAST TEXAS</span>
-        <span className="text-brass-light">CONFIRMED</span>
-      </div>
-      <div className="grid grid-cols-3 gap-2">
-        {days.map((day) => (
-          <div key={day} className="space-y-2">
-            <div className="font-mono text-[10px] tracking-[0.14em] text-gray-400">{day}</div>
-            {slots.map((slot) => {
-              const booked = day === 'THU' && slot === '10:00 AM'
-              return (
-                <div
-                  key={`${day}-${slot}`}
-                  className={`rounded-[6px] border px-2.5 py-2 text-[11px] ${
-                    booked
-                      ? 'border-brass bg-brass/15 text-white'
-                      : 'border-white/10 bg-charcoal-950/60 text-gray-500'
-                  }`}
-                >
-                  <div className="font-mono text-[10px]">{slot}</div>
-                  {booked && (
-                    <div className="mt-0.5 font-medium text-brass-light">412 Oak Ridge Dr</div>
-                  )}
-                </div>
-              )
-            })}
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function StepPreviewBody({ item }) {
-  if (item.type === 'sms') {
-    return (
-      <div className="mt-6 flex flex-col gap-3">
-        <div className="max-w-[82%] self-start rounded-2xl rounded-bl-sm bg-charcoal-800 px-4 py-3 text-sm text-gray-100">
-          <div>{item.outgoing}</div>
-          <div className="mt-1 font-mono text-[10px] text-gray-400">Arc · Sent immediately</div>
-        </div>
-        <div className="max-w-[82%] self-end rounded-2xl rounded-br-sm bg-brass/25 px-4 py-3 text-sm text-white">
-          <div>{item.incoming}</div>
-          <div className="mt-1 text-right font-mono text-[10px] text-brass-light">Homeowner · Delivered</div>
-        </div>
-      </div>
-    )
-  }
-
-  if (item.type === 'margin') {
-    return (
-      <div className="mt-6 space-y-4">
-        <div>
-          <div className="mb-1 flex justify-between font-mono text-xs">
-            <span className="text-gray-300">Homeowner Bid</span>
-            <span className="text-white">{item.bid}</span>
-          </div>
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-charcoal-800">
-            <div className="h-full w-full bg-white/80" />
-          </div>
-        </div>
-        <div>
-          <div className="mb-1 flex justify-between font-mono text-xs">
-            <span className="text-gray-300">Materials &amp; Crew Cost (61%)</span>
-            <span className="text-gray-300">{item.costs}</span>
-          </div>
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-charcoal-800">
-            <div className="h-full bg-gray-400 transition-all duration-500" style={{ width: '61%' }} />
-          </div>
-        </div>
-        <div>
-          <div className="mb-1 flex justify-between font-mono text-xs">
-            <span className="text-plum-light">Net Job Profit ({item.marginPct}% Margin)</span>
-            <span className="font-semibold text-plum-light">{item.profit}</span>
-          </div>
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-charcoal-800">
-            <div className="h-full bg-plum-light transition-all duration-500" style={{ width: `${item.marginPct}%` }} />
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  if (item.eyebrow === 'On Your Calendar') {
-    return <CalendarPreview />
-  }
-
-  return (
-    <div className="mt-6 overflow-x-auto">
-      <table className="w-full border-collapse text-left text-[13.5px]">
-        <thead>
-          <tr className="border-b border-white/15 font-mono text-[11px] text-gray-400">
-            {item.headers.map((h) => (
-              <th key={h} className="pb-2.5 pr-5 font-medium">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          <tr className="border-b border-white/10 text-gray-100">
-            {item.row.map((cell, idx) => (
-              <td key={idx} className="py-3.5 pr-5">
-                {cell}
-              </td>
-            ))}
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
 function FloatingCalloutPin({ pin, isSelected, onSelect }) {
+  if (typeof pin.x !== 'number' || typeof pin.y !== 'number') return null
   return (
     <button
       type="button"
@@ -130,7 +13,7 @@ function FloatingCalloutPin({ pin, isSelected, onSelect }) {
       aria-label={`Pointout ${pin.num}: ${pin.label}`}
       aria-pressed={isSelected}
       style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
-      className={`absolute z-10 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white font-mono text-[11px] font-semibold shadow-[0_6px_18px_rgba(17,24,39,0.35)] transition-transform duration-150 ${
+      className={`absolute z-10 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white font-mono text-[10px] font-semibold shadow-[0_6px_18px_rgba(17,24,39,0.35)] transition-transform duration-150 ${
         isSelected
           ? 'scale-110 bg-plum text-white'
           : 'bg-charcoal-950 text-white hover:scale-105 hover:bg-plum'
@@ -141,8 +24,215 @@ function FloatingCalloutPin({ pin, isSelected, onSelect }) {
   )
 }
 
+function SatelliteQuotePreview() {
+  return (
+    <div className="flex aspect-[16/10] w-full flex-col justify-between bg-white p-5 text-ink">
+      <div className="flex items-center justify-between border-b border-hairline pb-3">
+        <div>
+          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-subtle">
+            Arc Instant Estimator
+          </div>
+          <div className="text-sm font-semibold text-ink">1409 Post Rd · Kyle, TX 78640</div>
+        </div>
+        <span className="rounded-full bg-plum-tint px-2.5 py-1 font-mono text-[10px] font-semibold text-plum">
+          SATELLITE LOCKED
+        </span>
+      </div>
+
+      <div className="my-3 grid flex-1 grid-cols-12 gap-4">
+        <div className="relative col-span-7 overflow-hidden rounded-[8px] border border-hairline bg-[#1D2420] p-4 text-white">
+          <div
+            className="absolute inset-0 opacity-30"
+            style={{
+              backgroundImage:
+                'radial-gradient(rgba(255,255,255,0.25) 1px, transparent 1px)',
+              backgroundSize: '18px 18px',
+            }}
+          />
+          <svg viewBox="0 0 280 160" className="relative z-10 h-full w-full" aria-hidden="true">
+            <polygon
+              points="40,120 95,42 185,42 242,118 190,118 175,92 105,92 88,120"
+              fill="rgba(91,58,112,0.35)"
+              stroke="#B89CCF"
+              strokeWidth="2.5"
+            />
+            <line x1="95" y1="42" x2="185" y2="42" stroke="#FFFFFF" strokeWidth="2" />
+            <line x1="140" y1="42" x2="140" y2="92" stroke="#B89CCF" strokeWidth="1.5" strokeDasharray="4 4" />
+          </svg>
+          <div className="absolute bottom-3 left-3 rounded bg-charcoal-950/85 px-2.5 py-1 font-mono text-[10px] text-gray-200">
+            32.0 SQ · 7/12 PITCH
+          </div>
+        </div>
+
+        <div className="col-span-5 flex flex-col justify-between space-y-2">
+          <div className="rounded-[8px] border border-hairline bg-[#F8F8F7] p-3">
+            <div className="font-mono text-[10px] text-ink-subtle">ARCHITECTURAL SHINGLE</div>
+            <div className="mt-1 font-serif text-xl text-ink">$15,800 – $17,400</div>
+          </div>
+          <div className="rounded-[8px] border border-plum/35 bg-plum-tint p-3">
+            <div className="font-mono text-[10px] text-plum">CLASS 4 IMPACT</div>
+            <div className="mt-1 font-serif text-xl text-ink">$18,900 – $20,600</div>
+          </div>
+          <div className="rounded-[8px] border border-hairline bg-charcoal-950 px-3 py-2 text-center text-xs font-medium text-white">
+            Book Free On-Roof Inspection →
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function RoofReportPreview() {
+  const metrics = [
+    { label: 'Total Roof Area', val: '3,240 sq ft' },
+    { label: 'Predominant Pitch', val: '7/12' },
+    { label: 'Ridges & Hips', val: '118 ft' },
+    { label: 'Valleys & Eaves', val: '164 ft' },
+  ]
+  return (
+    <div className="flex aspect-[16/10] w-full flex-col justify-between bg-white p-5 text-ink">
+      <div className="flex items-center justify-between border-b border-hairline pb-3">
+        <div>
+          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-subtle">
+            Arc Roof Measurement Report
+          </div>
+          <div className="text-sm font-semibold text-ink">Brooks Residence · 814 Plum Creek Dr</div>
+        </div>
+        <span className="rounded bg-charcoal-950 px-2.5 py-1 font-mono text-[10px] text-white">
+          34.8 SQ W/ 10% WASTE
+        </span>
+      </div>
+
+      <div className="my-3 grid flex-1 grid-cols-12 gap-4">
+        <div className="col-span-6 flex items-center justify-center rounded-[8px] border border-hairline bg-[#F8F8F7] p-3">
+          <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden="true">
+            <polygon points="30,130 90,35 160,35 215,130" fill="#FFFFFF" stroke="#111827" strokeWidth="1.75" />
+            <line x1="90" y1="35" x2="160" y2="35" stroke="#5B3A70" strokeWidth="3" />
+            <line x1="90" y1="35" x2="125" y2="130" stroke="#1D4ED8" strokeWidth="1.5" strokeDasharray="4 3" />
+            <line x1="160" y1="35" x2="125" y2="130" stroke="#1D4ED8" strokeWidth="1.5" strokeDasharray="4 3" />
+            <text x="114" y="27" fontSize="10" fill="#5B3A70" fontFamily="monospace">7/12</text>
+            <text x="54" y="102" fontSize="10" fill="#4B5563" fontFamily="monospace">F1 · 1,420</text>
+            <text x="148" y="102" fontSize="10" fill="#4B5563" fontFamily="monospace">F2 · 1,820</text>
+          </svg>
+        </div>
+        <div className="col-span-6 grid grid-cols-2 gap-2.5">
+          {metrics.map((m) => (
+            <div key={m.label} className="rounded-[8px] border border-hairline bg-[#F8F8F7] p-3">
+              <div className="font-mono text-[10px] uppercase text-ink-subtle">{m.label}</div>
+              <div className="mt-1 font-serif text-xl text-ink">{m.val}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex items-center justify-between border-t border-hairline pt-2.5 font-mono text-[11px] text-ink-muted">
+        <span>35 Bundles · 4 Roll-Offs · Ice &amp; Water Included</span>
+        <span className="font-semibold text-plum">Ready for Xactimate &amp; Supplier PO</span>
+      </div>
+    </div>
+  )
+}
+
+function ProposalBuilderPreview() {
+  const tiers = [
+    { name: 'Good · Architectural', price: '$16,200', mo: '$219/mo', active: false },
+    { name: 'Better · Class 4 Impact', price: '$18,400', mo: '$249/mo', active: true },
+    { name: 'Best · Standing Seam', price: '$24,900', mo: '$338/mo', active: false },
+  ]
+  return (
+    <div className="flex aspect-[16/10] w-full flex-col justify-between bg-white p-5 text-ink">
+      <div className="flex items-center justify-between border-b border-hairline pb-3">
+        <div>
+          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-subtle">
+            Interactive Homeowner Proposal
+          </div>
+          <div className="text-sm font-semibold text-ink">David &amp; Sarah Miller · 2602 Hazel Ln</div>
+        </div>
+        <span className="rounded-full bg-emerald-50 px-2.5 py-1 font-mono text-[10px] font-semibold text-emerald-700">
+          FINANCING READY
+        </span>
+      </div>
+
+      <div className="my-3 grid flex-1 grid-cols-3 gap-3">
+        {tiers.map((t) => (
+          <div
+            key={t.name}
+            className={`flex flex-col justify-between rounded-[8px] border p-3.5 ${
+              t.active ? 'border-plum bg-plum-tint' : 'border-hairline bg-[#F8F8F7]'
+            }`}
+          >
+            <div>
+              <div className="font-mono text-[10px] uppercase text-ink-subtle">{t.name}</div>
+              <div className="mt-2 font-serif text-2xl text-ink">{t.price}</div>
+              <div className="mt-1 font-mono text-[11px] text-plum">or {t.mo}</div>
+            </div>
+            <div
+              className={`mt-3 rounded py-1.5 text-center text-[11px] font-medium ${
+                t.active ? 'bg-charcoal-950 text-white' : 'border border-hairline bg-white text-ink'
+              }`}
+            >
+              {t.active ? 'Selected Option' : 'Compare'}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex items-center justify-between rounded-[8px] bg-charcoal-950 px-4 py-2.5 text-xs text-white">
+        <span>Digital E-Signature + Deposit + Permitting Trigger</span>
+        <span className="font-mono text-[11px] text-plum-light">SIGN &amp; SCHEDULE →</span>
+      </div>
+    </div>
+  )
+}
+
+function ArcPreviewSurface({ step, activePin, onSelectPin, onImageError }) {
+  const callouts = step.callouts || []
+  if (step.uiPreview === 'satellite') {
+    return (
+      <div className="overflow-hidden rounded-[12px] border border-black/10 bg-white shadow-[0_24px_60px_-16px_rgba(17,24,39,0.22)]">
+        <SatelliteQuotePreview />
+      </div>
+    )
+  }
+  if (step.uiPreview === 'report') {
+    return (
+      <div className="overflow-hidden rounded-[12px] border border-black/10 bg-white shadow-[0_24px_60px_-16px_rgba(17,24,39,0.22)]">
+        <RoofReportPreview />
+      </div>
+    )
+  }
+  if (step.uiPreview === 'proposals') {
+    return (
+      <div className="overflow-hidden rounded-[12px] border border-black/10 bg-white shadow-[0_24px_60px_-16px_rgba(17,24,39,0.22)]">
+        <ProposalBuilderPreview />
+      </div>
+    )
+  }
+  return (
+    <div className="relative">
+      <div className="overflow-hidden rounded-[12px] border border-black/10 bg-white shadow-[0_24px_60px_-16px_rgba(17,24,39,0.22)]">
+        <img
+          key={step.image}
+          src={step.image}
+          alt={step.title}
+          onError={() => onImageError(step.image)}
+          className="block aspect-[16/10] w-full object-cover object-top"
+        />
+      </div>
+      {callouts.map((pin) => (
+        <FloatingCalloutPin
+          key={`${step.label}-${pin.num}`}
+          pin={pin}
+          isSelected={activePin === pin.num}
+          onSelect={onSelectPin}
+        />
+      ))}
+    </div>
+  )
+}
+
 /**
- * Roofr-inspired pill-tabbed 2-column Arc product showcase with crisp 2x floating screenshots and pointouts.
+ * Condensed Roofr-inspired 7-tab Arc showcase designed to fit comfortably in one desktop viewport.
  */
 export default function ArcShowcase() {
   const [activeIdx, setActiveIdx] = useState(0)
@@ -150,8 +240,8 @@ export default function ArcShowcase() {
   const [paused, setPaused] = useState(false)
   const [missingMedia, setMissingMedia] = useState({})
   const current = ARC_WORKFLOW_STEPS[activeIdx]
-  const showScreenshot = Boolean(current.image && !missingMedia[current.image])
   const callouts = current.callouts || []
+  const hasVisual = Boolean(current.uiPreview || (current.image && !missingMedia[current.image]))
 
   useEffect(() => {
     if (paused) return undefined
@@ -168,12 +258,6 @@ export default function ArcShowcase() {
     setActivePin(1)
   }
 
-  const nextStep = () => {
-    setPaused(true)
-    setActiveIdx((prev) => (prev + 1) % ARC_WORKFLOW_STEPS.length)
-    setActivePin(1)
-  }
-
   const selectPin = (num) => {
     setPaused(true)
     setActivePin(num)
@@ -184,9 +268,9 @@ export default function ArcShowcase() {
   }
 
   return (
-    <div className="mt-8">
-      {/* Centered Roofr-style pill tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2.5" role="tablist" aria-label="Arc platform views">
+    <div className="mt-6">
+      {/* Condensed 7-pill Roofr-style tab strip */}
+      <div className="flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Arc platform views">
         {ARC_WORKFLOW_STEPS.map((item, idx) => {
           const isActive = idx === activeIdx
           return (
@@ -196,7 +280,7 @@ export default function ArcShowcase() {
               role="tab"
               aria-selected={isActive}
               onClick={() => selectTab(idx)}
-              className={`rounded-full border px-5 py-2.5 text-[13.5px] font-medium transition-colors ${
+              className={`rounded-full border px-4 py-2 text-[13px] font-medium transition-colors ${
                 isActive
                   ? 'border-charcoal-950 bg-charcoal-950 text-white'
                   : 'border-hairline bg-white text-ink hover:border-charcoal-950/40'
@@ -208,22 +292,19 @@ export default function ArcShowcase() {
         })}
       </div>
 
-      {/* Roofr-style 2-column split: copy + interactive pointouts on left, crisp floating screenshot on right */}
-      {showScreenshot ? (
-        <div className="mt-8 rounded-[14px] border border-hairline bg-[#F4F3F1] p-6 sm:p-10 lg:p-12">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+      {/* Single-viewport 2-column split: condensed copy + pointouts on left, floating screenshot/UI on right */}
+      {hasVisual && (
+        <div className="mt-6 rounded-[14px] border border-hairline bg-[#F4F3F1] p-5 sm:p-7 lg:p-8">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <Eyebrow tone="light">{current.eyebrow}</Eyebrow>
-              <h3 className="mt-3 font-serif text-[clamp(1.75rem,2.6vw,2.35rem)] font-normal leading-[1.12] tracking-[-0.02em] text-ink">
+              <h3 className="mt-2 font-serif text-[clamp(1.5rem,2.2vw,2.05rem)] font-normal leading-[1.12] tracking-[-0.02em] text-ink">
                 {current.title}
               </h3>
-              <p className="mt-3.5 text-[15px] leading-relaxed text-ink-muted">{current.desc}</p>
-              {current.secondary && (
-                <p className="mt-3 text-[14.5px] leading-relaxed text-ink-muted">{current.secondary}</p>
-              )}
+              <p className="mt-2.5 text-[14.5px] leading-relaxed text-ink-muted">{current.desc}</p>
 
               {callouts.length > 0 && (
-                <div className="mt-6 space-y-2.5">
+                <div className="mt-4 space-y-2">
                   {callouts.map((pin) => {
                     const isSelected = activePin === pin.num
                     return (
@@ -231,35 +312,35 @@ export default function ArcShowcase() {
                         key={`legend-${current.label}-${pin.num}`}
                         type="button"
                         onClick={() => selectPin(pin.num)}
-                        className={`w-full rounded-[8px] border p-3.5 text-left transition-all ${
+                        className={`w-full rounded-[8px] border px-3 py-2 text-left transition-all ${
                           isSelected
-                            ? 'border-plum/45 bg-white shadow-[0_10px_28px_-12px_rgba(17,24,39,0.18)]'
+                            ? 'border-plum/45 bg-white shadow-[0_8px_22px_-10px_rgba(17,24,39,0.16)]'
                             : 'border-hairline bg-white/70 hover:border-black/20 hover:bg-white'
                         }`}
                       >
-                        <div className="flex items-center gap-2.5">
+                        <div className="flex items-center gap-2">
                           <span
-                            className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-semibold ${
+                            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full font-mono text-[9.5px] font-semibold ${
                               isSelected ? 'bg-plum text-white' : 'bg-charcoal-950 text-white'
                             }`}
                           >
                             {pin.num}
                           </span>
-                          <span className="text-[13px] font-semibold text-ink">{pin.label}</span>
+                          <span className="text-[12.5px] font-semibold text-ink">{pin.label}</span>
                         </div>
-                        <p className="mt-1.5 pl-7 text-xs leading-relaxed text-ink-muted">{pin.detail}</p>
+                        <p className="mt-1 pl-6 text-[11.5px] leading-snug text-ink-muted">{pin.detail}</p>
                       </button>
                     )
                   })}
                 </div>
               )}
 
-              <div className="mt-7 flex flex-wrap items-center gap-4">
+              <div className="mt-5 flex flex-wrap items-center gap-4">
                 <Button
                   type="button"
                   variant="primary"
                   onClick={() => navigate('/#inquiry')}
-                  className="px-5 py-2.5 text-[13.5px]"
+                  className="px-4 py-2 text-[13px]"
                 >
                   Book a Consultation
                 </Button>
@@ -269,7 +350,7 @@ export default function ArcShowcase() {
                     e.preventDefault()
                     navigate('/what-we-do')
                   }}
-                  className="text-[13.5px] font-medium text-ink transition-colors hover:text-plum"
+                  className="text-[13px] font-medium text-ink transition-colors hover:text-plum"
                 >
                   See full vendor stack →
                 </a>
@@ -277,47 +358,13 @@ export default function ArcShowcase() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="relative">
-                <div className="overflow-hidden rounded-[12px] border border-black/10 bg-white shadow-[0_28px_72px_-18px_rgba(17,24,39,0.26),0_8px_20px_-8px_rgba(17,24,39,0.12)]">
-                  <img
-                    key={current.image}
-                    src={current.image}
-                    alt={current.title}
-                    onError={() => markMissing(current.image)}
-                    className="block aspect-[16/10] w-full object-cover object-top"
-                  />
-                </div>
-
-                {callouts.map((pin) => (
-                  <FloatingCalloutPin
-                    key={`${current.label}-${pin.num}`}
-                    pin={pin}
-                    isSelected={activePin === pin.num}
-                    onSelect={selectPin}
-                  />
-                ))}
-              </div>
+              <ArcPreviewSurface
+                step={current}
+                activePin={activePin}
+                onSelectPin={selectPin}
+                onImageError={markMissing}
+              />
             </div>
-          </div>
-        </div>
-      ) : (
-        <div className="mt-8 flex min-h-[360px] flex-col justify-between overflow-hidden rounded-[10px] border border-hairline bg-charcoal-950 p-6 text-gray-50 md:p-10">
-          <div>
-            <Eyebrow tone="dark">{current.eyebrow}</Eyebrow>
-            <h3 className="mt-3 font-serif text-[26px] font-normal text-white md:text-[30px]">
-              {current.title}
-            </h3>
-            <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-gray-300">{current.desc}</p>
-            <StepPreviewBody item={current} />
-          </div>
-
-          <div className="mt-8 flex items-center justify-between">
-            <span className="font-mono text-[11px] text-gray-500">
-              {paused ? 'Manual step' : 'Auto-playing workflow'}
-            </span>
-            <Button type="button" variant="white" onClick={nextStep} className="px-4 py-2 text-[13px]">
-              Next ›
-            </Button>
           </div>
         </div>
       )}
