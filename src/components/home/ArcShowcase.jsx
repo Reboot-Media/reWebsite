@@ -126,9 +126,10 @@ function StepPreviewBody({ item }) {
 export default function ArcShowcase() {
   const [activeIdx, setActiveIdx] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [missingImages, setMissingImages] = useState({})
+  const [missingMedia, setMissingMedia] = useState({})
   const current = ARC_WORKFLOW_STEPS[activeIdx]
-  const showScreenshot = Boolean(current.image && !missingImages[current.image])
+  const showVideo = Boolean(current.video && !missingMedia[current.video])
+  const showScreenshot = !showVideo && Boolean(current.image && !missingMedia[current.image])
 
   useEffect(() => {
     if (paused) return undefined
@@ -149,7 +150,7 @@ export default function ArcShowcase() {
   }
 
   const markMissing = (src) => {
-    setMissingImages((prev) => ({ ...prev, [src]: true }))
+    setMissingMedia((prev) => ({ ...prev, [src]: true }))
   }
 
   const progressPct = ((activeIdx + 1) / ARC_WORKFLOW_STEPS.length) * 100
@@ -189,7 +190,26 @@ export default function ArcShowcase() {
 
       {/* Single-focus monumental frame */}
       <div className="mt-6 overflow-hidden rounded-[10px] border border-hairline bg-charcoal-950 text-gray-50">
-        {showScreenshot ? (
+        {showVideo ? (
+          <div className="relative">
+            <video
+              key={current.video}
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="aspect-[16/10] w-full object-cover"
+              onError={() => markMissing(current.video)}
+            >
+              <source src={current.video} type="video/mp4" onError={() => markMissing(current.video)} />
+            </video>
+            <div className="border-t border-white/15 bg-charcoal-950 px-6 py-5 md:px-8">
+              <Eyebrow tone="dark">{current.eyebrow}</Eyebrow>
+              <h3 className="mt-2 font-serif text-2xl font-normal text-white">{current.title}</h3>
+              <p className="mt-1.5 max-w-[64ch] text-sm leading-relaxed text-gray-300">{current.desc}</p>
+            </div>
+          </div>
+        ) : showScreenshot ? (
           <div className="relative">
             <img
               src={current.image}
