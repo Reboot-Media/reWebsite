@@ -37,12 +37,12 @@ export default function HeroSection() {
         </video>
       </div>
 
-      {/* Deeper luxury dark scrim */}
+      {/* Deeper cinema vignette scrim so display type commands both B-roll and bright Arc UI cuts */}
       <div
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            'linear-gradient(180deg, rgba(14,14,13,0.50) 0%, rgba(14,14,13,0.42) 50%, rgba(14,14,13,0.85) 100%)',
+            'radial-gradient(ellipse 68% 54% at 50% 50%, rgba(14,14,13,0.68) 0%, rgba(14,14,13,0.36) 65%, rgba(14,14,13,0.58) 100%), linear-gradient(180deg, rgba(14,14,13,0.62) 0%, rgba(14,14,13,0.34) 48%, rgba(14,14,13,0.88) 100%)',
         }}
       />
 
@@ -80,12 +80,25 @@ export default function HeroSection() {
         />
       </svg>
 
-      {/* Centered minimal statement */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1160px] flex-1 flex-col items-center justify-center px-5 pt-24 text-center md:px-10">
-        <h1 className="font-serif text-[clamp(1.85rem,3.6vw,3.5rem)] font-normal leading-[1.1] tracking-[-0.02em] text-white [text-wrap:balance]">
-          You run the roofs. We run the office.
+      {/* Centered monumental cinema title */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1180px] flex-1 flex-col items-center justify-center px-5 pt-24 text-center md:px-10">
+        <h1 className="font-serif text-[clamp(2.35rem,5.1vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.028em] text-white drop-shadow-[0_10px_36px_rgba(0,0,0,0.72)] [text-wrap:balance]">
+          <span className="animate-cinema-reveal inline-block" style={{ animationDelay: '80ms' }}>
+            You run the roofs.
+          </span>{' '}
+          <span className="animate-cinema-reveal inline-block" style={{ animationDelay: '240ms' }}>
+            We run the office.
+          </span>
         </h1>
-        <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-gray-300 md:text-[15.5px]">
+        <div
+          className="animate-cinema-line mt-6 h-px w-12 bg-plum-light/75"
+          style={{ animationDelay: '400ms' }}
+          aria-hidden="true"
+        />
+        <p
+          className="animate-cinema-reveal mt-4 max-w-[46ch] text-sm leading-relaxed tracking-[0.02em] text-gray-200/95 drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] md:text-[15.5px]"
+          style={{ animationDelay: '480ms' }}
+        >
           Growth and back-office partner for residential roofing companies.
         </p>
       </div>

@@ -120,21 +120,65 @@ function StepPreviewBody({ item }) {
   )
 }
 
+function FloatingCalloutPin({ pin, isSelected, onSelect }) {
+  const isLeftCard = pin.align === 'right'
+  const cardPosClass = isLeftCard
+    ? 'right-full mr-3 -translate-y-1/2'
+    : 'left-full ml-3 -translate-y-1/2'
+
+  return (
+    <div
+      className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+      style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
+    >
+      <button
+        type="button"
+        onClick={() => onSelect(pin.num)}
+        onMouseEnter={() => onSelect(pin.num)}
+        aria-label={`Pointout ${pin.num}: ${pin.label}`}
+        aria-pressed={isSelected}
+        className={`flex h-7 w-7 items-center justify-center rounded-full border-2 border-white font-mono text-[11px] font-semibold shadow-[0_6px_18px_rgba(17,24,39,0.35)] transition-transform duration-150 ${
+          isSelected
+            ? 'scale-110 bg-plum text-white'
+            : 'bg-charcoal-950 text-white hover:scale-105 hover:bg-plum'
+        }`}
+      >
+        {pin.num}
+      </button>
+
+      {isSelected && (
+        <div
+          className={`pointer-events-none absolute top-1/2 hidden w-[230px] rounded-[8px] border border-white/15 bg-charcoal-950/95 px-3.5 py-2.5 text-left text-white shadow-xl lg:block ${cardPosClass}`}
+        >
+          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-plum-light">
+            <span>0{pin.num}</span>
+            <span className="h-px flex-1 bg-white/15" aria-hidden="true" />
+          </div>
+          <div className="mt-1 text-xs font-medium text-white">{pin.label}</div>
+          <p className="mt-0.5 text-[11.5px] leading-snug text-gray-300">{pin.detail}</p>
+        </div>
+      )}
+    </div>
+  )
+}
+
 /**
- * Animated snake-progress 4-tab workflow showcase on a crisp white canvas.
+ * Animated snake-progress 4-tab workflow showcase with floating Arc screenshots and callout pins.
  */
 export default function ArcShowcase() {
   const [activeIdx, setActiveIdx] = useState(0)
+  const [activePin, setActivePin] = useState(1)
   const [paused, setPaused] = useState(false)
   const [missingMedia, setMissingMedia] = useState({})
   const current = ARC_WORKFLOW_STEPS[activeIdx]
-  const showVideo = Boolean(current.video && !missingMedia[current.video])
-  const showScreenshot = !showVideo && Boolean(current.image && !missingMedia[current.image])
+  const showScreenshot = Boolean(current.image && !missingMedia[current.image])
+  const callouts = current.callouts || []
 
   useEffect(() => {
     if (paused) return undefined
     const timer = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % ARC_WORKFLOW_STEPS.length)
+      setActivePin(1)
     }, 4800)
     return () => clearInterval(timer)
   }, [paused])
@@ -142,11 +186,18 @@ export default function ArcShowcase() {
   const selectTab = (idx) => {
     setPaused(true)
     setActiveIdx(idx)
+    setActivePin(1)
   }
 
   const nextStep = () => {
     setPaused(true)
     setActiveIdx((prev) => (prev + 1) % ARC_WORKFLOW_STEPS.length)
+    setActivePin(1)
+  }
+
+  const selectPin = (num) => {
+    setPaused(true)
+    setActivePin(num)
   }
 
   const markMissing = (src) => {
@@ -188,64 +239,101 @@ export default function ArcShowcase() {
         </div>
       </div>
 
-      {/* Single-focus monumental frame */}
-      <div className="mt-6 overflow-hidden rounded-[10px] border border-hairline bg-charcoal-950 text-gray-50">
-        {showVideo ? (
-          <div className="relative">
-            <video
-              key={current.video}
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster={current.image}
-              className="aspect-[16/10] w-full object-cover"
-              onError={() => markMissing(current.video)}
-            >
-              <source src={current.video} type="video/mp4" onError={() => markMissing(current.video)} />
-            </video>
-            <div className="border-t border-white/15 bg-charcoal-950 px-6 py-5 md:px-8">
-              <Eyebrow tone="dark">{current.eyebrow}</Eyebrow>
-              <h3 className="mt-2 font-serif text-2xl font-normal text-white">{current.title}</h3>
-              <p className="mt-1.5 max-w-[64ch] text-sm leading-relaxed text-gray-300">{current.desc}</p>
-            </div>
-          </div>
-        ) : showScreenshot ? (
-          <div className="relative">
-            <img
-              src={current.image}
-              alt={current.title}
-              onError={() => markMissing(current.image)}
-              className="aspect-[16/10] w-full object-cover"
-            />
-            <div className="border-t border-white/15 bg-charcoal-950 px-6 py-5 md:px-8">
-              <Eyebrow tone="dark">{current.eyebrow}</Eyebrow>
-              <h3 className="mt-2 font-serif text-2xl font-normal text-white">{current.title}</h3>
-              <p className="mt-1.5 max-w-[64ch] text-sm leading-relaxed text-gray-300">{current.desc}</p>
-            </div>
-          </div>
-        ) : (
-          <div className="flex min-h-[360px] flex-col justify-between p-6 md:p-10">
-            <div>
-              <Eyebrow tone="dark">{current.eyebrow}</Eyebrow>
-              <h3 className="mt-3 font-serif text-[26px] font-normal text-white md:text-[30px]">
-                {current.title}
-              </h3>
-              <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-gray-300">{current.desc}</p>
-              <StepPreviewBody item={current} />
+      {/* Elevated floating Arc UI screenshot + architectural callout pins */}
+      {showScreenshot ? (
+        <div className="mt-6 overflow-hidden rounded-[12px] border border-hairline bg-[#F4F3F1]">
+          <div className="p-4 sm:p-8 lg:p-12">
+            <div className="relative mx-auto max-w-[1040px]">
+              <div className="overflow-hidden rounded-[10px] border border-black/10 bg-white shadow-[0_32px_80px_-20px_rgba(17,24,39,0.28),0_8px_24px_-8px_rgba(17,24,39,0.12)]">
+                <img
+                  key={current.image}
+                  src={current.image}
+                  alt={current.title}
+                  onError={() => markMissing(current.image)}
+                  className="block aspect-[16/10] w-full object-cover object-top"
+                />
+              </div>
+
+              {callouts.map((pin) => (
+                <FloatingCalloutPin
+                  key={`${current.label}-${pin.num}`}
+                  pin={pin}
+                  isSelected={activePin === pin.num}
+                  onSelect={selectPin}
+                />
+              ))}
             </div>
 
-            <div className="mt-8 flex items-center justify-between">
-              <span className="font-mono text-[11px] text-gray-500">
-                {paused ? 'Manual step' : 'Auto-playing workflow'}
-              </span>
-              <Button type="button" variant="white" onClick={nextStep} className="px-4 py-2 text-[13px]">
-                Next ›
-              </Button>
-            </div>
+            {/* Structured 3-column callout legend strip for both desktop and mobile */}
+            {callouts.length > 0 && (
+              <div className="mx-auto mt-8 grid max-w-[1040px] gap-3 sm:grid-cols-3">
+                {callouts.map((pin) => {
+                  const isSelected = activePin === pin.num
+                  return (
+                    <button
+                      key={`legend-${current.label}-${pin.num}`}
+                      type="button"
+                      onClick={() => selectPin(pin.num)}
+                      className={`rounded-[8px] border p-4 text-left transition-all ${
+                        isSelected
+                          ? 'border-plum/40 bg-white shadow-[0_10px_28px_-10px_rgba(17,24,39,0.16)]'
+                          : 'border-hairline bg-white/75 hover:border-black/20 hover:bg-white'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-semibold ${
+                            isSelected
+                              ? 'bg-plum text-white'
+                              : 'bg-charcoal-950 text-white'
+                          }`}
+                        >
+                          {pin.num}
+                        </span>
+                        <span className="text-[13px] font-semibold text-ink">{pin.label}</span>
+                      </div>
+                      <p className="mt-2 text-xs leading-relaxed text-ink-muted">{pin.detail}</p>
+                    </button>
+                  )
+                })}
+              </div>
+            )}
           </div>
-        )}
-      </div>
+
+          <div className="flex flex-wrap items-end justify-between gap-6 border-t border-hairline bg-white px-6 py-5 md:px-8">
+            <div>
+              <Eyebrow tone="light">{current.eyebrow}</Eyebrow>
+              <h3 className="mt-2 font-serif text-2xl font-normal text-ink">{current.title}</h3>
+              <p className="mt-1.5 max-w-[64ch] text-sm leading-relaxed text-ink-muted">
+                {current.desc}
+              </p>
+            </div>
+            <Button type="button" variant="outline" onClick={nextStep} className="shrink-0 px-4 py-2 text-[13px]">
+              Next step ›
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <div className="mt-6 flex min-h-[360px] flex-col justify-between overflow-hidden rounded-[10px] border border-hairline bg-charcoal-950 p-6 text-gray-50 md:p-10">
+          <div>
+            <Eyebrow tone="dark">{current.eyebrow}</Eyebrow>
+            <h3 className="mt-3 font-serif text-[26px] font-normal text-white md:text-[30px]">
+              {current.title}
+            </h3>
+            <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-gray-300">{current.desc}</p>
+            <StepPreviewBody item={current} />
+          </div>
+
+          <div className="mt-8 flex items-center justify-between">
+            <span className="font-mono text-[11px] text-gray-500">
+              {paused ? 'Manual step' : 'Auto-playing workflow'}
+            </span>
+            <Button type="button" variant="white" onClick={nextStep} className="px-4 py-2 text-[13px]">
+              Next ›
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
