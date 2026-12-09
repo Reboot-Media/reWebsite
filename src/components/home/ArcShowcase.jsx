@@ -198,6 +198,7 @@ export default function ArcShowcase() {
               muted
               loop
               playsInline
+              poster={current.image}
               className="aspect-[16/10] w-full object-cover"
               onError={() => markMissing(current.video)}
             >
