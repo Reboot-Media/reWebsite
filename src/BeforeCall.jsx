@@ -83,8 +83,8 @@ export default function BeforeCall() {
             </div>
 
             <div className="lg:col-span-7">
-              <div className="border border-hairline bg-white p-2 shadow-card">
-                <div className="aspect-video overflow-hidden bg-charcoal-950">
+              <div className="rounded-[10px] border border-hairline bg-white p-2 shadow-card">
+                <div className="aspect-video overflow-hidden rounded-[6px] bg-charcoal-950">
                   {PRECALL_LOOM_URL ? (
                     <iframe
                       src={loomEmbed(PRECALL_LOOM_URL)}
@@ -109,7 +109,7 @@ export default function BeforeCall() {
           <Eyebrow tone="light">Two Quick Things</Eyebrow>
           <div className="mt-6 grid gap-6 md:grid-cols-2">
             {STEPS.map((s) => (
-              <div key={s.title} className="border border-hairline border-t-2 border-t-brass bg-[#F8F8F7] p-7">
+              <div key={s.title} className="rounded-[10px] border border-hairline border-t-2 border-t-plum bg-[#F8F8F7] p-7">
                 <h2 className="font-serif text-2xl font-normal text-ink">{s.title}</h2>
                 <p className="mt-2.5 text-[15px] leading-relaxed text-ink-muted">{s.text}</p>
               </div>
@@ -120,7 +120,7 @@ export default function BeforeCall() {
         {/* High-Contrast Split Cards: White vs. Charcoal */}
         <section className="border-b border-hairline bg-[#F4F4F2] py-16 md:py-20">
           <div className="mx-auto grid max-w-[1240px] gap-8 px-5 md:grid-cols-2 md:px-10">
-            <div className="border border-hairline bg-white p-8 md:p-10">
+            <div className="rounded-[10px] border border-hairline bg-white p-8 md:p-10">
               <Eyebrow tone="light">Agenda</Eyebrow>
               <h2 className="mt-3 font-serif text-2xl font-normal text-ink md:text-3xl">
                 What we&apos;ll cover
@@ -135,7 +135,7 @@ export default function BeforeCall() {
               </ul>
             </div>
 
-            <div className="border border-charcoal-950 bg-charcoal-950 p-8 text-gray-100 md:p-10">
+            <div className="rounded-[10px] border border-charcoal-950 bg-charcoal-950 p-8 text-gray-100 md:p-10">
               <Eyebrow tone="dark">Prep Checklist</Eyebrow>
               <h2 className="mt-3 font-serif text-2xl font-normal text-white md:text-3xl">
                 Have these handy
@@ -157,7 +157,7 @@ export default function BeforeCall() {
           <Eyebrow tone="light">How We Work</Eyebrow>
           <div className="mt-6 grid gap-6 md:grid-cols-3">
             {PHASES.map((p) => (
-              <div key={p.name} className="border border-hairline bg-[#F8F8F7] p-7">
+              <div key={p.name} className="rounded-[10px] border border-hairline bg-[#F8F8F7] p-7">
                 <h3 className="font-serif text-xl font-normal text-ink">{p.name}</h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">{p.text}</p>
               </div>

@@ -17,18 +17,23 @@ export function validatePartnerFit(fields) {
 
 /**
  * Build the POST /api/lead payload from PartnerFitForm state.
+ * Uses Annual Revenue + Readiness pre-qualification fields.
  */
 export function buildPartnerFitPayload(fields, attribution = {}) {
   const eventId = `pf_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
+  const annualRevenue = String(fields.annualRevenue ?? '').trim()
+  const readiness = String(fields.readiness ?? '').trim()
+  const qualified = !(annualRevenue === 'Under $500k' && readiness === 'Just exploring')
+
   return {
     event_id: eventId,
     event_name: 'Lead',
-    qualified: true,
+    qualified,
     source: 'partner_fit_form',
     name: String(fields.name ?? '').trim(),
     company: String(fields.company ?? '').trim(),
-    crew_size: String(fields.crewSize ?? '').trim(),
-    zip: String(fields.zip ?? '').trim(),
+    annual_revenue: annualRevenue,
+    readiness,
     email: String(fields.email ?? '').trim(),
     phone: String(fields.phone ?? '').trim(),
     attribution,

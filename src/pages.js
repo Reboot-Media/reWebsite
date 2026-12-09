@@ -13,7 +13,9 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 
 const PAGES = {
   '/': App,
+  '/arc': PlatformPage,
   '/platform': PlatformPage,
+  '/what-we-do': HowItWorksPage,
   '/how-it-works': HowItWorksPage,
   '/about': AboutPage,
   '/before-your-call': BeforeCall,

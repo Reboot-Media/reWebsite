@@ -1,12 +1,9 @@
 import React, { useRef, useState } from 'react'
 import { SITE_CONFIG } from '../../config/site'
-import { PLATFORM_CAPABILITIES } from '../../data/rebootContent'
-import { navigate } from '../../navigate'
-import { Button } from '../ui/Primitives'
 
 /**
- * Full-viewport (100svh) Palantir-style B-roll hero with subtle dot-matrix/roof-line
- * overlay and a flush bottom running-roll capability strip.
+ * Ultra-minimal 100svh centered B-roll hero.
+ * Zero hero buttons, zero bottom strip above the fold — pure motion + single-line statement.
  */
 export default function HeroSection() {
   const videoRef = useRef(null)
@@ -25,116 +22,110 @@ export default function HeroSection() {
   }
 
   return (
-    <section className="relative flex min-h-[100svh] flex-col bg-charcoal-950 text-gray-50">
-      <div className="relative flex flex-1 flex-col justify-end overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-          <video
-            ref={videoRef}
-            className="animate-kenburns h-full w-full object-cover"
-            autoPlay
-            muted
-            loop
-            playsInline
-            poster={SITE_CONFIG.heroPoster}
-          >
-            <source src={SITE_CONFIG.heroVideo} type="video/mp4" />
-          </video>
-        </div>
-
-        {/* Subtle bottom-up scrim so footage breathes */}
-        <div
-          className="pointer-events-none absolute inset-0 z-[1]"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(20,20,19,0.32) 0%, rgba(20,20,19,0.22) 45%, rgba(20,20,19,0.82) 100%)',
-          }}
-        />
-
-        {/* Apparent architectural dot-matrix + animated roof-pitch blueprint lines */}
-        <div
-          className="pointer-events-none absolute inset-0 z-[2]"
-          style={{
-            backgroundImage: 'radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px)',
-            backgroundSize: '22px 22px',
-            maskImage: 'linear-gradient(125deg, transparent 18%, rgba(0,0,0,0.92) 72%)',
-            WebkitMaskImage: 'linear-gradient(125deg, transparent 18%, rgba(0,0,0,0.92) 72%)',
-          }}
-          aria-hidden="true"
-        />
-        <svg
-          className="pointer-events-none absolute inset-0 z-[2] h-full w-full"
-          viewBox="0 0 1440 820"
-          preserveAspectRatio="xMidYMid slice"
-          fill="none"
-          aria-hidden="true"
+    <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-charcoal-950 text-gray-50">
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <video
+          ref={videoRef}
+          className="h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={SITE_CONFIG.heroPoster}
         >
-          <path d="M740 460 L1020 185 L1340 460" stroke="rgba(255,255,255,0.22)" strokeWidth="1.25" />
-          <path d="M880 322 L1020 185 L1170 322" stroke="rgba(166,137,82,0.45)" strokeWidth="1.25" />
-          <path
-            d="M740 460 L1020 185 L1340 460"
-            stroke="rgba(166,137,82,0.85)"
-            strokeWidth="1.5"
-            className="animate-roof-trace"
-          />
-          <line x1="1020" y1="185" x2="1020" y2="75" stroke="rgba(255,255,255,0.16)" strokeWidth="1" strokeDasharray="4 6" />
-        </svg>
+          <source src={SITE_CONFIG.heroVideo} type="video/mp4" />
+        </video>
+      </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-[1240px] px-5 pb-14 pt-32 md:px-10 md:pb-16">
-          <h1 className="max-w-[760px] font-serif text-[clamp(2.5rem,4.8vw,4.35rem)] font-normal leading-[1.06] tracking-[-0.02em] text-white [text-wrap:balance]">
+      {/* Deeper cinema vignette scrim so display type commands both B-roll and bright Arc UI cuts */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{
+          background:
+            'radial-gradient(ellipse 68% 54% at 50% 50%, rgba(14,14,13,0.68) 0%, rgba(14,14,13,0.36) 65%, rgba(14,14,13,0.58) 100%), linear-gradient(180deg, rgba(14,14,13,0.62) 0%, rgba(14,14,13,0.34) 48%, rgba(14,14,13,0.88) 100%)',
+        }}
+      />
+
+      {/* Full architectural residential roof dot-matrix + wireframe overlay */}
+      <svg
+        className="pointer-events-none absolute inset-0 z-[2] h-full w-full"
+        viewBox="0 0 1440 820"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern id="roof-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.15" fill="rgba(255,255,255,0.22)" />
+          </pattern>
+        </defs>
+
+        <polygon
+          points="180,520 420,310 610,310 730,220 1120,220 1340,420 1240,420 1240,520 880,520 790,450 640,450 560,520"
+          fill="url(#roof-dots)"
+          opacity="0.7"
+        />
+        <path d="M420 310 L730 220 L1120 220 L1340 420" stroke="rgba(255,255,255,0.22)" strokeWidth="1.25" />
+        <line x1="730" y1="220" x2="730" y2="450" stroke="rgba(255,255,255,0.14)" strokeWidth="1" strokeDasharray="4 6" />
+        <line x1="1120" y1="220" x2="1240" y2="420" stroke="rgba(255,255,255,0.18)" strokeWidth="1.25" />
+        <path d="M560 520 L740 330 L920 520" stroke="rgba(255,255,255,0.24)" strokeWidth="1.25" />
+        <path d="M610 310 L740 450 L880 310" stroke="rgba(184,156,207,0.42)" strokeWidth="1.25" />
+        <path d="M180 520 L420 310 L610 310" stroke="rgba(255,255,255,0.18)" strokeWidth="1.25" />
+        <path d="M180 520 L560 520 M880 520 L1240 520 L1240 420 L1340 420" stroke="rgba(255,255,255,0.18)" strokeWidth="1.25" />
+        <path
+          d="M180 520 L420 310 L730 220 L1120 220 L1340 420 M560 520 L740 330 L920 520"
+          stroke="rgba(184,156,207,0.75)"
+          strokeWidth="1.5"
+          className="animate-roof-trace"
+        />
+      </svg>
+
+      {/* Centered monumental cinema title */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1180px] flex-1 flex-col items-center justify-center px-5 pt-24 text-center md:px-10">
+        <h1 className="font-serif text-[clamp(2.35rem,5.1vw,4.75rem)] font-normal leading-[1.05] tracking-[-0.028em] text-white drop-shadow-[0_10px_36px_rgba(0,0,0,0.72)] [text-wrap:balance]">
+          <span className="animate-cinema-reveal inline-block" style={{ animationDelay: '80ms' }}>
             You run the roofs.
-            <br />
+          </span>{' '}
+          <span className="animate-cinema-reveal inline-block" style={{ animationDelay: '240ms' }}>
             We run the office.
-          </h1>
-          <p className="mt-5 max-w-[48ch] text-[17px] leading-relaxed text-gray-200 [text-wrap:pretty]">
-            More homeowner inspections, instant follow-up, and clear job-by-job numbers for residential roofing companies.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-7">
-            <Button as="a" href="#inquiry" variant="white">
-              Start a Conversation
-            </Button>
-            <Button
-              as="a"
-              href="/platform"
-              variant="quiet-dark"
-              onClick={(e) => {
-                e.preventDefault()
-                navigate('/platform')
-              }}
-            >
-              Explore the Platform ›
-            </Button>
-          </div>
-
-          {/* 24x24 dead-sharp Pause/Play control */}
-          <button
-            type="button"
-            onClick={toggleVideo}
-            aria-label={paused ? 'Play background video' : 'Pause background video'}
-            className="absolute bottom-6 right-5 flex h-6 w-6 items-center justify-center rounded-none border border-white/30 bg-charcoal-950/60 font-mono text-[10px] text-white transition-colors hover:border-white md:right-10"
-          >
-            {paused ? '▶' : '||'}
-          </button>
-        </div>
+          </span>
+        </h1>
+        <div
+          className="animate-cinema-line mt-6 h-px w-12 bg-plum-light/75"
+          style={{ animationDelay: '400ms' }}
+          aria-hidden="true"
+        />
+        <p
+          className="animate-cinema-reveal mt-4 max-w-[54ch] text-sm leading-relaxed tracking-[0.02em] text-gray-200/95 drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] md:text-[15.5px]"
+          style={{ animationDelay: '480ms' }}
+        >
+          Consistent retail and insurance jobs, full back-office operations, and the entire vendor stack—under one partner.
+        </p>
+        <a
+          href="#inquiry"
+          className="animate-cinema-reveal mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-plum-light transition-colors hover:text-white"
+          style={{ animationDelay: '580ms' }}
+        >
+          One roofer per service area · Check if your area is open →
+        </a>
       </div>
 
-      {/* Flush bottom running-roll capability strip */}
-      <div className="shrink-0 overflow-hidden border-b border-t border-hairline bg-white py-5 text-ink">
-        <div className="animate-reboot-marquee flex w-max items-center gap-8">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex shrink-0 items-center gap-8 pr-8" aria-hidden={dup === 1}>
-              {PLATFORM_CAPABILITIES.map((cap) => (
-                <React.Fragment key={`${dup}-${cap}`}>
-                  <span className="font-mono text-[11.5px] uppercase tracking-[0.14em] text-ink">
-                    {cap}
-                  </span>
-                  <span className="text-ink-subtle" aria-hidden="true">·</span>
-                </React.Fragment>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* Centered scroll-down cue + bottom-right Pause/Play */}
+      <a
+        href="#marquee"
+        aria-label="Scroll down"
+        className="absolute bottom-6 left-1/2 z-10 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border border-white/30 bg-charcoal-950/60 text-xs text-white transition-colors hover:border-white"
+      >
+        ↓
+      </a>
+      <button
+        type="button"
+        onClick={toggleVideo}
+        aria-label={paused ? 'Play background video' : 'Pause background video'}
+        className="absolute bottom-6 right-5 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-charcoal-950/60 font-mono text-[10px] text-white transition-colors hover:border-white md:right-10"
+      >
+        {paused ? '▶' : '||'}
+      </button>
     </section>
   )
 }

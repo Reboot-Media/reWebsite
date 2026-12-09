@@ -19,12 +19,13 @@ export function Eyebrow({ children, tone = 'light', className = '' }) {
 export function Button({ as = 'button', variant = 'white', className = '', children, ...props }) {
   const Tag = as
   const base =
-    'inline-flex items-center justify-center gap-2 rounded-none font-sans text-sm font-medium transition-colors duration-150 disabled:opacity-50'
+    'inline-flex items-center justify-center gap-2 rounded-[6px] font-sans text-sm font-medium transition-colors duration-150 disabled:opacity-50'
   const variants = {
     white: 'bg-white text-charcoal-950 hover:bg-gray-200 px-5 py-3',
     dark: 'bg-charcoal-950 text-white hover:bg-charcoal-850 px-5 py-3',
-    'quiet-dark': 'text-gray-100 border-b border-white/25 pb-0.5 hover:border-white px-0 py-0',
-    'quiet-light': 'text-ink border-b border-ink/30 pb-0.5 hover:border-ink px-0 py-0',
+    plum: 'bg-plum text-white hover:bg-plum-deep px-5 py-3',
+    'quiet-dark': 'text-gray-100 border-b border-white/25 pb-0.5 hover:border-white rounded-none px-0 py-0',
+    'quiet-light': 'text-ink border-b border-ink/30 pb-0.5 hover:border-ink rounded-none px-0 py-0',
   }
   return (
     <Tag className={`${base} ${variants[variant] || variants.white} ${className}`} {...props}>

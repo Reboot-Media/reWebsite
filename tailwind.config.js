@@ -28,8 +28,16 @@ export default {
           subtle: '#6B7280',
         },
         brass: {
-          DEFAULT: '#A68952',
-          light: '#C2A673',
+          DEFAULT: '#5B3A70',
+          deep: '#462B59',
+          light: '#B89CCF',
+          tint: '#F5F2F8',
+        },
+        plum: {
+          DEFAULT: '#5B3A70',
+          deep: '#462B59',
+          light: '#B89CCF',
+          tint: '#F5F2F8',
         },
         brand: {
           950: '#0C0414',

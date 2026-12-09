@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import { ROOFER_DAY_DATA } from '../data/rebootContent'
+import { DIVISION_OF_LABOR, ROOFER_DAY_DATA, VENDOR_STACK_MODULES } from '../data/rebootContent'
+import { navigate } from '../navigate'
 import PartnerFitForm from '../components/home/PartnerFitForm'
 import { Eyebrow, Section } from '../components/ui/Primitives'
 import { SiteFooter, SiteHeader } from '../components/ui/SiteShell'
@@ -7,18 +8,18 @@ import { SiteFooter, SiteHeader } from '../components/ui/SiteShell'
 const ONBOARDING_PHASES = [
   {
     title: 'Getting Set Up',
-    detail: 'We connect your service areas, estimator calendar, and job pipeline in Arc.',
-    deliverables: ['Service-area ZIP routing', 'Estimator calendar sync', 'Arc pipeline configured'],
+    detail: 'We connect your service areas, supplier accounts, bookkeeping, insurance, and estimator calendar inside Arc.',
+    deliverables: ['Service-area ZIP & marketing routing', 'Arc CRM & calendar sync', 'Supplier, permits & COI stack linked'],
   },
   {
-    title: 'Going Live',
-    detail: 'Homeowner inquiries start flowing in with instant text-back and inspection booking.',
-    deliverables: ['Local search capture live', 'Instant SMS & email follow-up', 'Booked inspections on calendar'],
+    title: 'Going Live (2 Business Days)',
+    detail: 'We get you live inside Arc within 2 business days—your marketing, instant text-back, and inspection booking start running right away.',
+    deliverables: ['Live inside Arc in 2 business days', 'Instant SMS & email follow-up', 'Exclusive inspections on calendar'],
   },
   {
-    title: 'Ongoing Partner Support',
-    detail: 'We keep follow-ups, photo records, and job-cost numbers clean while your crews build.',
-    deliverables: ['Estimate follow-up reminders', 'Address-organized job photos', 'Bid vs. actual job margin'],
+    title: 'Ongoing Operations',
+    detail: 'We run your Xactimate submittals, materials procurement, roll-offs, permitting, financing, and bookkeeping while you run roofs.',
+    deliverables: ['Xactimate & carrier submittals', 'Materials, permits & roll-offs', 'Monthly job-level P&L & compliance'],
   },
 ]
 
@@ -46,12 +47,12 @@ export default function HowItWorksPage() {
             }}
           />
           <div className="relative z-10 mx-auto max-w-[1240px] px-5 md:px-10">
-            <Eyebrow tone="dark">How It Works</Eyebrow>
-            <h1 className="mt-4 max-w-[780px] font-serif text-[clamp(2.25rem,4vw,3.6rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white [text-wrap:balance]">
-              Simple to start. Built to run without you chasing it.
+            <Eyebrow tone="dark">What We Do</Eyebrow>
+            <h1 className="mt-4 max-w-[820px] font-serif text-[clamp(2.25rem,4vw,3.6rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white [text-wrap:balance]">
+              We bring the jobs and run the entire vendor stack.
             </h1>
-            <p className="mt-4 max-w-[58ch] text-[17px] leading-relaxed text-gray-300">
-              You handle the roofs, crews, and closing. We handle the office side behind the scenes.
+            <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-gray-300">
+              Not another software login to babysit. Reboot runs your marketing, Arc CRM, Xactimate, bookkeeping, materials, permits, roll-offs, and compliance—all under one roof.
             </p>
           </div>
         </section>
@@ -64,11 +65,11 @@ export default function HowItWorksPage() {
                 See how your day changes.
               </h2>
             </div>
-            <div className="inline-flex border border-hairline bg-white">
+            <div className="inline-flex overflow-hidden rounded-[6px] border border-hairline bg-white">
               <button
                 type="button"
                 onClick={() => setMode('with')}
-                className={`rounded-none px-4 py-2 text-xs font-medium transition-colors ${
+                className={`px-4 py-2 text-xs font-medium transition-colors ${
                   mode === 'with' ? 'bg-charcoal-950 text-white' : 'text-ink-muted hover:text-ink'
                 }`}
               >
@@ -77,7 +78,7 @@ export default function HowItWorksPage() {
               <button
                 type="button"
                 onClick={() => setMode('alone')}
-                className={`rounded-none px-4 py-2 text-xs font-medium transition-colors ${
+                className={`px-4 py-2 text-xs font-medium transition-colors ${
                   mode === 'alone' ? 'bg-charcoal-950 text-white' : 'text-ink-muted hover:text-ink'
                 }`}
               >
@@ -98,63 +99,136 @@ export default function HowItWorksPage() {
         </Section>
 
         <Section surface="charcoal">
-          <div className="grid gap-10 border-b border-white/15 pb-12 md:grid-cols-2">
-            <div className="border-t border-white/15 pt-6">
-              <h3 className="font-serif text-2xl font-normal text-white">You Handle the Roofs</h3>
-              <ul className="mt-4 space-y-3 border-t border-white/10 pt-4 text-sm text-gray-300">
-                <li>On-roof inspections and closing homeowners</li>
-                <li>Production, crews, materials, and quality work</li>
-                <li>Answering your phone and running your team</li>
-              </ul>
+          <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/15 pb-8">
+            <div>
+              <Eyebrow tone="dark">Strictly Divided</Eyebrow>
+              <h2 className="mt-3 font-serif text-[clamp(1.85rem,3vw,2.6rem)] font-normal text-white">
+                You run the roofs. Reboot runs everything else.
+              </h2>
             </div>
-            <div className="border-t border-white/15 pt-6">
-              <h3 className="font-serif text-2xl font-normal text-white">We Handle the Office Side</h3>
-              <ul className="mt-4 space-y-3 border-t border-white/10 pt-4 text-sm text-gray-300">
-                <li>Bringing in local homeowners looking for a roofer</li>
-                <li>Following up right away and booking inspections</li>
-                <li>Keeping Arc organized and tracking job numbers</li>
-              </ul>
-            </div>
+            <a
+              href="/arc"
+              onClick={(e) => {
+                e.preventDefault()
+                navigate('/arc')
+              }}
+              className="border-b border-plum-light/50 pb-0.5 text-sm font-medium text-plum-light transition-colors hover:border-plum-light hover:text-white"
+            >
+              See your day-to-day inside Arc ›
+            </a>
           </div>
 
-          {/* Interactive 3-step onboarding selector */}
-          <div className="mt-12">
-            <Eyebrow tone="dark">How We Roll Out Together</Eyebrow>
-            <div className="mt-5 flex flex-wrap border border-white/15">
-              {ONBOARDING_PHASES.map((phase, idx) => {
-                const active = idx === phaseIdx
-                return (
-                  <button
-                    key={phase.title}
-                    type="button"
-                    onClick={() => setPhaseIdx(idx)}
-                    className={`flex-1 basis-[200px] border-r border-white/15 px-5 py-3.5 text-left text-sm font-medium transition-colors last:border-r-0 ${
-                      active ? 'bg-white text-charcoal-950' : 'bg-charcoal-950 text-gray-300 hover:text-white'
-                    }`}
-                  >
-                    {phase.title}
-                  </button>
-                )
-              })}
-            </div>
-            <div className="border border-t-0 border-white/15 bg-charcoal-900 p-6 md:p-8">
-              <p className="max-w-[60ch] text-base leading-relaxed text-gray-200">{activePhase.detail}</p>
-              <ul className="mt-5 grid gap-3 border-t border-white/10 pt-5 text-sm text-gray-300 sm:grid-cols-3">
-                {activePhase.deliverables.map((d) => (
-                  <li key={d} className="flex gap-2">
-                    <span className="text-brass" aria-hidden="true">—</span>
-                    <span>{d}</span>
+          <div className="mt-8 grid gap-8 border-b border-white/15 pb-12 md:grid-cols-2">
+            <div className="rounded-[10px] border border-white/12 bg-charcoal-900 p-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-gray-400">
+                Strictly What You Do
+              </div>
+              <h3 className="mt-2 font-serif text-2xl font-normal text-white">Field, Sales &amp; Production</h3>
+              <ul className="mt-4 space-y-2.5 border-t border-white/10 pt-4 text-sm text-gray-300">
+                {DIVISION_OF_LABOR.youRun.map((item) => (
+                  <li key={item} className="flex gap-2.5">
+                    <span className="text-gray-500" aria-hidden="true">—</span>
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
+            <div className="rounded-[10px] border border-plum-light/35 bg-charcoal-900 p-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-plum-light">
+                Everything Reboot Runs
+              </div>
+              <h3 className="mt-2 font-serif text-2xl font-normal text-white">Acquisition, Office &amp; Vendor Stack</h3>
+              <ul className="mt-4 space-y-2.5 border-t border-white/10 pt-4 text-sm text-gray-200">
+                {DIVISION_OF_LABOR.weRun.map((item) => (
+                  <li key={item} className="flex gap-2.5">
+                    <span className="text-plum-light" aria-hidden="true">—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Complete 9-module MSO Vendor Stack Grid — bullets only, fits one desktop screen, swipeable on mobile */}
+          <div className="mt-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <Eyebrow tone="dark">The Entire Vendor Stack</Eyebrow>
+                <h2 className="mt-2 font-serif text-[clamp(1.65rem,2.5vw,2.2rem)] font-normal text-white">
+                  Peace of mind. Zero vendor juggling.
+                </h2>
+              </div>
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-plum-light md:hidden">
+                Swipe cards →
+              </span>
+            </div>
+
+            <div className="-mx-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-3.5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
+              {VENDOR_STACK_MODULES.map((mod) => (
+                <div
+                  key={mod.title}
+                  className="w-[82%] max-w-[310px] shrink-0 snap-center rounded-[10px] border border-white/12 bg-charcoal-900 p-4 md:w-auto md:max-w-none"
+                >
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-plum-light">
+                    {mod.category}
+                  </div>
+                  <h3 className="mt-1 font-serif text-[17px] font-normal text-white">{mod.title}</h3>
+                  {mod.bullets && (
+                    <ul className="mt-2.5 space-y-1.5 border-t border-white/10 pt-2.5 text-[12.5px] leading-snug text-gray-300">
+                      {mod.bullets.map((b) => (
+                        <li key={b} className="flex gap-2">
+                          <span className="text-plum-light" aria-hidden="true">—</span>
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* Bright White Onboarding Section */}
+        <Section id="onboarding" surface="white">
+          <Eyebrow tone="light">Onboarding</Eyebrow>
+          <h2 className="mt-3 font-serif text-[clamp(1.85rem,3vw,2.6rem)] font-normal text-ink">
+            Go live inside Arc within 2 business days.
+          </h2>
+          <div className="mt-6 flex flex-wrap overflow-hidden rounded-t-[8px] border border-hairline">
+            {ONBOARDING_PHASES.map((phase, idx) => {
+              const active = idx === phaseIdx
+              return (
+                <button
+                  key={phase.title}
+                  type="button"
+                  onClick={() => setPhaseIdx(idx)}
+                  className={`flex-1 basis-[200px] border-r border-hairline px-5 py-3.5 text-left text-sm font-medium transition-colors last:border-r-0 ${
+                    active ? 'bg-charcoal-950 text-white' : 'bg-[#F8F8F7] text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {phase.title}
+                </button>
+              )
+            })}
+          </div>
+          <div className="rounded-b-[8px] border border-t-0 border-hairline bg-[#F8F8F7] p-6 md:p-8">
+            <p className="max-w-[64ch] text-base leading-relaxed text-ink">{activePhase.detail}</p>
+            <ul className="mt-5 grid gap-3 border-t border-hairline pt-5 text-sm text-ink-muted sm:grid-cols-3">
+              {activePhase.deliverables.map((d) => (
+                <li key={d} className="flex gap-2">
+                  <span className="text-plum" aria-hidden="true">—</span>
+                  <span>{d}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </Section>
 
         <Section surface="white" className="border-b-0">
           <div className="grid items-start gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <Eyebrow tone="light">Start a Conversation</Eyebrow>
+              <Eyebrow tone="light">Book a Consultation</Eyebrow>
               <h2 className="mt-3.5 font-serif text-3xl font-normal text-ink">
                 Ready to get out of the office?
               </h2>
