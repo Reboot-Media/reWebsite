@@ -26,45 +26,73 @@ function FloatingCalloutPin({ pin, isSelected, onSelect }) {
 
 function SatelliteQuotePreview() {
   return (
-    <div className="flex aspect-[16/10] w-full flex-col justify-between bg-white p-5 text-ink">
-      <div className="flex items-center justify-between border-b border-hairline pb-3">
+    <div className="flex w-full flex-col justify-between bg-white p-4 text-ink sm:aspect-[16/10] sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-subtle">
-            Arc Instant Estimator
+            Arc 3D Satellite Estimator
           </div>
           <div className="text-sm font-semibold text-ink">1409 Post Rd · Kyle, TX 78640</div>
         </div>
         <span className="rounded-full bg-plum-tint px-2.5 py-1 font-mono text-[10px] font-semibold text-plum">
-          SATELLITE LOCKED
+          3D SATELLITE LOCKED
         </span>
       </div>
 
-      <div className="my-3 grid flex-1 grid-cols-12 gap-4">
-        <div className="relative col-span-7 overflow-hidden rounded-[8px] border border-hairline bg-[#1D2420] p-4 text-white">
+      <div className="my-3 grid flex-1 gap-3 sm:grid-cols-12 sm:gap-4">
+        <div className="relative min-h-[170px] overflow-hidden rounded-[8px] border border-hairline bg-[#111917] p-3 text-white sm:col-span-7">
+          {/* 3D Satellite terrain perspective grid */}
           <div
-            className="absolute inset-0 opacity-30"
+            className="absolute inset-0 opacity-35"
             style={{
               backgroundImage:
-                'radial-gradient(rgba(255,255,255,0.25) 1px, transparent 1px)',
-              backgroundSize: '18px 18px',
+                'linear-gradient(to right, rgba(184,156,207,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(184,156,207,0.18) 1px, transparent 1px)',
+              backgroundSize: '26px 26px',
+              transform: 'perspective(500px) rotateX(55deg) scale(1.4)',
+              transformOrigin: 'center bottom',
             }}
           />
-          <svg viewBox="0 0 280 160" className="relative z-10 h-full w-full" aria-hidden="true">
+          <svg viewBox="0 0 320 190" className="relative z-10 h-full w-full" aria-hidden="true">
+            {/* Ground shadow */}
+            <polygon points="56,148 164,174 274,132 184,104" fill="rgba(0,0,0,0.55)" />
+            {/* Left wall & front gable wall */}
+            <polygon points="62,102 62,142 162,168 162,126" fill="#2A2927" stroke="#52524E" strokeWidth="1" />
+            <polygon points="162,126 162,168 258,128 258,88" fill="#1F1E1C" stroke="#52524E" strokeWidth="1" />
+            {/* 3D Main Roof Front-Left Slope */}
             <polygon
-              points="40,120 95,42 185,42 242,118 190,118 175,92 105,92 88,120"
-              fill="rgba(91,58,112,0.35)"
-              stroke="#B89CCF"
-              strokeWidth="2.5"
+              points="54,100 160,126 196,62 108,42"
+              fill="rgba(91,58,112,0.72)"
+              stroke="#D6BFEA"
+              strokeWidth="1.8"
             />
-            <line x1="95" y1="42" x2="185" y2="42" stroke="#FFFFFF" strokeWidth="2" />
-            <line x1="140" y1="42" x2="140" y2="92" stroke="#B89CCF" strokeWidth="1.5" strokeDasharray="4 4" />
+            {/* 3D Main Roof Back-Right Slope */}
+            <polygon
+              points="160,126 264,86 232,46 196,62"
+              fill="rgba(70,43,89,0.85)"
+              stroke="#B89CCF"
+              strokeWidth="1.5"
+            />
+            {/* 3D Dormer / Gable Wing */}
+            <polygon
+              points="116,115 162,126 146,84"
+              fill="#3F2A52"
+              stroke="#E9DDF4"
+              strokeWidth="1.5"
+            />
+            {/* Ridge line highlight */}
+            <line x1="108" y1="42" x2="196" y2="62" stroke="#FFFFFF" strokeWidth="2.4" />
+            <line x1="196" y1="62" x2="232" y2="46" stroke="#FFFFFF" strokeWidth="2" />
+            {/* 3D Measurement Pins */}
+            <circle cx="152" cy="52" r="3.5" fill="#FFFFFF" />
+            <text x="114" y="34" fontSize="9.5" fill="#E9DDF4" fontFamily="monospace">RIDGE 44 FT · 7/12</text>
+            <text x="72" y="88" fontSize="9" fill="#FFFFFF" fontFamily="monospace">1,840 SQ FT</text>
           </svg>
-          <div className="absolute bottom-3 left-3 rounded bg-charcoal-950/85 px-2.5 py-1 font-mono text-[10px] text-gray-200">
-            32.0 SQ · 7/12 PITCH
+          <div className="absolute bottom-2.5 left-3 rounded bg-charcoal-950/90 px-2.5 py-1 font-mono text-[10px] text-gray-200">
+            32.0 SQ · 7/12 PITCH · 3D FACETS
           </div>
         </div>
 
-        <div className="col-span-5 flex flex-col justify-between space-y-2">
+        <div className="flex flex-col justify-between space-y-2 sm:col-span-5">
           <div className="rounded-[8px] border border-hairline bg-[#F8F8F7] p-3">
             <div className="font-mono text-[10px] text-ink-subtle">ARCHITECTURAL SHINGLE</div>
             <div className="mt-1 font-serif text-xl text-ink">$15,800 – $17,400</div>
@@ -90,8 +118,8 @@ function RoofReportPreview() {
     { label: 'Valleys & Eaves', val: '164 ft' },
   ]
   return (
-    <div className="flex aspect-[16/10] w-full flex-col justify-between bg-white p-5 text-ink">
-      <div className="flex items-center justify-between border-b border-hairline pb-3">
+    <div className="flex w-full flex-col justify-between bg-white p-4 text-ink sm:aspect-[16/10] sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-subtle">
             Arc Roof Measurement Report
@@ -103,8 +131,8 @@ function RoofReportPreview() {
         </span>
       </div>
 
-      <div className="my-3 grid flex-1 grid-cols-12 gap-4">
-        <div className="col-span-6 flex items-center justify-center rounded-[8px] border border-hairline bg-[#F8F8F7] p-3">
+      <div className="my-3 grid flex-1 gap-3 sm:grid-cols-12 sm:gap-4">
+        <div className="flex items-center justify-center rounded-[8px] border border-hairline bg-[#F8F8F7] p-3 sm:col-span-6">
           <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden="true">
             <polygon points="30,130 90,35 160,35 215,130" fill="#FFFFFF" stroke="#111827" strokeWidth="1.75" />
             <line x1="90" y1="35" x2="160" y2="35" stroke="#5B3A70" strokeWidth="3" />
@@ -115,7 +143,7 @@ function RoofReportPreview() {
             <text x="148" y="102" fontSize="10" fill="#4B5563" fontFamily="monospace">F2 · 1,820</text>
           </svg>
         </div>
-        <div className="col-span-6 grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-2 gap-2.5 sm:col-span-6">
           {metrics.map((m) => (
             <div key={m.label} className="rounded-[8px] border border-hairline bg-[#F8F8F7] p-3">
               <div className="font-mono text-[10px] uppercase text-ink-subtle">{m.label}</div>
@@ -140,8 +168,8 @@ function ProposalBuilderPreview() {
     { name: 'Best · Standing Seam', price: '$24,900', mo: '$338/mo', active: false },
   ]
   return (
-    <div className="flex aspect-[16/10] w-full flex-col justify-between bg-white p-5 text-ink">
-      <div className="flex items-center justify-between border-b border-hairline pb-3">
+    <div className="flex w-full flex-col justify-between bg-white p-4 text-ink sm:aspect-[16/10] sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
         <div>
           <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-subtle">
             Interactive Homeowner Proposal
@@ -153,7 +181,7 @@ function ProposalBuilderPreview() {
         </span>
       </div>
 
-      <div className="my-3 grid flex-1 grid-cols-3 gap-3">
+      <div className="my-3 grid flex-1 gap-3 sm:grid-cols-3">
         {tiers.map((t) => (
           <div
             key={t.name}
@@ -185,6 +213,68 @@ function ProposalBuilderPreview() {
   )
 }
 
+function OnSiteRecordingPreview() {
+  const clips = [
+    { slope: 'North Slope · 00:42', tag: 'Hail Bruising · 8 hits/sq' },
+    { slope: 'Ridge Cap & Flashing', tag: 'Lifted Boot · Replace' },
+    { slope: 'Post-Install Walkthrough', tag: 'Final QC Verified' },
+  ]
+  return (
+    <div className="flex w-full flex-col justify-between bg-white p-4 text-ink sm:aspect-[16/10] sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-3">
+        <div>
+          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-subtle">
+            Arc On-Site Recording &amp; Job Photos
+          </div>
+          <div className="text-sm font-semibold text-ink">Rachel Alvarez · 1409 Post Rd, Kyle TX</div>
+        </div>
+        <span className="rounded-full bg-plum-tint px-2.5 py-1 font-mono text-[10px] font-semibold text-plum">
+          18 PHOTOS · 2 VIDEOS
+        </span>
+      </div>
+
+      <div className="my-3 grid flex-1 gap-3 sm:grid-cols-12 sm:gap-4">
+        <div className="grid grid-rows-3 gap-2 sm:col-span-7">
+          {clips.map((c) => (
+            <div
+              key={c.slope}
+              className="flex items-center justify-between rounded-[8px] border border-hairline bg-[#F8F8F7] px-3 py-2"
+            >
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-charcoal-950 font-mono text-[10px] text-white">
+                  ▶
+                </span>
+                <div>
+                  <div className="text-xs font-semibold text-ink">{c.slope}</div>
+                  <div className="font-mono text-[10px] text-ink-subtle">{c.tag}</div>
+                </div>
+              </div>
+              <span className="shrink-0 rounded border border-plum/25 bg-white px-2 py-0.5 font-mono text-[9.5px] text-plum">
+                TAGGED
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex flex-col justify-between rounded-[8px] border border-hairline bg-[#F8F8F7] p-3.5 sm:col-span-5">
+          <div>
+            <div className="font-mono text-[10px] uppercase text-plum">Auto-Structured Scope</div>
+            <ul className="mt-2 space-y-1.5 text-[11.5px] text-ink">
+              <li>— Full tear-off &amp; synthetic felt</li>
+              <li>— Replace 3 pipe boots + flashing</li>
+              <li>— Ice &amp; water in north valley</li>
+              <li>— Crew QC checklist armed</li>
+            </ul>
+          </div>
+          <div className="rounded bg-charcoal-950 px-3 py-2 text-center font-mono text-[10px] text-white">
+            Export Adjuster &amp; Crew Packet →
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function ArcPreviewSurface({ step, activePin, onSelectPin, onImageError }) {
   const callouts = step.callouts || []
   if (step.uiPreview === 'satellite') {
@@ -205,6 +295,13 @@ function ArcPreviewSurface({ step, activePin, onSelectPin, onImageError }) {
     return (
       <div className="overflow-hidden rounded-[12px] border border-black/10 bg-white shadow-[0_24px_60px_-16px_rgba(17,24,39,0.22)]">
         <ProposalBuilderPreview />
+      </div>
+    )
+  }
+  if (step.uiPreview === 'recording') {
+    return (
+      <div className="overflow-hidden rounded-[12px] border border-black/10 bg-white shadow-[0_24px_60px_-16px_rgba(17,24,39,0.22)]">
+        <OnSiteRecordingPreview />
       </div>
     )
   }

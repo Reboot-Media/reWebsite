@@ -319,6 +319,31 @@ export const ARC_WORKFLOW_STEPS = [
     ],
   },
   {
+    pill: 'On-Site Recording',
+    label: 'On-Site Recording',
+    eyebrow: 'Field Walkthroughs & Photos',
+    uiPreview: 'recording',
+    title: 'Walk the roof. Arc structures the job.',
+    desc: 'Record walkthrough videos and jobsite photos right from the roof—Arc automatically organizes every clip by address, tags damage, and structures the scope for your crew and adjuster.',
+    callouts: [
+      {
+        num: 1,
+        label: 'Address-Tagged Photo & Video Feed',
+        detail: 'Every inspection photo and roof walkthrough clip stays pinned to the homeowner property record.',
+      },
+      {
+        num: 2,
+        label: 'AI Damage & Scope Structuring',
+        detail: 'Turns field voice notes and roof walk footage into organized slope-by-slope repair checklists.',
+      },
+      {
+        num: 3,
+        label: 'Instant Adjuster & Crew Packets',
+        detail: 'Share clean before, during, and final QC documentation with homeowners, carriers, and crews.',
+      },
+    ],
+  },
+  {
     pill: 'Calendar & Paxton',
     label: 'Calendar & Paxton',
     eyebrow: 'Dispatch & Paxton AI',

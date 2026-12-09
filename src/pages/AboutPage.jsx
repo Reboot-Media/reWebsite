@@ -16,8 +16,20 @@ export default function AboutPage() {
     <div className="min-h-screen bg-white font-sans text-ink antialiased">
       <SiteHeader />
       <main>
-        <section className="border-b border-white/10 bg-charcoal-950 py-20 text-gray-50 md:py-28">
-          <div className="mx-auto max-w-[1240px] px-5 md:px-10">
+        <section className="relative overflow-hidden border-b border-white/10 bg-charcoal-950 py-20 text-gray-50 md:py-28">
+          <img
+            src="/media/hero-about.jpg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45"
+          />
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background: 'linear-gradient(180deg, rgba(20,20,19,0.55) 0%, rgba(20,20,19,0.88) 100%)',
+            }}
+          />
+          <div className="relative z-10 mx-auto max-w-[1240px] px-5 md:px-10">
             <Eyebrow tone="dark">About Reboot Partners</Eyebrow>
             <h1 className="mt-4 max-w-[820px] font-serif text-[clamp(2.25rem,4vw,3.6rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white [text-wrap:balance]">
               A full-service Roofer MSO—not another software login.

@@ -101,26 +101,28 @@ export default function App() {
           </div>
         </Section>
 
-        {/* Soft 40/60 Split Photo + Bid-vs-Actual Cards */}
+        {/* Soft 40/60 Split Arc Money Dashboard + Bid-vs-Actual Cards */}
         <Section id="ledger" surface="white">
-          <div className="grid items-stretch gap-12 lg:grid-cols-12">
-            <div className="relative min-h-[360px] overflow-hidden rounded-[10px] bg-charcoal-950 lg:col-span-5">
-              <img
-                src={SITE_CONFIG.heroPoster}
-                alt="Residential roofing crew at dusk"
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute bottom-6 left-6 rounded-[6px] border border-white/50 bg-charcoal-950/80 px-5 py-4 text-white">
-                <div className="font-serif text-4xl font-normal leading-none">
-                  {BID_VS_COST_LEDGER.statCallout}
-                </div>
-                <div className="mt-1.5 font-mono text-[10px] tracking-[0.16em] text-gray-300">
-                  {BID_VS_COST_LEDGER.statLabel}
-                </div>
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="flex flex-col justify-center rounded-[12px] border border-hairline bg-[#F4F3F1] p-4 sm:p-5 lg:col-span-6">
+              <div className="overflow-hidden rounded-[10px] border border-black/10 bg-white shadow-[0_24px_60px_-16px_rgba(17,24,39,0.22)]">
+                <img
+                  src="/media/arc-margin.webp"
+                  alt="Arc Money & Job Costing dashboard showing bid vs. actual job margins"
+                  className="block aspect-[16/10] w-full object-cover object-top"
+                />
+              </div>
+              <div className="mt-3.5 flex items-center justify-between px-1">
+                <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-subtle">
+                  Arc · Money &amp; Job Costing
+                </span>
+                <span className="rounded-full bg-plum-tint px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-plum">
+                  {BID_VS_COST_LEDGER.statCallout} · {BID_VS_COST_LEDGER.statLabel}
+                </span>
               </div>
             </div>
 
-            <div className="flex flex-col justify-center lg:col-span-7">
+            <div className="flex flex-col justify-center lg:col-span-6">
               <Eyebrow tone="light">See What Every Roof Makes</Eyebrow>
               <h2 className="mt-3.5 font-serif text-[clamp(1.85rem,3vw,2.6rem)] font-normal leading-[1.12] tracking-[-0.02em] text-ink">
                 Bid vs. actual job cost, in plain numbers.

@@ -149,22 +149,32 @@ export default function HowItWorksPage() {
             </div>
           </div>
 
-          {/* Complete 9-module MSO Vendor Stack Grid */}
-          <div className="mt-12">
-            <Eyebrow tone="dark">The Entire Vendor Stack</Eyebrow>
-            <h2 className="mt-3 font-serif text-[clamp(1.85rem,3vw,2.5rem)] font-normal text-white">
-              Peace of mind. Zero vendor juggling.
-            </h2>
-            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {/* Complete 9-module MSO Vendor Stack Grid — bullets only, fits one desktop screen, swipeable on mobile */}
+          <div className="mt-10">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <Eyebrow tone="dark">The Entire Vendor Stack</Eyebrow>
+                <h2 className="mt-2 font-serif text-[clamp(1.65rem,2.5vw,2.2rem)] font-normal text-white">
+                  Peace of mind. Zero vendor juggling.
+                </h2>
+              </div>
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-plum-light md:hidden">
+                Swipe cards →
+              </span>
+            </div>
+
+            <div className="-mx-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:gap-3.5 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
               {VENDOR_STACK_MODULES.map((mod) => (
-                <div key={mod.title} className="rounded-[10px] border border-white/12 bg-charcoal-900 p-6">
-                  <div className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-plum-light">
+                <div
+                  key={mod.title}
+                  className="w-[82%] max-w-[310px] shrink-0 snap-center rounded-[10px] border border-white/12 bg-charcoal-900 p-4 md:w-auto md:max-w-none"
+                >
+                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-plum-light">
                     {mod.category}
                   </div>
-                  <h3 className="mt-2 font-serif text-xl font-normal text-white">{mod.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-gray-300">{mod.desc}</p>
+                  <h3 className="mt-1 font-serif text-[17px] font-normal text-white">{mod.title}</h3>
                   {mod.bullets && (
-                    <ul className="mt-4 space-y-1.5 border-t border-white/10 pt-3.5 text-[13px] text-gray-300">
+                    <ul className="mt-2.5 space-y-1.5 border-t border-white/10 pt-2.5 text-[12.5px] leading-snug text-gray-300">
                       {mod.bullets.map((b) => (
                         <li key={b} className="flex gap-2">
                           <span className="text-plum-light" aria-hidden="true">—</span>
