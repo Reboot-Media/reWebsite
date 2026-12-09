@@ -189,7 +189,7 @@ export default function PartnerFitForm({ onSuccess }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="overflow-hidden rounded-[10px] border border-hairline bg-white"
+      className="overflow-hidden rounded-[10px] border border-hairline bg-white shadow-[0_14px_40px_-12px_rgba(20,20,19,0.14)]"
       noValidate
     >
       {/* Thin 2px plum hairline progress bar */}
