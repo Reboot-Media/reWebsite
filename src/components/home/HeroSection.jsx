@@ -30,7 +30,7 @@ export default function HeroSection() {
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <video
             ref={videoRef}
-            className="animate-kenburns h-full w-full object-cover"
+            className="h-full w-full object-cover"
             autoPlay
             muted
             loop
