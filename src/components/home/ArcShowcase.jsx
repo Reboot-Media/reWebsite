@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { ARC_WORKFLOW_STEPS } from '../../data/rebootContent'
+import { navigate } from '../../navigate'
 import { Button, Eyebrow } from '../ui/Primitives'
 
 function CalendarPreview() {
@@ -121,49 +122,27 @@ function StepPreviewBody({ item }) {
 }
 
 function FloatingCalloutPin({ pin, isSelected, onSelect }) {
-  const isLeftCard = pin.align === 'right'
-  const cardPosClass = isLeftCard
-    ? 'right-full mr-3 -translate-y-1/2'
-    : 'left-full ml-3 -translate-y-1/2'
-
   return (
-    <div
-      className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
+    <button
+      type="button"
+      onClick={() => onSelect(pin.num)}
+      onMouseEnter={() => onSelect(pin.num)}
+      aria-label={`Pointout ${pin.num}: ${pin.label}`}
+      aria-pressed={isSelected}
       style={{ left: `${pin.x}%`, top: `${pin.y}%` }}
+      className={`absolute z-10 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white font-mono text-[11px] font-semibold shadow-[0_6px_18px_rgba(17,24,39,0.35)] transition-transform duration-150 ${
+        isSelected
+          ? 'scale-110 bg-plum text-white'
+          : 'bg-charcoal-950 text-white hover:scale-105 hover:bg-plum'
+      }`}
     >
-      <button
-        type="button"
-        onClick={() => onSelect(pin.num)}
-        onMouseEnter={() => onSelect(pin.num)}
-        aria-label={`Pointout ${pin.num}: ${pin.label}`}
-        aria-pressed={isSelected}
-        className={`flex h-7 w-7 items-center justify-center rounded-full border-2 border-white font-mono text-[11px] font-semibold shadow-[0_6px_18px_rgba(17,24,39,0.35)] transition-transform duration-150 ${
-          isSelected
-            ? 'scale-110 bg-plum text-white'
-            : 'bg-charcoal-950 text-white hover:scale-105 hover:bg-plum'
-        }`}
-      >
-        {pin.num}
-      </button>
-
-      {isSelected && (
-        <div
-          className={`pointer-events-none absolute top-1/2 hidden w-[230px] rounded-[8px] border border-white/15 bg-charcoal-950/95 px-3.5 py-2.5 text-left text-white shadow-xl lg:block ${cardPosClass}`}
-        >
-          <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-plum-light">
-            <span>0{pin.num}</span>
-            <span className="h-px flex-1 bg-white/15" aria-hidden="true" />
-          </div>
-          <div className="mt-1 text-xs font-medium text-white">{pin.label}</div>
-          <p className="mt-0.5 text-[11.5px] leading-snug text-gray-300">{pin.detail}</p>
-        </div>
-      )}
-    </div>
+      {pin.num}
+    </button>
   )
 }
 
 /**
- * Animated snake-progress 4-tab workflow showcase with floating Arc screenshots and callout pins.
+ * Roofr-inspired pill-tabbed 2-column Arc product showcase with crisp 2x floating screenshots and pointouts.
  */
 export default function ArcShowcase() {
   const [activeIdx, setActiveIdx] = useState(0)
@@ -179,7 +158,7 @@ export default function ArcShowcase() {
     const timer = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % ARC_WORKFLOW_STEPS.length)
       setActivePin(1)
-    }, 4800)
+    }, 5200)
     return () => clearInterval(timer)
   }, [paused])
 
@@ -204,117 +183,125 @@ export default function ArcShowcase() {
     setMissingMedia((prev) => ({ ...prev, [src]: true }))
   }
 
-  const progressPct = ((activeIdx + 1) / ARC_WORKFLOW_STEPS.length) * 100
-
   return (
-    <div className="mt-10">
-      {/* Single-row 4-tab strip + animated snake progress line */}
-      <div className="overflow-hidden rounded-[8px] border border-hairline bg-white">
-        <div className="flex flex-wrap" role="tablist" aria-label="Workflow steps">
-          {ARC_WORKFLOW_STEPS.map((item, idx) => {
-            const isActive = idx === activeIdx
-            return (
-              <button
-                key={item.label}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => selectTab(idx)}
-                className={`flex-1 basis-[180px] border-r border-hairline px-5 py-3.5 text-left text-[13.5px] font-medium transition-colors last:border-r-0 ${
-                  isActive
-                    ? 'bg-charcoal-950 text-white'
-                    : 'bg-white text-ink-muted hover:text-ink'
-                }`}
-              >
-                {item.label}
-              </button>
-            )
-          })}
-        </div>
-        <div className="h-[2px] w-full bg-hairline">
-          <div
-            className="h-full bg-brass transition-all duration-500 ease-out"
-            style={{ width: `${progressPct}%` }}
-          />
-        </div>
+    <div className="mt-8">
+      {/* Centered Roofr-style pill tabs */}
+      <div className="flex flex-wrap items-center justify-center gap-2.5" role="tablist" aria-label="Arc platform views">
+        {ARC_WORKFLOW_STEPS.map((item, idx) => {
+          const isActive = idx === activeIdx
+          return (
+            <button
+              key={item.label}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => selectTab(idx)}
+              className={`rounded-full border px-5 py-2.5 text-[13.5px] font-medium transition-colors ${
+                isActive
+                  ? 'border-charcoal-950 bg-charcoal-950 text-white'
+                  : 'border-hairline bg-white text-ink hover:border-charcoal-950/40'
+              }`}
+            >
+              {item.pill || item.label}
+            </button>
+          )
+        })}
       </div>
 
-      {/* Elevated floating Arc UI screenshot + architectural callout pins */}
+      {/* Roofr-style 2-column split: copy + interactive pointouts on left, crisp floating screenshot on right */}
       {showScreenshot ? (
-        <div className="mt-6 overflow-hidden rounded-[12px] border border-hairline bg-[#F4F3F1]">
-          <div className="p-4 sm:p-8 lg:p-12">
-            <div className="relative mx-auto max-w-[1040px]">
-              <div className="overflow-hidden rounded-[10px] border border-black/10 bg-white shadow-[0_32px_80px_-20px_rgba(17,24,39,0.28),0_8px_24px_-8px_rgba(17,24,39,0.12)]">
-                <img
-                  key={current.image}
-                  src={current.image}
-                  alt={current.title}
-                  onError={() => markMissing(current.image)}
-                  className="block aspect-[16/10] w-full object-cover object-top"
-                />
-              </div>
-
-              {callouts.map((pin) => (
-                <FloatingCalloutPin
-                  key={`${current.label}-${pin.num}`}
-                  pin={pin}
-                  isSelected={activePin === pin.num}
-                  onSelect={selectPin}
-                />
-              ))}
-            </div>
-
-            {/* Structured 3-column callout legend strip for both desktop and mobile */}
-            {callouts.length > 0 && (
-              <div className="mx-auto mt-8 grid max-w-[1040px] gap-3 sm:grid-cols-3">
-                {callouts.map((pin) => {
-                  const isSelected = activePin === pin.num
-                  return (
-                    <button
-                      key={`legend-${current.label}-${pin.num}`}
-                      type="button"
-                      onClick={() => selectPin(pin.num)}
-                      className={`rounded-[8px] border p-4 text-left transition-all ${
-                        isSelected
-                          ? 'border-plum/40 bg-white shadow-[0_10px_28px_-10px_rgba(17,24,39,0.16)]'
-                          : 'border-hairline bg-white/75 hover:border-black/20 hover:bg-white'
-                      }`}
-                    >
-                      <div className="flex items-center gap-2.5">
-                        <span
-                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-semibold ${
-                            isSelected
-                              ? 'bg-plum text-white'
-                              : 'bg-charcoal-950 text-white'
-                          }`}
-                        >
-                          {pin.num}
-                        </span>
-                        <span className="text-[13px] font-semibold text-ink">{pin.label}</span>
-                      </div>
-                      <p className="mt-2 text-xs leading-relaxed text-ink-muted">{pin.detail}</p>
-                    </button>
-                  )
-                })}
-              </div>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-end justify-between gap-6 border-t border-hairline bg-white px-6 py-5 md:px-8">
-            <div>
+        <div className="mt-8 rounded-[14px] border border-hairline bg-[#F4F3F1] p-6 sm:p-10 lg:p-12">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
               <Eyebrow tone="light">{current.eyebrow}</Eyebrow>
-              <h3 className="mt-2 font-serif text-2xl font-normal text-ink">{current.title}</h3>
-              <p className="mt-1.5 max-w-[64ch] text-sm leading-relaxed text-ink-muted">
-                {current.desc}
-              </p>
+              <h3 className="mt-3 font-serif text-[clamp(1.75rem,2.6vw,2.35rem)] font-normal leading-[1.12] tracking-[-0.02em] text-ink">
+                {current.title}
+              </h3>
+              <p className="mt-3.5 text-[15px] leading-relaxed text-ink-muted">{current.desc}</p>
+              {current.secondary && (
+                <p className="mt-3 text-[14.5px] leading-relaxed text-ink-muted">{current.secondary}</p>
+              )}
+
+              {callouts.length > 0 && (
+                <div className="mt-6 space-y-2.5">
+                  {callouts.map((pin) => {
+                    const isSelected = activePin === pin.num
+                    return (
+                      <button
+                        key={`legend-${current.label}-${pin.num}`}
+                        type="button"
+                        onClick={() => selectPin(pin.num)}
+                        className={`w-full rounded-[8px] border p-3.5 text-left transition-all ${
+                          isSelected
+                            ? 'border-plum/45 bg-white shadow-[0_10px_28px_-12px_rgba(17,24,39,0.18)]'
+                            : 'border-hairline bg-white/70 hover:border-black/20 hover:bg-white'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[10px] font-semibold ${
+                              isSelected ? 'bg-plum text-white' : 'bg-charcoal-950 text-white'
+                            }`}
+                          >
+                            {pin.num}
+                          </span>
+                          <span className="text-[13px] font-semibold text-ink">{pin.label}</span>
+                        </div>
+                        <p className="mt-1.5 pl-7 text-xs leading-relaxed text-ink-muted">{pin.detail}</p>
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
+
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <Button
+                  type="button"
+                  variant="primary"
+                  onClick={() => navigate('/#inquiry')}
+                  className="px-5 py-2.5 text-[13.5px]"
+                >
+                  Book a Consultation
+                </Button>
+                <a
+                  href="/what-we-do"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    navigate('/what-we-do')
+                  }}
+                  className="text-[13.5px] font-medium text-ink transition-colors hover:text-plum"
+                >
+                  See full vendor stack →
+                </a>
+              </div>
             </div>
-            <Button type="button" variant="outline" onClick={nextStep} className="shrink-0 px-4 py-2 text-[13px]">
-              Next step ›
-            </Button>
+
+            <div className="lg:col-span-7">
+              <div className="relative">
+                <div className="overflow-hidden rounded-[12px] border border-black/10 bg-white shadow-[0_28px_72px_-18px_rgba(17,24,39,0.26),0_8px_20px_-8px_rgba(17,24,39,0.12)]">
+                  <img
+                    key={current.image}
+                    src={current.image}
+                    alt={current.title}
+                    onError={() => markMissing(current.image)}
+                    className="block aspect-[16/10] w-full object-cover object-top"
+                  />
+                </div>
+
+                {callouts.map((pin) => (
+                  <FloatingCalloutPin
+                    key={`${current.label}-${pin.num}`}
+                    pin={pin}
+                    isSelected={activePin === pin.num}
+                    onSelect={selectPin}
+                  />
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       ) : (
-        <div className="mt-6 flex min-h-[360px] flex-col justify-between overflow-hidden rounded-[10px] border border-hairline bg-charcoal-950 p-6 text-gray-50 md:p-10">
+        <div className="mt-8 flex min-h-[360px] flex-col justify-between overflow-hidden rounded-[10px] border border-hairline bg-charcoal-950 p-6 text-gray-50 md:p-10">
           <div>
             <Eyebrow tone="dark">{current.eyebrow}</Eyebrow>
             <h3 className="mt-3 font-serif text-[26px] font-normal text-white md:text-[30px]">

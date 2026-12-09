@@ -96,10 +96,10 @@ export default function HeroSection() {
           aria-hidden="true"
         />
         <p
-          className="animate-cinema-reveal mt-4 max-w-[46ch] text-sm leading-relaxed tracking-[0.02em] text-gray-200/95 drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] md:text-[15.5px]"
+          className="animate-cinema-reveal mt-4 max-w-[54ch] text-sm leading-relaxed tracking-[0.02em] text-gray-200/95 drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)] md:text-[15.5px]"
           style={{ animationDelay: '480ms' }}
         >
-          Growth and back-office partner for residential roofing companies.
+          Consistent retail and insurance jobs, full back-office operations, and the entire vendor stack—under one partner.
         </p>
       </div>
 

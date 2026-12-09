@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { SITE_CONFIG } from './config/site'
-import { ALL_IN_ONE_FEATURES, BID_VS_COST_LEDGER, HOMEPAGE_FAQS, PLATFORM_CAPABILITIES } from './data/rebootContent'
+import { ALL_IN_ONE_FEATURES, BID_VS_COST_LEDGER, DIVISION_OF_LABOR, HOMEPAGE_FAQS, PLATFORM_CAPABILITIES } from './data/rebootContent'
 import { navigate } from './navigate'
 import { captureAttribution } from './roofers/tracking'
 import HeroSection from './components/home/HeroSection'
@@ -42,6 +42,64 @@ export default function App() {
         </div>
 
         <VslSection />
+
+        {/* MSO Division of Labor: You Run the Roofs vs. We Run Everything Else */}
+        <Section id="mso-model" surface="charcoal">
+          <div className="flex flex-wrap items-end justify-between gap-6 pb-8">
+            <div>
+              <Eyebrow tone="dark">Full-Service Roofer MSO</Eyebrow>
+              <h2 className="mt-3.5 max-w-[740px] font-serif text-[clamp(1.85rem,3vw,2.75rem)] font-normal leading-[1.12] tracking-[-0.02em] text-white [text-wrap:balance]">
+                You run the roofs. We run everything else.
+              </h2>
+            </div>
+            <a
+              href="/what-we-do"
+              onClick={(e) => {
+                e.preventDefault()
+                navigate('/what-we-do')
+              }}
+              className="border-b border-white/30 pb-0.5 text-sm font-medium text-gray-200 transition-colors hover:border-white hover:text-white"
+            >
+              See full vendor stack ›
+            </a>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="rounded-[10px] border border-white/12 bg-charcoal-900 p-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-gray-400">
+                Strictly What You Do
+              </div>
+              <h3 className="mt-2 font-serif text-2xl font-normal text-white">
+                Roofing, Crews &amp; Closing
+              </h3>
+              <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-[14px] text-gray-300">
+                {DIVISION_OF_LABOR.youRun.map((item) => (
+                  <li key={item} className="flex gap-2.5">
+                    <span className="text-gray-500" aria-hidden="true">—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-[10px] border border-plum-light/35 bg-charcoal-900 p-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-plum-light">
+                Everything Reboot Runs
+              </div>
+              <h3 className="mt-2 font-serif text-2xl font-normal text-white">
+                Jobs, Arc &amp; The Entire Vendor Stack
+              </h3>
+              <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-[14px] text-gray-200">
+                {DIVISION_OF_LABOR.weRun.map((item) => (
+                  <li key={item} className="flex gap-2.5">
+                    <span className="text-plum-light" aria-hidden="true">—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Section>
 
         {/* Soft 40/60 Split Photo + Bid-vs-Actual Cards */}
         <Section id="ledger" surface="white">
@@ -92,25 +150,37 @@ export default function App() {
           </div>
         </Section>
 
-        {/* Dark Charcoal 6 Distinct Capability Cards */}
+        {/* Dark Charcoal 6 Distinct MSO Stack Cards */}
         <Section id="what-we-do" surface="charcoal">
           <div className="flex flex-wrap items-end justify-between gap-6 pb-8">
             <div>
-              <Eyebrow tone="dark">All-In-One Roofing Platform</Eyebrow>
-              <h2 className="mt-3.5 max-w-[680px] font-serif text-[clamp(1.85rem,3vw,2.75rem)] font-normal leading-[1.12] tracking-[-0.02em] text-white [text-wrap:balance]">
-                Every piece of the roofing back office. In one system.
+              <Eyebrow tone="dark">One MSO · One Vendor Stack</Eyebrow>
+              <h2 className="mt-3.5 max-w-[700px] font-serif text-[clamp(1.85rem,3vw,2.75rem)] font-normal leading-[1.12] tracking-[-0.02em] text-white [text-wrap:balance]">
+                Every piece of the roofing business. Run under one roof.
               </h2>
             </div>
-            <a
-              href="/platform"
-              onClick={(e) => {
-                e.preventDefault()
-                navigate('/platform')
-              }}
-              className="border-b border-white/30 pb-0.5 text-sm font-medium text-gray-200 transition-colors hover:border-white hover:text-white"
-            >
-              Explore full platform ›
-            </a>
+            <div className="flex flex-wrap items-center gap-6">
+              <a
+                href="/what-we-do"
+                onClick={(e) => {
+                  e.preventDefault()
+                  navigate('/what-we-do')
+                }}
+                className="border-b border-white/30 pb-0.5 text-sm font-medium text-gray-200 transition-colors hover:border-white hover:text-white"
+              >
+                What we run ›
+              </a>
+              <a
+                href="/arc"
+                onClick={(e) => {
+                  e.preventDefault()
+                  navigate('/arc')
+                }}
+                className="border-b border-plum-light/50 pb-0.5 text-sm font-medium text-plum-light transition-colors hover:border-plum-light hover:text-white"
+              >
+                Tour Arc ›
+              </a>
+            </div>
           </div>
 
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

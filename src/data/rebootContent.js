@@ -1,10 +1,14 @@
 export const PLATFORM_CAPABILITIES = [
-  'Homeowner Leads',
-  'Instant Follow-Up',
-  'Job Pipeline',
-  'Field Photos',
-  'Fast Estimates',
-  'Job Costing',
+  'Consistent Homeowner Jobs',
+  'Ads & Local Search',
+  'Arc CRM & Paxton AI',
+  'Xactimate & Insurance Submittals',
+  'Bookkeeping & Accounting',
+  'Materials Procurement',
+  'Payment Processing & Financing',
+  'Permitting & HOAs',
+  'Roll-Off Dumpsters',
+  'Sub COIs & Compliance',
 ]
 
 export const BID_VS_COST_LEDGER = {
@@ -13,69 +17,142 @@ export const BID_VS_COST_LEDGER = {
   rows: [
     { value: '$18,400', label: 'HOMEOWNER BID' },
     { value: '$11,220', label: 'MATERIALS & CREW COST' },
-    { value: '$7,180 · 39% Margin', label: 'NET JOB PROFIT (BOOKKEEPING SYNC AS VALIDATED)' },
-    { value: 'Booked straight onto your estimator calendar', label: 'WHAT CHANGES ON DAY ONE' },
+    { value: '$7,180 · 39% Margin', label: 'NET JOB PROFIT (BOOKKEEPING & JOB COSTING)' },
+    { value: 'Consistent jobs + full back office', label: 'WHAT CHANGES ON DAY ONE' },
   ],
 }
 
 export const ALL_IN_ONE_FEATURES = [
   {
-    title: 'Leads & Instant Follow-Up',
-    subtitle: 'Captures & books homeowners',
+    title: 'Consistent Retail & Insurance Jobs',
+    subtitle: 'We bring you the work',
     bullets: [
-      'Local homeowner search capture',
-      'Instant text back & calendar booking',
+      'Google Ads, LSA, local search & storm capture',
+      'Exclusive homeowner inspections on your calendar',
     ],
   },
   {
-    title: 'Roofing CRM & Pipeline',
-    subtitle: 'Every job tracked start to finish',
+    title: 'Arc CRM + Paxton AI',
+    subtitle: 'Your day-to-day command hub',
     bullets: [
-      'Every lead, quote & job in one board',
-      'Automatic estimate follow-ups',
+      'Instant text-back, pipeline, & Rain-Guard dispatch',
+      'Address-organized jobsite photos & records',
     ],
   },
   {
-    title: 'Jobsite Photos & Records',
-    subtitle: 'Field documentation by address',
+    title: 'Xactimate & Insurance Submittals',
+    subtitle: 'Carrier paperwork handled',
     bullets: [
-      'Photos organized by property address',
-      'Inspection & crew checklists',
+      'Clean Xactimate scopes & supplement packets',
+      'Adjuster documentation & carrier follow-ups',
     ],
   },
   {
-    title: 'Fast Quotes & Proposals',
-    subtitle: 'Clear homeowner estimates',
+    title: 'Bookkeeping, Accounting & Financing',
+    subtitle: 'Numbers & cashflow managed',
     bullets: [
-      'Clean roof estimates & digital sign-off',
-      'Open-quote follow-up reminders',
+      'Bookkeeping, job-level P&L & accounting compliance',
+      'Payment processing & homeowner consumer financing',
     ],
   },
   {
-    title: 'Job Costing & Margin %',
-    subtitle: 'Bid vs. actual job profit',
+    title: 'Materials, Permits & Roll-Offs',
+    subtitle: 'Production logistics coordinated',
     bullets: [
-      'Bid vs. actual material & crew costs',
-      'Bookkeeping sync (as validated)',
+      'Materials procurement tied directly to your vendor',
+      'Permitting, HOA packets & waste roll-off dumpsters',
     ],
   },
   {
-    title: 'Territory & Storm Readiness',
-    subtitle: 'Built for local market coverage',
+    title: 'Commercial Insurance & Sub COIs',
+    subtitle: 'Compliance without headaches',
     bullets: [
-      'Service-area ZIP routing & local search',
-      'Storm prospecting (as validated)',
+      'Subcontractor COI tracking & expiration alerts',
+      'Audit-ready commercial insurance & job files',
     ],
+  },
+]
+
+export const DIVISION_OF_LABOR = {
+  youRun: [
+    'Climb roofs and inspect damage',
+    'Walk roofs with field adjusters',
+    'Meet homeowners and close jobs',
+    'Manage sales reps in the field',
+    'Hire, supervise, and pay install crews',
+    'Oversee physical material drops & municipal walkthroughs',
+    'Own fleet, OSHA compliance, and workmanship warranties',
+  ],
+  weRun: [
+    'Bring consistent retail & insurance jobs (ads + local search)',
+    'Instant homeowner text-back & estimator calendar booking',
+    'Run Arc CRM + Paxton AI across every lead and active job',
+    'Prepare Xactimate scopes & insurance submittals',
+    'Handle bookkeeping, job costing & accounting compliance',
+    'Run payment processing & homeowner consumer financing',
+    'Coordinate materials procurement (tied to your vendor)',
+    'Manage permitting, HOA approvals & waste roll-off dumpsters',
+    'Track commercial insurance & subcontractor COIs',
+  ],
+}
+
+export const VENDOR_STACK_MODULES = [
+  {
+    category: 'Growth & Acquisition',
+    title: 'Paid Ads & Local Search',
+    desc: 'We fund and run your Google Ads, Local Services Ads, and local visibility so retail and storm homeowners book straight onto your calendar.',
+  },
+  {
+    category: 'Operating System',
+    title: 'Arc CRM & Paxton AI',
+    desc: 'Your single workspace for pipeline tracking, instant SMS follow-up, weather-guarded dispatch, and job-by-job profit guardrails.',
+  },
+  {
+    category: 'Insurance Ops',
+    title: 'Xactimate & Carrier Submittals',
+    desc: 'Accurate scopes, photo packets, and carrier submittals prepared for your team so field adjusters and supplements move faster.',
+  },
+  {
+    category: 'Finance & Compliance',
+    title: 'Bookkeeping & Accounting',
+    desc: 'Every material PO, crew draw, and job margin reconciled cleanly—keeping your books and accounting compliance audit-ready.',
+  },
+  {
+    category: 'Cashflow & Checkout',
+    title: 'Payments & Consumer Financing',
+    desc: 'Card/ACH payment processing and homeowner financing options built right into your proposals so retail jobs close on the spot.',
+  },
+  {
+    category: 'Supply Chain',
+    title: 'Materials Procurement',
+    desc: 'Purchase orders and material deliveries coordinated directly with your preferred supplier—tied straight to each job budget.',
+  },
+  {
+    category: 'City & HOA',
+    title: 'Permitting & HOA Packets',
+    desc: 'We pull permits, submit HOA architectural packets, and keep municipal approvals on track before your crew steps on site.',
+  },
+  {
+    category: 'Jobsite Logistics',
+    title: 'Waste Roll-Off Dumpsters',
+    desc: 'Scheduled roll-off delivery and haul-away timed to your install calendar so driveways stay clear and jobs finish on time.',
+  },
+  {
+    category: 'Risk & Coverage',
+    title: 'Commercial Insurance & Sub COIs',
+    desc: 'Active subcontractor certificates of insurance and commercial policy records tracked before any crew climbs a roof.',
   },
 ]
 
 export const ARC_WORKFLOW_STEPS = [
   {
+    pill: 'Arc CRM & Pipeline',
     label: 'New Homeowner Reaches Out',
-    eyebrow: 'New Lead',
+    eyebrow: 'Pipeline & Margin',
     image: '/media/arc-lead.webp',
-    title: 'Homeowner Asks for a Roof Quote',
-    desc: 'A homeowner searches for a roofer in your area. Their details land straight in Arc with their address, roof specs, and margin target—no manual typing.',
+    title: 'Manage every job from one board.',
+    desc: 'Every retail and insurance homeowner inquiry lands straight in Arc with square footage, roof pitch, and projected margin—no manual spreadsheets.',
+    secondary: 'Track every deal from New Lead through Inspected, Proposal Sent, and Negotiating while Paxton flags quotes dipping below your 30% margin floor.',
     callouts: [
       {
         num: 1,
@@ -107,11 +184,13 @@ export const ARC_WORKFLOW_STEPS = [
     row: ['412 Oak Ridge Dr · Tyler, TX', 'Full Roof Replacement', 'East Texas', 'New Lead'],
   },
   {
+    pill: 'Instant Follow-Up',
     label: 'Instant Text Back',
-    eyebrow: 'Instant Text Back',
+    eyebrow: 'Homeowner Inbox',
     image: '/media/arc-sms.webp',
-    title: 'Homeowner Gets Texted Back Right Away',
-    desc: 'Arc texts and emails the homeowner immediately with a link to pick an inspection time—before they call another roofer.',
+    title: 'Answer every homeowner in seconds.',
+    desc: 'Arc texts and emails every new homeowner right away with your estimator’s live booking link—before they call another roofer down the street.',
+    secondary: 'Two-way SMS, call transcripts, and recovered leads live inside one thread linked directly to the property file.',
     callouts: [
       {
         num: 1,
@@ -143,11 +222,13 @@ export const ARC_WORKFLOW_STEPS = [
     incoming: 'Booked Thursday at 10:00 AM. Thank you!',
   },
   {
+    pill: 'Calendar & Rain-Guard',
     label: 'Inspection on Your Calendar',
-    eyebrow: 'On Your Calendar',
+    eyebrow: 'Dispatch & Weather',
     image: '/media/arc-calendar.webp',
-    title: 'Inspection Booked on Estimator Calendar',
-    desc: 'The appointment is locked in with roof details, weather alerts, and automatic reminders so your estimator just shows up.',
+    title: 'Keep crews and inspections on schedule.',
+    desc: 'Inspections, material drops, tear-offs, and final QC sit on one shared board—with Paxton Rain-Guard watching storm cells automatically.',
+    secondary: 'When 70% rain risk threatens a scheduled install, Paxton flags the conflict and recommends shifting before your crew rolls out.',
     callouts: [
       {
         num: 1,
@@ -179,11 +260,13 @@ export const ARC_WORKFLOW_STEPS = [
     row: ['Thu · 10:00 AM CT', '412 Oak Ridge Dr', 'Architectural Shingle', 'Armed'],
   },
   {
+    pill: 'Job Costing & Margin',
     label: 'See What the Job Made',
-    eyebrow: 'Example Job Numbers',
+    eyebrow: 'Money & Reports',
     image: '/media/arc-margin.webp',
-    title: 'See What the Job Actually Made',
-    desc: 'Compare your bid against real material and crew costs in one simple view (bookkeeping connected once ready).',
+    title: 'See what every roof actually made.',
+    desc: 'Compare contract value against live ABC Supply material POs and crew labor in plain numbers—tied directly to your bookkeeping.',
+    secondary: 'Spot jobs dipping below your 30% net margin floor and see exact crew profitability across every completed roof.',
     callouts: [
       {
         num: 1,

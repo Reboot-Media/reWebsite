@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import { ROOFER_DAY_DATA } from '../data/rebootContent'
+import { DIVISION_OF_LABOR, ROOFER_DAY_DATA, VENDOR_STACK_MODULES } from '../data/rebootContent'
+import { navigate } from '../navigate'
 import PartnerFitForm from '../components/home/PartnerFitForm'
 import { Eyebrow, Section } from '../components/ui/Primitives'
 import { SiteFooter, SiteHeader } from '../components/ui/SiteShell'
@@ -7,18 +8,18 @@ import { SiteFooter, SiteHeader } from '../components/ui/SiteShell'
 const ONBOARDING_PHASES = [
   {
     title: 'Getting Set Up',
-    detail: 'We connect your service areas, estimator calendar, and job pipeline in Arc.',
-    deliverables: ['Service-area ZIP routing', 'Estimator calendar sync', 'Arc pipeline configured'],
+    detail: 'We connect your service areas, vendor accounts, bookkeeping, insurance, and estimator calendar into Arc.',
+    deliverables: ['Service-area ZIP & ad routing', 'Arc + Paxton AI configured', 'Supplier, permits & COI stack linked'],
   },
   {
     title: 'Going Live',
-    detail: 'Homeowner inquiries start flowing in with instant text-back and inspection booking.',
-    deliverables: ['Local search capture live', 'Instant SMS & email follow-up', 'Booked inspections on calendar'],
+    detail: 'Consistent retail and insurance homeowner inquiries start flowing in with instant text-back and inspection booking.',
+    deliverables: ['Ads & local search live', 'Instant SMS & email follow-up', 'Booked inspections on calendar'],
   },
   {
-    title: 'Ongoing Partner Support',
-    detail: 'We keep follow-ups, photo records, and job-cost numbers clean while your crews build.',
-    deliverables: ['Estimate follow-up reminders', 'Address-organized job photos', 'Bid vs. actual job margin'],
+    title: 'Ongoing MSO Operations',
+    detail: 'We run your Xactimate submittals, materials procurement, roll-offs, permitting, financing, and bookkeeping while you run roofs.',
+    deliverables: ['Xactimate & carrier submittals', 'Materials, permits & roll-offs', 'Monthly job-level P&L & compliance'],
   },
 ]
 
@@ -46,12 +47,12 @@ export default function HowItWorksPage() {
             }}
           />
           <div className="relative z-10 mx-auto max-w-[1240px] px-5 md:px-10">
-            <Eyebrow tone="dark">How It Works</Eyebrow>
-            <h1 className="mt-4 max-w-[780px] font-serif text-[clamp(2.25rem,4vw,3.6rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white [text-wrap:balance]">
-              Simple to start. Built to run without you chasing it.
+            <Eyebrow tone="dark">What We Do · Roofer MSO</Eyebrow>
+            <h1 className="mt-4 max-w-[820px] font-serif text-[clamp(2.25rem,4vw,3.6rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white [text-wrap:balance]">
+              We bring the jobs and run the entire vendor stack.
             </h1>
-            <p className="mt-4 max-w-[58ch] text-[17px] leading-relaxed text-gray-300">
-              You handle the roofs, crews, and closing. We handle the office side behind the scenes.
+            <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-gray-300">
+              Not another SaaS login to babysit. You climb roofs, inspect damage, close homeowners, and manage crews—Reboot runs your ads, Arc CRM, Xactimate, bookkeeping, materials, permits, roll-offs, and compliance.
             </p>
           </div>
         </section>
@@ -98,22 +99,72 @@ export default function HowItWorksPage() {
         </Section>
 
         <Section surface="charcoal">
-          <div className="grid gap-10 border-b border-white/15 pb-12 md:grid-cols-2">
-            <div className="border-t border-white/15 pt-6">
-              <h3 className="font-serif text-2xl font-normal text-white">You Handle the Roofs</h3>
-              <ul className="mt-4 space-y-3 border-t border-white/10 pt-4 text-sm text-gray-300">
-                <li>On-roof inspections and closing homeowners</li>
-                <li>Production, crews, materials, and quality work</li>
-                <li>Answering your phone and running your team</li>
+          <div className="flex flex-wrap items-end justify-between gap-6 border-b border-white/15 pb-8">
+            <div>
+              <Eyebrow tone="dark">Strictly Divided</Eyebrow>
+              <h2 className="mt-3 font-serif text-[clamp(1.85rem,3vw,2.6rem)] font-normal text-white">
+                You run the roofs. Reboot runs everything else.
+              </h2>
+            </div>
+            <a
+              href="/arc"
+              onClick={(e) => {
+                e.preventDefault()
+                navigate('/arc')
+              }}
+              className="border-b border-plum-light/50 pb-0.5 text-sm font-medium text-plum-light transition-colors hover:border-plum-light hover:text-white"
+            >
+              See your day-to-day inside Arc ›
+            </a>
+          </div>
+
+          <div className="mt-8 grid gap-8 border-b border-white/15 pb-12 md:grid-cols-2">
+            <div className="rounded-[10px] border border-white/12 bg-charcoal-900 p-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-gray-400">
+                Strictly What You Do
+              </div>
+              <h3 className="mt-2 font-serif text-2xl font-normal text-white">Field, Sales &amp; Production</h3>
+              <ul className="mt-4 space-y-2.5 border-t border-white/10 pt-4 text-sm text-gray-300">
+                {DIVISION_OF_LABOR.youRun.map((item) => (
+                  <li key={item} className="flex gap-2.5">
+                    <span className="text-gray-500" aria-hidden="true">—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
             </div>
-            <div className="border-t border-white/15 pt-6">
-              <h3 className="font-serif text-2xl font-normal text-white">We Handle the Office Side</h3>
-              <ul className="mt-4 space-y-3 border-t border-white/10 pt-4 text-sm text-gray-300">
-                <li>Bringing in local homeowners looking for a roofer</li>
-                <li>Following up right away and booking inspections</li>
-                <li>Keeping Arc organized and tracking job numbers</li>
+            <div className="rounded-[10px] border border-plum-light/35 bg-charcoal-900 p-7">
+              <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-plum-light">
+                Everything Reboot Runs
+              </div>
+              <h3 className="mt-2 font-serif text-2xl font-normal text-white">Acquisition, Office &amp; Vendor Stack</h3>
+              <ul className="mt-4 space-y-2.5 border-t border-white/10 pt-4 text-sm text-gray-200">
+                {DIVISION_OF_LABOR.weRun.map((item) => (
+                  <li key={item} className="flex gap-2.5">
+                    <span className="text-plum-light" aria-hidden="true">—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
               </ul>
+            </div>
+          </div>
+
+          {/* Complete 9-module MSO Vendor Stack Grid */}
+          <div className="mt-12 border-b border-white/15 pb-12">
+            <Eyebrow tone="dark">The Entire Vendor Stack</Eyebrow>
+            <h2 className="mt-3 font-serif text-[clamp(1.85rem,3vw,2.5rem)] font-normal text-white">
+              Nine operational pillars. Zero vendor juggling.
+            </h2>
+            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {VENDOR_STACK_MODULES.map((mod) => (
+                <div key={mod.title} className="rounded-[10px] border border-white/12 bg-charcoal-900 p-6">
+                  <div className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-plum-light">
+                    {mod.category}
+                  </div>
+                  <h3 className="mt-2 font-serif text-xl font-normal text-white">{mod.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-gray-300">{mod.desc}</p>
+                </div>
+              ))}
             </div>
           </div>
 

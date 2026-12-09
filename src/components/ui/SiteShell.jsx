@@ -4,8 +4,8 @@ import { navigate } from '../../navigate'
 import PartnerFitForm from '../home/PartnerFitForm'
 
 const NAV_ITEMS = [
-  { label: 'Platform', href: '/platform' },
-  { label: 'How It Works', href: '/how-it-works' },
+  { label: 'What We Do', href: '/what-we-do' },
+  { label: 'Arc', href: '/arc' },
   { label: 'About', href: '/about' },
 ]
 
@@ -222,13 +222,13 @@ export function SiteFooter() {
               </span>
             </div>
             <p className="max-w-[34ch] leading-relaxed">
-              Back office and growth partner for residential roofing companies. {SITE_CONFIG.city}.
+              Full-service Roofer MSO: consistent jobs, Arc operations, and the entire back-office vendor stack. {SITE_CONFIG.city}.
             </p>
           </div>
 
           <ul className="grid grid-cols-2 gap-x-10 gap-y-2.5 text-gray-300 sm:grid-cols-3">
-            <li><a href="/platform" onClick={(e) => { e.preventDefault(); navigate('/platform') }} className="hover:text-white">Platform</a></li>
-            <li><a href="/how-it-works" onClick={(e) => { e.preventDefault(); navigate('/how-it-works') }} className="hover:text-white">How It Works</a></li>
+            <li><a href="/what-we-do" onClick={(e) => { e.preventDefault(); navigate('/what-we-do') }} className="hover:text-white">What We Do</a></li>
+            <li><a href="/arc" onClick={(e) => { e.preventDefault(); navigate('/arc') }} className="hover:text-white">Arc</a></li>
             <li><a href="/about" onClick={(e) => { e.preventDefault(); navigate('/about') }} className="hover:text-white">About</a></li>
             <li><a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-white">{SITE_CONFIG.email}</a></li>
             <li><a href={SITE_CONFIG.linkedinUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">LinkedIn</a></li>

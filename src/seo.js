@@ -6,30 +6,42 @@ import { POSTS } from './posts.js';
 export const SITE_URL = 'https://rebootmedia.us';
 
 const DEFAULT_DESCRIPTION =
-  'We help roofing companies bring in more homeowners, keep every job organized, and see what every roof actually makes—without hiring more office staff.';
+  'Full-service Roofer MSO in Austin, TX. Consistent retail and insurance jobs, Arc CRM & Paxton AI, Xactimate submittals, bookkeeping, materials procurement, permitting, and roll-offs under one partner.';
 
 export const ROUTES = {
   '/': {
-    title: 'Reboot Partners | Back Office & Growth Partner for Roofing Companies',
+    title: 'Reboot Partners | Full-Service Roofer MSO & Back-Office Partner',
     description: DEFAULT_DESCRIPTION,
     index: true,
   },
-  '/platform': {
-    title: 'All-In-One Roofing Platform & Arc | Reboot Partners',
+  '/what-we-do': {
+    title: 'What We Do | Full Roofer MSO & Vendor Stack | Reboot Partners',
     description:
-      'Leads, instant follow-up, roofing CRM, jobsite photos, fast quotes, and job costing in one system.',
+      'You climb roofs, inspect damage, close homeowners, and supervise crews. Reboot brings consistent jobs and runs the entire back office and vendor stack.',
+    index: true,
+  },
+  '/arc': {
+    title: 'Arc Platform | Day-to-Day Roofing Operations | Reboot Partners',
+    description:
+      'Pipeline, instant text-back, Paxton Rain-Guard dispatch, job costing, and mobile tools inside Reboot Partners.',
+    index: true,
+  },
+  '/platform': {
+    title: 'Arc Platform | Day-to-Day Roofing Operations | Reboot Partners',
+    description:
+      'Pipeline, instant text-back, Paxton Rain-Guard dispatch, job costing, and mobile tools inside Reboot Partners.',
     index: true,
   },
   '/how-it-works': {
-    title: 'How It Works | A Roofer’s Real Day | Reboot Partners',
+    title: 'What We Do | Full Roofer MSO & Vendor Stack | Reboot Partners',
     description:
-      'You handle the roofs, crews, and closing. Reboot handles the office side behind the scenes.',
+      'You climb roofs, inspect damage, close homeowners, and supervise crews. Reboot brings consistent jobs and runs the entire back office and vendor stack.',
     index: true,
   },
   '/about': {
-    title: 'About Reboot Partners | Austin, Texas',
+    title: 'About Reboot Partners | Roofer MSO · Austin, Texas',
     description:
-      'Built by people who know both systems and roofing. Back office and growth partner for residential roofing companies.',
+      'A full-service Roofer MSO built in Austin, TX—combining consistent job acquisition, Arc operations software, and the entire roofing vendor stack.',
     index: true,
   },
   '/visibility-check': {

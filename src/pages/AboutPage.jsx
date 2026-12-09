@@ -25,10 +25,10 @@ export default function AboutPage() {
           <div className="relative z-10 mx-auto max-w-[1240px] px-5 md:px-10">
             <Eyebrow tone="dark">About Reboot Partners</Eyebrow>
             <h1 className="mt-4 max-w-[780px] font-serif text-[clamp(2.25rem,4vw,3.6rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white [text-wrap:balance]">
-              Built by people who know both systems and roofing.
+              A full-service Roofer MSO—not another software login.
             </h1>
             <p className="mt-4 max-w-[58ch] text-[17px] leading-relaxed text-gray-300">
-              We started by fixing broken lead tracking for local roofers and saw the same problem in almost every shop: getting leads doesn&apos;t help when the office is buried.
+              We started by fixing broken lead tracking for local roofers and saw the same bottleneck in every shop: more leads don&apos;t scale when the owner is buried running 10 vendors and the back office.
             </p>
           </div>
         </section>
@@ -51,10 +51,10 @@ export default function AboutPage() {
 
             <div className="flex flex-col justify-center space-y-6 lg:col-span-7">
               <div className="border-b border-brass pb-3 font-serif text-2xl text-ink">
-                One team running the office side with you—not another software login to babysit.
+                We bring consistent jobs and run your entire vendor stack—so you only run the roofs.
               </div>
               <p className="text-[15.5px] leading-relaxed text-ink-muted">
-                From {SITE_CONFIG.city}, {SITE_CONFIG.brandName} (DBA of {SITE_CONFIG.legalEntity}) handles homeowner acquisition, instant follow-up, Arc job organization, and job-level numbers so roofing owners can focus on their crews and customers.
+                From {SITE_CONFIG.city}, {SITE_CONFIG.brandName} (DBA of {SITE_CONFIG.legalEntity}) operates as your Managed Services Organization (MSO): paid ads and local job acquisition, Arc CRM and Paxton AI, Xactimate submittals, bookkeeping, materials procurement, permitting, roll-offs, and compliance—all under one roof.
               </p>
             </div>
           </div>
