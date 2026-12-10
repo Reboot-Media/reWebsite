@@ -79,7 +79,7 @@ export default function VslSection({ src = VSL_SRC, poster = VSL_POSTER }) {
               {/* Palantir-style 2-line corner badge */}
               <div className="absolute left-5 top-5 hidden max-w-[460px] rounded-[6px] border border-white/15 bg-charcoal-950/85 px-5 py-3.5 text-white sm:block md:left-8 md:top-8">
                 <div className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-plum-light">
-                  CEO Letter · Watch With Sound
+                  Watch With Sound
                 </div>
                 <h2 className="mt-1 font-serif text-lg font-normal leading-snug text-white md:text-xl">
                   How Reboot runs the back office ↗
