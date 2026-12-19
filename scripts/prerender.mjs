@@ -4,7 +4,7 @@
 // Cloudflare Pages serves dist/visibility-check.html at /visibility-check.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
-import { ROUTES, SITE_URL } from '../src/seo.js'
+import { DEFAULT_OG_IMAGE, ROUTES, SITE_URL } from '../src/seo.js'
 
 const { render, FAQS, COMPANIES, LOCATION_PAGES, OBJECTIONS, POSTS, BLOG_PATH } = await import('../dist-ssr/entry-server.js')
 const template = readFileSync('dist/index.html', 'utf8')
@@ -141,21 +141,32 @@ function schemaFor(path) {
 
 for (const [path, meta] of Object.entries(ROUTES)) {
   const url = `${SITE_URL}${path}`
+  const ogImagePath = meta.ogImage || DEFAULT_OG_IMAGE
+  const ogImageUrl = ogImagePath.startsWith('http') ? ogImagePath : `${SITE_URL}${ogImagePath}`
+  const ogType = meta.ogType || 'website'
+  const ogImageAlt = meta.ogImageAlt || meta.title
   const head = [
     `<title>${esc(meta.title)}</title>`,
     `<meta name="description" content="${esc(meta.description)}" />`,
     meta.index ? '' : '<meta name="robots" content="noindex" />',
     `<link rel="canonical" href="${url}" />`,
+    `<meta property="og:type" content="${esc(ogType)}" />`,
     `<meta property="og:title" content="${esc(meta.title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:image" content="${esc(ogImageUrl)}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${esc(ogImageAlt)}" />`,
+    `<meta name="twitter:image" content="${esc(ogImageUrl)}" />`,
     ...schemaFor(path).map(jsonLd),
   ].filter(Boolean).join('\n    ')
 
   const html = template
     .replace(/<title>[\s\S]*?<\/title>\s*/, '')
     .replace(/<meta name="description"[^>]*>\s*/, '')
-    .replace(/<meta property="og:(title|description|url)"[^>]*>\s*/g, '')
+    .replace(/<meta property="og:(title|description|url|type|image|image:width|image:height|image:alt)"[^>]*>\s*/g, '')
+    .replace(/<meta name="twitter:image"[^>]*>\s*/g, '')
     .replace(/<link rel="canonical"[^>]*>\s*/, '')
     .replace('</head>', `  ${head}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${render(path)}</div>`)
