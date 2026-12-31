@@ -1,14 +1,94 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Eyebrow, Section } from './components/ui/Primitives'
 import { SiteFooter, SiteHeader } from './components/ui/SiteShell'
 import { captureAttribution, initAnalytics, trackEvent } from './roofers/tracking.js'
 
-const PRECALL_LOOM_URL =
-  import.meta.env.VITE_PRECALL_LOOM_URL || 'https://www.loom.com/share/e0f206d73084443cb645fb6cd66fb463'
+const PRECALL_VIDEO_SRC = '/media/precall.mp4'
+const PRECALL_VIDEO_POSTER = '/media/precall-poster.jpg'
+const MILESTONES = [25, 50, 75]
 
-function loomEmbed(url) {
-  const embed = url.replace('loom.com/share/', 'loom.com/embed/')
-  return `${embed}${embed.includes('?') ? '&' : '?'}autoplay=1&muted=1`
+function PrecallVideo({ src = PRECALL_VIDEO_SRC, poster = PRECALL_VIDEO_POSTER }) {
+  const ref = useRef(null)
+  const [mode, setMode] = useState('preview')
+  const sent = useRef(new Set())
+
+  useEffect(() => {
+    const v = ref.current
+    if (!v) return
+    v.muted = true
+    v.play().catch(() => {})
+  }, [])
+
+  function startWatching() {
+    const v = ref.current
+    if (!v) return
+    v.currentTime = 0
+    v.muted = false
+    v.loop = false
+    setMode('watching')
+    v.play().catch(() => {})
+    trackEvent('precall_video_play', { video: src })
+  }
+
+  function onTimeUpdate() {
+    const v = ref.current
+    if (mode !== 'watching' || !v?.duration) return
+    const pct = (v.currentTime / v.duration) * 100
+    for (const m of MILESTONES) {
+      if (pct >= m && !sent.current.has(m)) {
+        sent.current.add(m)
+        trackEvent('precall_video_progress', { percent: m, video: src })
+      }
+    }
+  }
+
+  function onEnded() {
+    if (mode === 'watching') trackEvent('precall_video_complete', { video: src })
+  }
+
+  return (
+    <div className="relative aspect-video overflow-hidden rounded-[6px] bg-charcoal-950">
+      <video
+        ref={ref}
+        src={src}
+        poster={poster}
+        muted
+        loop={mode === 'preview'}
+        playsInline
+        preload="metadata"
+        controls={mode === 'watching'}
+        controlsList="nodownload noplaybackrate"
+        disablePictureInPicture
+        onTimeUpdate={onTimeUpdate}
+        onEnded={onEnded}
+        className="h-full w-full object-cover"
+      />
+
+      {mode === 'preview' && (
+        <button
+          type="button"
+          onClick={startWatching}
+          aria-label="Play before-your-call walkthrough video with sound"
+          className="group absolute inset-0 flex items-center justify-center bg-charcoal-950/35 text-left transition-colors hover:bg-charcoal-950/25"
+        >
+          <div className="absolute left-4 top-4 hidden max-w-[320px] rounded-[6px] border border-white/15 bg-charcoal-950/85 px-4 py-2.5 text-white sm:block">
+            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-plum-light">
+              Watch With Sound
+            </div>
+            <div className="mt-0.5 font-serif text-base font-normal leading-snug text-white">
+              How Reboot runs the back office ↗
+            </div>
+          </div>
+
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-plum text-white shadow-card transition-transform group-hover:scale-105 group-hover:bg-plum-deep">
+            <svg viewBox="0 0 24 24" className="ml-0.5 h-7 w-7 fill-current" aria-hidden="true">
+              <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+            </svg>
+          </span>
+        </button>
+      )}
+    </div>
+  )
 }
 
 const STEPS = [
@@ -84,21 +164,7 @@ export default function BeforeCall() {
 
             <div className="lg:col-span-7">
               <div className="rounded-[10px] border border-hairline bg-white p-2 shadow-card">
-                <div className="aspect-video overflow-hidden rounded-[6px] bg-charcoal-950">
-                  {PRECALL_LOOM_URL ? (
-                    <iframe
-                      src={loomEmbed(PRECALL_LOOM_URL)}
-                      title="Before your call"
-                      allow="autoplay; fullscreen; picture-in-picture"
-                      allowFullScreen
-                      className="h-full w-full border-0"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center p-6 text-center text-base text-gray-300">
-                      Your walkthrough video is on its way.
-                    </div>
-                  )}
-                </div>
+                <PrecallVideo />
               </div>
             </div>
           </div>
