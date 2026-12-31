@@ -108,7 +108,7 @@ export const ROUTES = {
     title: 'Before Your Call | Reboot Partners',
     description:
       'Watch this quick walkthrough from Kendall Reid before our call so we can spend the whole time on your company.',
-    ogImage: '/media/og-before-your-call.jpg',
+    ogImage: '/media/og-before-your-call.jpg?v=2',
     ogImageAlt: 'Watch this before your call — quick walkthrough from Kendall Reid at Reboot Partners',
     ogType: 'video.other',
     index: false,
